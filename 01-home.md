@@ -22,13 +22,10 @@ Avoid "best returns", "guaranteed wealth" and "risk-free investing".
 | Figure | Label | Status |
 |---|---|---|
 | 2,500+ | Clients serviced | Tier A |
-| ₹50 crore+ | Assets across segments | Tier B (definition needed) |
 | 1,200+ | Mutual fund folios | Tier A |
-| 800+ | Equity demat accounts | Tier A |
+| 570+ | Insurance policies (health, life, motor) | Tier A |
 
-Second row (optional): **570+ insurance policies** (250+ health, 180+ life, 140+ motor).
-
-Under the strip: "Figures as of [date]. Source: Lotus Capital records." Add the AUM definition once confirmed.
+Under the strip: "Figures as of [date]. Source: Lotus Capital records." Note: Demat accounts count retired at client request.
 
 ## 3. About Lotus Capital (preview)
 Lotus Capital is a financial services business based in Godhra, Gujarat. We help clients understand and access insurance, mutual funds, equity and related services, and we stay in touch after the first conversation. [Add "since 2006" only after evidence is supplied.]
@@ -42,8 +39,8 @@ Link: Learn more → `/about-us`
 | Life Insurance | Term, savings and retirement protection | `/services/life-insurance` | 180+ policies |
 | Health Insurance | Individual, family and senior plans | `/services/health-insurance` | 250+ policies |
 | Mutual Funds | Goal-based SIP and lump-sum investing | `/investments/mutual-funds` | 1,200+ folios |
-| Equity & Investments | Demat, trading and IPO access through our broking partner | `/investments/equity` | 800+ demat accounts |
-| More Solutions | Fixed deposits, bonds, NPS and more | `/investments/other-solutions` | ₹50 lakh+ in FDs (Tier B) |
+| Equity & Investments | Demat, trading and IPO access through our broking partner | `/investments/equity` | Authorised Person partner |
+| More Solutions | Fixed deposits, bonds, NPS, real estate, loans and more | `/investments/other-solutions` | Assistance & Solutions |
 
 Descriptions must match services confirmed as currently offered.
 

@@ -5,7 +5,7 @@ import { RequireAuth } from '../guards/RequireAuth';
 import { RequireRole } from '../guards/RequireRole';
 import { TrailingSlashRedirect } from './redirects';
 
-// Public pages
+// Public pages (Home and standard public pages)
 import { Home } from '../pages/public/Home';
 import { AboutUs } from '../pages/public/AboutUs';
 import { Services } from '../pages/public/Services';
@@ -177,30 +177,30 @@ export const AppRoutes: React.FC = () => {
         {/* ========================================================= */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/general-insurance" element={<GeneralInsurance />} />
-          <Route path="/services/life-insurance" element={<LifeInsurance />} />
-          <Route path="/services/health-insurance" element={<HealthInsurance />} />
-          <Route path="/services/rohini-cashless-empanelment" element={<RohiniCashlessEmpanelment />} />
-          <Route path="/investments/mutual-funds" element={<MutualFunds />} />
-          <Route path="/investments/equity" element={<Equity />} />
-          <Route path="/investments/other-solutions" element={<OtherSolutions />} />
-          <Route path="/insights" element={<Insights />} />
-          <Route path="/insights/:slug" element={<InsightArticle />} />
+          <Route path="/about-us" element={<Suspense fallback={null}><AboutUs /></Suspense>} />
+          <Route path="/services" element={<Suspense fallback={null}><Services /></Suspense>} />
+          <Route path="/services/general-insurance" element={<Suspense fallback={null}><GeneralInsurance /></Suspense>} />
+          <Route path="/services/life-insurance" element={<Suspense fallback={null}><LifeInsurance /></Suspense>} />
+          <Route path="/services/health-insurance" element={<Suspense fallback={null}><HealthInsurance /></Suspense>} />
+          <Route path="/services/rohini-cashless-empanelment" element={<Suspense fallback={null}><RohiniCashlessEmpanelment /></Suspense>} />
+          <Route path="/investments/mutual-funds" element={<Suspense fallback={null}><MutualFunds /></Suspense>} />
+          <Route path="/investments/equity" element={<Suspense fallback={null}><Equity /></Suspense>} />
+          <Route path="/investments/other-solutions" element={<Suspense fallback={null}><OtherSolutions /></Suspense>} />
+          <Route path="/insights" element={<Suspense fallback={null}><Insights /></Suspense>} />
+          <Route path="/insights/:slug" element={<Suspense fallback={null}><InsightArticle /></Suspense>} />
           <Route path="/contact-us" element={<ContactRedirect />} />
-          <Route path="/enquiry/thank-you" element={<EnquiryThankYou />} />
-          <Route path="/privacy-policy" element={<LegalPage />} />
-          <Route path="/terms-and-conditions" element={<LegalPage />} />
-          <Route path="/disclosures" element={<LegalPage />} />
-          <Route path="/complaints" element={<LegalPage />} />
+          <Route path="/enquiry/thank-you" element={<Suspense fallback={null}><EnquiryThankYou /></Suspense>} />
+          <Route path="/privacy-policy" element={<Suspense fallback={null}><LegalPage /></Suspense>} />
+          <Route path="/terms-and-conditions" element={<Suspense fallback={null}><LegalPage /></Suspense>} />
+          <Route path="/disclosures" element={<Suspense fallback={null}><LegalPage /></Suspense>} />
+          <Route path="/complaints" element={<Suspense fallback={null}><LegalPage /></Suspense>} />
 
           {/* Dev-only route */}
           {import.meta.env.DEV && (
-            <Route path="/dev/data-register" element={<DataRegisterPage />} />
+            <Route path="/dev/data-register" element={<Suspense fallback={null}><DataRegisterPage /></Suspense>} />
           )}
 
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
         </Route>
 
         {/* ========================================================= */}

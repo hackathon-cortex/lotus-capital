@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import disclaimersData from '@content/data/disclaimers.json';
 
 export interface ArticleBlock {
   type: 'heading' | 'paragraph' | 'list' | 'callout' | 'compareTable';
@@ -31,6 +32,7 @@ export interface ArticleBlockRendererProps {
   faqs?: ArticleFaq[];
   sources?: ArticleSource[];
   isInsurance?: boolean;
+  isMutualFunds?: boolean;
 }
 
 export const ArticleBlockRenderer: React.FC<ArticleBlockRendererProps> = ({
@@ -40,6 +42,7 @@ export const ArticleBlockRenderer: React.FC<ArticleBlockRendererProps> = ({
   faqs,
   sources,
   isInsurance = false,
+  isMutualFunds = false,
 }) => {
   // State for interactive questions checklist
   const [checkedQuestions, setCheckedQuestions] = useState<Record<number, boolean>>({});
@@ -677,6 +680,39 @@ export const ArticleBlockRenderer: React.FC<ArticleBlockRendererProps> = ({
           <p style={{ margin: 0, fontWeight: 600, color: 'var(--navy-900, #0A2540)' }}>
             Insurance is the subject matter of solicitation.
           </p>
+        )}
+
+        {isMutualFunds && (
+          <div
+            style={{
+              marginTop: '1rem',
+              paddingTop: '0.85rem',
+              borderTop: '1px solid rgba(215, 217, 220, 0.8)',
+            }}
+          >
+            <div
+              style={{
+                fontWeight: 700,
+                fontSize: '0.8rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                color: 'var(--navy-900, #0A2540)',
+                marginBottom: '0.35rem',
+              }}
+            >
+              Mutual Fund Statutory Disclaimer
+            </div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.85rem',
+                color: 'var(--ink, #1F2933)',
+                lineHeight: 1.6,
+              }}
+            >
+              {disclaimersData.footer_disclaimer}
+            </p>
+          </div>
         )}
       </div>
     </div>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "home-loan",
+    "name": "Home loan",
+    "slug": "home-loan",
+    "offered": false,
+    "description": "Assistance with residential property financing queries through associate lenders."
+  },
+  {
+    "id": "lap",
+    "name": "Loan against property",
+    "slug": "lap",
+    "offered": false,
+    "description": "Mortgage solutions for individuals and enterprises against residential or commercial real estate."
+  },
+  {
+    "id": "business-loan",
+    "name": "Business loan",
+    "slug": "business-loan",
+    "offered": false,
+    "description": "Commercial funding and working capital assistance through banking and lending associates."
+  },
+  {
+    "id": "personal-loan",
+    "name": "Personal loan",
+    "slug": "personal-loan",
+    "offered": false,
+    "description": "Unsecured personal financing assistance through associate lending institutions."
+  }
+]

@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { useSearchParams } from 'react-router-dom';
 import seoData from '@content/data/seo.json';
 import disclaimersData from '@content/data/disclaimers.json';
-import { useStatistics } from '../../hooks/useStatistics';
 import { ServiceHero } from '../../components/insurance/ServiceHero';
 import { EquityMarketBoard } from '../../components/investments/EquityMarketBoard';
 import { BrokingPartnerFrame } from '../../components/investments/BrokingPartnerFrame';
@@ -24,7 +23,6 @@ const EQUITY_ENQUIRY_OPTIONS: ServiceDetailOption[] = [
 
 export const Equity: React.FC = () => {
   const seo = seoData['/investments/equity'];
-  const { stats } = useStatistics(['demat_accounts']);
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
 
@@ -104,36 +102,6 @@ export const Equity: React.FC = () => {
             secondaryButtonHref="#broking"
             backgroundGradient="radial-gradient(ellipse at 85% 25%, rgba(79, 95, 176, 0.18) 0%, rgba(10, 37, 64, 0) 70%), linear-gradient(135deg, var(--navy-950, #071B30) 0%, var(--navy-900, #0A2540) 100%)"
             customRightBoard={<EquityMarketBoard onActionClick={handleActionScroll} />}
-            statChip={
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.65rem',
-                  padding: '0.45rem 1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  borderRadius: '9999px',
-                  border: '1px solid rgba(215, 217, 220, 0.22)',
-                  fontSize: '0.85rem',
-                  color: 'rgba(235, 240, 245, 0.95)',
-                }}
-              >
-                <span
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--red-500, #d9232d)',
-                  }}
-                />
-                <span>
-                  <strong>{stats[0]?.displayText || '800+ demat accounts'}</strong> serviced
-                </span>
-                <span style={{ fontSize: '0.75rem', color: '#8FA3C8' }}>
-                  &bull; Figures as of October 2026
-                </span>
-              </div>
-            }
             onEnquiryClick={() => handleActionScroll('enquiry', 'demat-account')}
           />
         </div>

@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './header.css';
+@import './associate-strip.css';
 
 /* Brand Font: Cinzel (Self-hosted Open Font License fallback for Felix Titling) */
 @font-face {
@@ -365,6 +366,12 @@ input[type="range"]::-moz-range-thumb {
 
 .grid-cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .grid-cols-md-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
 }
 
 .grid-cols-4 {
@@ -4235,6 +4242,18 @@ button.nav-link:hover {
     gap: 1rem;
   }
 }
+
+/* 8. Connected Step & Process Timeline Graphs */
+@media (min-width: 1024px) {
+  .rohini-timeline-track {
+    display: block !important;
+  }
+  .rohini-timeline-node:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(10, 37, 64, 0.1) !important;
+  }
+}
+
 
 
 

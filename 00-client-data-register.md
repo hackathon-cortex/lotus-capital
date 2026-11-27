@@ -15,11 +15,15 @@ This file is the single source of truth. Page files refer to it; do not type num
 |---|---|---|---|---|
 | `clients_serviced` | Total clients serviced | 2500+ | **2,500+** clients serviced | Home, About, Services |
 | `mf_folios` | Mutual fund folios | 1200+ | **1,200+** mutual fund folios | Home, Services, Mutual Funds |
-| `demat_accounts` | Equity demat accounts | 800+ | **800+** demat accounts | Home, Services, Equity |
 | `health_policies` | Health insurance policies | 250+ | **250+** health insurance policies | Services, Health Insurance |
 | `life_policies` | Life insurance policies | 180+ | **180+** life insurance policies | Services, Life Insurance |
 | `motor_policies` | Motor insurance policies | 140+ | **140+** motor insurance policies | Services, General Insurance |
-| `insurance_policies_total` | Insurance policies (derived) | 250 + 180 + 140 | **570+** insurance policies (health, life and motor) | Home, Services |
+| `insurance_policies_total` | Insurance policies (derived) | 250 + 180 + 140 | **570+** insurance policies (health, life and motor) | Home, Services, About |
+
+### Retired / Withheld Statistics
+| ID | Label | Client figure | Status | Note |
+|---|---|---|---|---|
+| `demat_accounts` | Equity demat accounts | 800+ | Retired / Withheld | Removed from public display at client request. |
 
 `insurance_policies_total` is calculated by us from the three client figures. It excludes any other insurance lines, so label it "health, life and motor" and confirm it with the client.
 

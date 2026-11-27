@@ -8,7 +8,7 @@ Describe the equity-related services Lotus Capital actually provides, explain ma
 Explore equity markets with the risk clearly understood.
 
 ## Statistic (as of [date])
-**800+ equity demat accounts** serviced.
+`demat_accounts` (800+ demat accounts) is retired from public presentation at client request. Displays non-numeric Authorised Person partner card.
 
 ## Copy
 Share prices can rise and fall, and investors can lose part or all of the money invested. Equity services at Lotus Capital are offered as an Authorised Person of Religare Broking Limited. Speak with the team to confirm the service, the process, the costs and the disclosures before you begin.

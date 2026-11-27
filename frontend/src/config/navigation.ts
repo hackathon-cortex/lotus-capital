@@ -102,13 +102,6 @@ export const INSURANCE_MENU_ITEMS: ServiceMenuItem[] = (servicesData as any[])
 export const SERVICES_MENU_ITEMS: ServiceMenuItem[] = [
   ...INSURANCE_MENU_ITEMS,
   {
-    slug: 'travel',
-    title: 'Travel Insurance',
-    shortDescription: 'Cover for trips in India and abroad.',
-    path: '/services/general-insurance#travel',
-    category: 'general-insurance',
-  },
-  {
     slug: 'rohini-cashless-empanelment',
     title: 'ROHINI & Cashless Empanelment',
     shortDescription: 'Registry guidance & cashless network empanelment for hospitals.',

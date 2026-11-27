@@ -11,6 +11,20 @@
 
 ## 1. Executive Summary
 
+### Round 6 Refinements & Architecture Enhancements (November 2026)
+This sprint completed comprehensive compliance, visual layout, and cross-device performance upgrades:
+1. **Horizontal Stats Row**: Restructured the Home statistics strip (`2,500+ Total clients serviced`, `1,200+ Mutual fund folios`, `570+ Insurance policies`) into a balanced horizontal 3-column row on tablet and desktop without vertical stacking or empty demat slots.
+2. **Company Associates & Exclusive Home Placement**:
+   - Strictly company associates (`insurer`, `broking`, `developer`, `lender`). Excluded all hospital clientele (`Fakhri Hospital`, `Sparsh Hospital`, `Raj Orthopaedics`).
+   - Removed associate developers and lenders from `/investments/other-solutions` and exclusively featured them directly below the Partners section on the Home page with dedicated RERA and lender non-endorsement disclosures.
+   - Connected SVG assets for insurers/broking and clean typographic wordmarks with relationship labels for developers and lenders.
+3. **Connected Workflow Timelines**: Preserved the original connected timeline/step graph on `/services/rohini-cashless-empanelment` via `ReferenceTimelinePipeline`.
+4. **Navigation & Solutions Cleanups**: Removed Travel Insurance from header and mobile nav; removed Small & Micro Finance and Gold/Silver Finance sections from all navigation, chips, and content schemas.
+5. **SIP Calculator Slider Tracks**: Added distinct visible track lines and active dynamic fill gradients (`0%` to current thumb percentage) across all three sliders with accessible scale labels.
+6. **Performance & LCP Optimization**: Added high-priority preload for `hero.svg`, set `fetchpriority="high"` and explicit dimensions to avoid CLS, and minified SVG assets.
+
+---
+
 ## 1. Summary of Changes
 
 This document records the visual refinement and code implementation of the **Lotus Capital** web application, aligning it with the official Lotus Capital Design Reference Document, `Design.md`, `Structure.md`, and the 7 authoritative visual references.

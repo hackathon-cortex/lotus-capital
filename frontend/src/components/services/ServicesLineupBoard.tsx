@@ -56,7 +56,7 @@ export const SERVICES_LINEUP: ServiceLineupItem[] = [
     shortLabel: 'Equity',
     path: '/investments/equity',
     descriptor: 'Understand demat, trading and IPO access, and equity market risk.',
-    statText: '800+ demat accounts',
+    statText: 'Authorised Person partner',
   },
   {
     id: 'other-solutions',
@@ -65,7 +65,7 @@ export const SERVICES_LINEUP: ServiceLineupItem[] = [
     shortLabel: 'More Solutions',
     path: '/investments/other-solutions',
     descriptor: 'Ask about fixed deposits, bonds, NPS and related services.',
-    statText: '₹50 lakh+ in corporate FDs',
+    statText: 'Fixed Income & Solutions',
   },
 ];
 
@@ -83,10 +83,9 @@ export interface ServicesLineupBoardProps {
 export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
   onActionClick,
   verifiedStats = [
-    { id: 'insurance_total', value: '570+', label: 'Insurance policies' },
-    { id: 'mf_folios', value: '1,200+', label: 'MF folios' },
-    { id: 'demat', value: '800+', label: 'Demat accounts' },
     { id: 'clients', value: '2,500+', label: 'Clients serviced' },
+    { id: 'mf_folios', value: '1,200+', label: 'MF folios' },
+    { id: 'insurance_total', value: '570+', label: 'Insurance policies' },
   ],
 }) => {
   const animatedCount = useCountUp(SERVICES_LINEUP.length, 1600);

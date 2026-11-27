@@ -88,6 +88,11 @@ export const SipIllustrationBoard: React.FC<SipIllustrationBoardProps> = ({
   // Quick Preset Horizon Pills
   const horizonPresets = [5, 10, 15, 20];
 
+  // Calculate percentages for slider fill tracks
+  const monthlyPct = Math.min(100, Math.max(0, ((monthlyAmount - 500) / (100000 - 500)) * 100));
+  const yearsPct = Math.min(100, Math.max(0, ((years - 1) / (30 - 1)) * 100));
+  const ratePct = Math.min(100, Math.max(0, ((annualRate - 6) / (14 - 6)) * 100));
+
   return (
     <div
       id={id}
@@ -161,6 +166,27 @@ export const SipIllustrationBoard: React.FC<SipIllustrationBoardProps> = ({
               }}
             >
               SIP illustration
+            </div>
+            <div
+              style={{
+                fontSize: '0.78rem',
+                color: '#CBD5E1',
+                lineHeight: 1.4,
+                marginBottom: '0.5rem',
+              }}
+            >
+              Mutual fund investments are subject to market risks, read all scheme related documents carefully.{' '}
+              <a
+                href="#mf-hero-disclaimer"
+                style={{
+                  color: '#5B8DB8',
+                  textDecoration: 'underline',
+                  fontWeight: 600,
+                  marginLeft: '4px',
+                }}
+              >
+                Read full disclaimer
+              </a>
             </div>
             <h2
               style={{
@@ -262,10 +288,11 @@ export const SipIllustrationBoard: React.FC<SipIllustrationBoardProps> = ({
                 style={{
                   width: '100%',
                   height: '6px',
-                  borderRadius: '3px',
+                  borderRadius: '9999px',
                   outline: 'none',
                   cursor: 'pointer',
                   accentColor: '#2F6FB0',
+                  background: `linear-gradient(to right, #2F6FB0 0%, #2F6FB0 ${monthlyPct}%, rgba(91, 141, 184, 0.28) ${monthlyPct}%, rgba(91, 141, 184, 0.28) 100%)`,
                 }}
               />
 
@@ -331,10 +358,11 @@ export const SipIllustrationBoard: React.FC<SipIllustrationBoardProps> = ({
                 style={{
                   width: '100%',
                   height: '6px',
-                  borderRadius: '3px',
+                  borderRadius: '9999px',
                   outline: 'none',
                   cursor: 'pointer',
                   accentColor: '#2F6FB0',
+                  background: `linear-gradient(to right, #2F6FB0 0%, #2F6FB0 ${yearsPct}%, rgba(91, 141, 184, 0.28) ${yearsPct}%, rgba(91, 141, 184, 0.28) 100%)`,
                 }}
               />
 
@@ -437,10 +465,11 @@ export const SipIllustrationBoard: React.FC<SipIllustrationBoardProps> = ({
                 style={{
                   width: '100%',
                   height: '6px',
-                  borderRadius: '3px',
+                  borderRadius: '9999px',
                   outline: 'none',
                   cursor: 'pointer',
                   accentColor: '#2F6FB0',
+                  background: `linear-gradient(to right, #2F6FB0 0%, #2F6FB0 ${ratePct}%, rgba(91, 141, 184, 0.28) ${ratePct}%, rgba(91, 141, 184, 0.28) 100%)`,
                 }}
               />
 

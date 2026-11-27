@@ -13,6 +13,7 @@ import { PartnerMarquee, PartnerItem } from '../../components/insurance/PartnerM
 import { FaqAccordion } from '../../components/insurance/FaqAccordion';
 import { EnquiryPanel, ServiceDetailOption } from '../../components/enquiry/EnquiryPanel';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
+import { AssociateStrip } from '../../components/common/AssociateStrip';
 
 const HEALTH_SERVICE_OPTIONS: ServiceDetailOption[] = [
   { id: 'individual', label: 'Individual' },
@@ -31,9 +32,10 @@ export const HealthInsurance: React.FC = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['family']);
 
   // Confirmed Health Insurance Partners (Care Health Insurance, HDFC ERGO, ICICI Lombard)
-  const confirmedHealthPartners: PartnerItem[] = (partnersData as PartnerItem[]).filter(
+  const confirmedHealthPartners: PartnerItem[] = (partnersData as any[]).filter(
     (p) =>
-      p.status === 'confirmed' &&
+      (p.status === 'confirmed' || p.confirmed) &&
+      p.permissionToDisplay !== false &&
       (p.id === 'care_health' || p.id === 'hdfc_ergo' || p.id === 'icici_lombard')
   );
 
@@ -241,6 +243,16 @@ export const HealthInsurance: React.FC = () => {
                   <span style={{ padding: '0.25rem 0.5rem', background: '#f1f5f9', borderRadius: '6px' }}>✓ TPA Dossiers</span>
                 </div>
               </div>
+            </div>
+
+            {/* Hospital Clientele Strip */}
+            <div style={{ marginTop: '3rem' }}>
+              <AssociateStrip
+                category="hospital-client"
+                title="Our hospital clientele"
+                subtitle="Hospitals we work with across Gujarat"
+                smallPrint="Names are shown to indicate professional consultation and empanelment assistance associations."
+              />
             </div>
           </div>
         </section>

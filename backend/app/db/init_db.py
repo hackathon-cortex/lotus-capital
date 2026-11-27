@@ -54,6 +54,10 @@ def run_migrations(db: Session) -> None:
         # Ensure followups table exists
         from app.models.followup import FollowUp
         FollowUp.__table__.create(db.get_bind(), checkfirst=True)
+
+        # Ensure partners table exists
+        from app.models.partner import Partner
+        Partner.__table__.create(db.get_bind(), checkfirst=True)
         db.commit()
     except Exception as e:
         logger.warning(f"Schema migration check skipped or failed: {str(e)}")
@@ -97,6 +101,11 @@ def init_db_data(db: Session = None):
 
         content_service = ContentService(db)
         content_service.sync_from_json_if_empty()
+
+        # 3. Sync partners from seed JSON if empty
+        from app.services.partner_service import PartnerService
+        partner_service = PartnerService(db)
+        partner_service.sync_from_json_if_empty()
 
         # NOTE: NO DEMO LEADS OR DEMO LOGS ARE AUTOMATICALLY CREATED.
         # Database starts empty of enquiries in dev and production.

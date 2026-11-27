@@ -21,8 +21,16 @@ export const GeneralInsurance: React.FC = () => {
 
   // Confirmed GI partners (ICICI Lombard, HDFC ERGO, Religare Broking)
   const confirmedPartners = partnersData.filter(
-    (p) => p.id === 'icici_lombard' || p.id === 'hdfc_ergo' || p.id === 'religare_broking'
+    (p) =>
+      ['insurer', 'broking'].includes(p.category) &&
+      (p.status === 'confirmed' || p.confirmed) &&
+      p.permissionToDisplay !== false &&
+      (p.id === 'icici_lombard' || p.id === 'hdfc_ergo' || p.id === 'religare_broking')
   );
+
+  const getPartnerLogo = (partner: typeof partnersData[0]) => {
+    return partner.logo || `/images/partners/${partner.id}.svg`;
+  };
 
   // Scroll handler for URL section param
   useEffect(() => {
@@ -180,7 +188,7 @@ export const GeneralInsurance: React.FC = () => {
                     }}
                   >
                     <img
-                      src={partner.logoPlaceholder}
+                      src={getPartnerLogo(partner)}
                       alt={partner.name}
                       style={{
                         maxHeight: '48px',
@@ -190,6 +198,9 @@ export const GeneralInsurance: React.FC = () => {
                         transition: 'filter 0.25s ease',
                       }}
                       className="gi-partner-img"
+                      onError={(e) => {
+                        (e.target as HTMLElement).style.display = 'none';
+                      }}
                     />
                   </div>
                   <h4 style={{ margin: '0 0 0.35rem', fontSize: '0.98rem', color: 'var(--navy-900, #0a2540)', fontWeight: 600 }}>

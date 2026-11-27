@@ -26,10 +26,17 @@ from app.schemas.admin import (
 from app.schemas.enquiry import EnquiryRead, EnquiryUpdate, AdminEnquiryCreate, DeleteEnquiryRequest
 from app.schemas.statistics import StatisticAdminRead, StatisticUpdate
 from app.schemas.content import ContentRead, ContentCreate, ContentUpdate
+from app.schemas.partner import (
+    PartnerAdminRead,
+    PartnerCreate,
+    PartnerUpdate,
+    PartnerReorderRequest,
+)
 from app.schemas.auth import UserRead, UserCreate, UserUpdate
 from app.services.enquiry_service import EnquiryService
 from app.services.statistics_service import StatisticsService
 from app.services.content_service import ContentService
+from app.services.partner_service import PartnerService
 from app.services.audit_service import AuditService
 from app.services.dashboard_analytics_service import DashboardAnalyticsService, invalidate_dashboard_cache
 from app.repositories.user_repository import UserRepository
@@ -730,6 +737,91 @@ def archive_admin_content(
     )
 
     return APIResponse(success=True, message="Content archived successfully.")
+
+
+# -------------------------------------------------------------
+# 4b. Partners & Associates Management
+# -------------------------------------------------------------
+@router.get(
+    "/admin/partners",
+    response_model=APIResponse[List[PartnerAdminRead]],
+    summary="List Partners and Associates for Administration",
+)
+def list_admin_partners(
+    category: Optional[str] = Query(None),
+    current_user: User = Depends(require_role(Role.EDITOR)),
+    db: Session = Depends(get_db),
+):
+    service = PartnerService(db)
+    items = service.list_admin_partners(category=category)
+    return APIResponse(success=True, data=items)
+
+
+@router.post(
+    "/admin/partners",
+    response_model=APIResponse[PartnerAdminRead],
+    summary="Create Partner or Associate",
+)
+def create_admin_partner(
+    payload: PartnerCreate,
+    request: Request,
+    current_user: User = Depends(require_role(Role.EDITOR)),
+    db: Session = Depends(get_db),
+):
+    ip_address = request.client.host if request.client else None
+    service = PartnerService(db)
+    created = service.create_partner(payload=payload, user_id=current_user.id, ip_address=ip_address)
+    return APIResponse(success=True, message="Partner created.", data=created)
+
+
+@router.patch(
+    "/admin/partners/{id}",
+    response_model=APIResponse[PartnerAdminRead],
+    summary="Update Partner Details, Status or Permissions",
+)
+def update_admin_partner(
+    id: str,
+    payload: PartnerUpdate,
+    request: Request,
+    current_user: User = Depends(require_role(Role.EDITOR)),
+    db: Session = Depends(get_db),
+):
+    ip_address = request.client.host if request.client else None
+    service = PartnerService(db)
+    updated = service.update_partner(partner_id=id, payload=payload, user_id=current_user.id, ip_address=ip_address)
+    return APIResponse(success=True, message="Partner updated.", data=updated)
+
+
+@router.delete(
+    "/admin/partners/{id}",
+    summary="Delete Partner Entry",
+)
+def delete_admin_partner(
+    id: str,
+    request: Request,
+    current_user: User = Depends(require_role(Role.ADMIN)),
+    db: Session = Depends(get_db),
+):
+    ip_address = request.client.host if request.client else None
+    service = PartnerService(db)
+    service.delete_partner(partner_id=id, user_id=current_user.id, ip_address=ip_address)
+    return APIResponse(success=True, message="Partner deleted successfully.")
+
+
+@router.post(
+    "/admin/partners/reorder",
+    summary="Reorder Partners",
+)
+def reorder_admin_partners(
+    payload: PartnerReorderRequest,
+    request: Request,
+    current_user: User = Depends(require_role(Role.EDITOR)),
+    db: Session = Depends(get_db),
+):
+    ip_address = request.client.host if request.client else None
+    service = PartnerService(db)
+    service.reorder_partners(orders=payload.orders, user_id=current_user.id, ip_address=ip_address)
+    return APIResponse(success=True, message="Partners reordered successfully.")
 
 
 # -------------------------------------------------------------

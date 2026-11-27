@@ -3,8 +3,10 @@ import React from 'react';
 export interface PartnerItem {
   id: string;
   name: string;
+  displayName?: string;
   relationshipLabel: string;
-  logoPlaceholder: string;
+  logo?: string | null;
+  logoPlaceholder?: string;
   category?: string;
   status?: string;
 }
@@ -27,6 +29,30 @@ export const PartnerMarquee: React.FC<PartnerMarqueeProps> = ({
   // Multiply list for continuous looping
   const row1 = [...partners, ...partners, ...partners];
   const row2 = [...partners.slice().reverse(), ...partners.slice().reverse(), ...partners.slice().reverse()];
+
+  // Helper to resolve partner SVG logo
+  const getPartnerLogo = (p: PartnerItem): string | null => {
+    if (p.logo) return p.logo;
+    if (p.logoPlaceholder && p.logoPlaceholder.endsWith('.svg') && !p.logoPlaceholder.includes('placeholder')) {
+      return p.logoPlaceholder;
+    }
+    // Check known standard partner SVGs
+    const knownSvgs = [
+      'bharti_axa',
+      'care_health',
+      'hdfc_ergo',
+      'hdfc_life',
+      'icici_lombard',
+      'icici_prudential',
+      'icici_prudential_life',
+      'lic',
+      'religare_broking',
+    ];
+    if (knownSvgs.includes(p.id)) {
+      return `/images/partners/${p.id}.svg`;
+    }
+    return p.logoPlaceholder || null;
+  };
 
   return (
     <section
@@ -113,22 +139,27 @@ export const PartnerMarquee: React.FC<PartnerMarqueeProps> = ({
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
-              <div style={{ height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem', width: '100%' }}>
-                <img
-                  src={p.logoPlaceholder}
-                  alt={p.name}
-                  style={{
-                    maxHeight: '52px',
-                    maxWidth: '190px',
-                    objectFit: 'contain',
-                    filter: 'grayscale(20%)',
-                    transition: 'filter 0.25s ease',
-                  }}
-                  className="partner-logo-img"
-                />
-              </div>
+              {getPartnerLogo(p) ? (
+                <div style={{ height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem', width: '100%' }}>
+                  <img
+                    src={getPartnerLogo(p)!}
+                    alt={p.displayName || p.name}
+                    style={{
+                      maxHeight: '52px',
+                      maxWidth: '190px',
+                      objectFit: 'contain',
+                      filter: 'grayscale(20%)',
+                      transition: 'filter 0.25s ease',
+                    }}
+                    className="partner-logo-img"
+                    onError={(e) => {
+                      (e.target as HTMLElement).style.display = 'none';
+                    }}
+                  />
+                </div>
+              ) : null}
               <strong style={{ fontSize: '0.96rem', color: 'var(--navy-900, #0a2540)', display: 'block', marginBottom: '0.35rem' }}>
-                {p.name}
+                {p.displayName || p.name}
               </strong>
               <span style={{ fontSize: '0.76rem', color: 'var(--muted, #556270)', backgroundColor: 'var(--silver-100, #f8f9fa)', padding: '0.2rem 0.65rem', borderRadius: '9999px' }}>
                 {p.relationshipLabel}
@@ -170,22 +201,27 @@ export const PartnerMarquee: React.FC<PartnerMarqueeProps> = ({
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
-              <div style={{ height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem', width: '100%' }}>
-                <img
-                  src={p.logoPlaceholder}
-                  alt={p.name}
-                  style={{
-                    maxHeight: '52px',
-                    maxWidth: '190px',
-                    objectFit: 'contain',
-                    filter: 'grayscale(20%)',
-                    transition: 'filter 0.25s ease',
-                  }}
-                  className="partner-logo-img"
-                />
-              </div>
+              {getPartnerLogo(p) ? (
+                <div style={{ height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem', width: '100%' }}>
+                  <img
+                    src={getPartnerLogo(p)!}
+                    alt={p.displayName || p.name}
+                    style={{
+                      maxHeight: '52px',
+                      maxWidth: '190px',
+                      objectFit: 'contain',
+                      filter: 'grayscale(20%)',
+                      transition: 'filter 0.25s ease',
+                    }}
+                    className="partner-logo-img"
+                    onError={(e) => {
+                      (e.target as HTMLElement).style.display = 'none';
+                    }}
+                  />
+                </div>
+              ) : null}
               <strong style={{ fontSize: '0.96rem', color: 'var(--navy-900, #0a2540)', display: 'block', marginBottom: '0.35rem' }}>
-                {p.name}
+                {p.displayName || p.name}
               </strong>
               <span style={{ fontSize: '0.76rem', color: 'var(--muted, #556270)', backgroundColor: 'var(--silver-100, #f8f9fa)', padding: '0.2rem 0.65rem', borderRadius: '9999px' }}>
                 {p.relationshipLabel}

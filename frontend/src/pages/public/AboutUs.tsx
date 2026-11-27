@@ -42,11 +42,21 @@ export const AboutUs: React.FC = () => {
   const { stats, statsAsOf } = useStatistics([
     'clients_serviced',
     'mf_folios',
-    'demat_accounts',
     'insurance_policies_total',
   ]);
 
-  const confirmedPartners = partnersData.filter((p) => p.status === 'confirmed');
+  // Confirmed institutional partners with dedicated SVG logo files only
+  const confirmedPartners = (partnersData as any[]).filter(
+    (p) =>
+      ['insurer', 'broking'].includes(p.category) &&
+      (p.status === 'confirmed' || p.confirmed) &&
+      p.permissionToDisplay !== false &&
+      p.logo !== null
+  );
+
+  const getPartnerLogo = (partner: any) => {
+    return partner.logo || `/images/partners/${partner.id}.svg`;
+  };
   const abhilash = teamData.find((t) => t.id === 'abhilash-chudasama') || teamData[0];
   const kajal = teamData.find((t) => t.id === 'kajal-chudasama') || teamData[1];
 
@@ -229,7 +239,6 @@ export const AboutUs: React.FC = () => {
                     border: '1px solid rgba(215, 217, 220, 0.18)',
                   }}
                 >
-                  <span style={{ color: 'var(--red-400)', fontSize: '1rem' }}>👥</span>
                   <div style={{ fontSize: '0.85rem' }}>
                     <strong style={{ color: 'var(--white)', marginRight: '0.35rem' }}>
                       <AnimatedNum value="2500+" isDark />
@@ -250,7 +259,6 @@ export const AboutUs: React.FC = () => {
                     border: '1px solid rgba(215, 217, 220, 0.18)',
                   }}
                 >
-                  <span style={{ color: 'var(--red-400)', fontSize: '1rem' }}>📈</span>
                   <div style={{ fontSize: '0.85rem' }}>
                     <strong style={{ color: 'var(--white)', marginRight: '0.35rem' }}>
                       <AnimatedNum value="1200+" isDark />
@@ -271,12 +279,11 @@ export const AboutUs: React.FC = () => {
                     border: '1px solid rgba(215, 217, 220, 0.18)',
                   }}
                 >
-                  <span style={{ color: 'var(--red-400)', fontSize: '1rem' }}>📊</span>
                   <div style={{ fontSize: '0.85rem' }}>
                     <strong style={{ color: 'var(--white)', marginRight: '0.35rem' }}>
-                      <AnimatedNum value="800+" isDark />
+                      <AnimatedNum value="570+" isDark />
                     </strong>
-                    <span style={{ color: 'var(--silver-400)' }}>Demat A/Cs</span>
+                    <span style={{ color: 'var(--silver-400)' }}>Policies</span>
                   </div>
                 </div>
               </div>
@@ -968,13 +975,16 @@ export const AboutUs: React.FC = () => {
                 title={`${partner.name} — ${partner.relationshipLabel}`}
               >
                 <img
-                  src={partner.logoPlaceholder}
+                  src={getPartnerLogo(partner)}
                   alt={partner.name}
                   style={{
                     maxHeight: '65px',
                     maxWidth: '180px',
                     objectFit: 'contain',
                     marginBottom: '0.75rem',
+                  }}
+                  onError={(e) => {
+                    (e.target as HTMLElement).style.display = 'none';
                   }}
                 />
                 <span style={{ fontSize: '0.75rem', color: 'var(--muted)', fontWeight: 600 }}>
@@ -995,13 +1005,16 @@ export const AboutUs: React.FC = () => {
                 title={`${partner.name} — ${partner.relationshipLabel}`}
               >
                 <img
-                  src={partner.logoPlaceholder}
+                  src={getPartnerLogo(partner)}
                   alt={partner.name}
                   style={{
                     maxHeight: '65px',
                     maxWidth: '180px',
                     objectFit: 'contain',
                     marginBottom: '0.75rem',
+                  }}
+                  onError={(e) => {
+                    (e.target as HTMLElement).style.display = 'none';
                   }}
                 />
                 <span style={{ fontSize: '0.75rem', color: 'var(--muted)', fontWeight: 600 }}>

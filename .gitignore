@@ -1,3 +1,7 @@
+# ==============================================================================
+# Lotus Capital — Comprehensive .gitignore
+# ==============================================================================
+
 # Dependencies
 node_modules/
 frontend/node_modules/
@@ -5,39 +9,102 @@ backend/.venv/
 .venv/
 env/
 venv/
+ENV/
+env.bak/
+venv.bak/
 
-# Build artifacts
+# Production Build Outputs
 dist/
 frontend/dist/
 build/
+out/
 *.egg-info/
+.eggs/
 
-# Python cache & databases
+# Python Cache, Bytecode & Testing
 __pycache__/
 */__pycache__/
 */*/__pycache__/
 */*/*/__pycache__/
 *.py[cod]
 *$py.class
+*.so
+.pytest_cache/
+backend/.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Databases & Local Data Stores
 *.db
 *.sqlite
 *.sqlite3
-.pytest_cache/
-backend/.pytest_cache/
+*.db-journal
+*.db-wal
+*.db-shm
+backend/*.db
 
-# Logs & temp files
+# Temporary Browsers & Test Automation Artifacts
+.tmp_chrome*/
+.tmp_chrome_r6/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Performance Audits & Load Test Dumps (Local run reports)
+docs/autocannon-results.txt
+docs/gitleaks-report.json
+docs/lighthouse-mobile*
+docs/screenshots/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.env
+*.pem
+*.key
+*.cert
+*.crt
+
+# System Logs & Runtime Temp Files
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.tmp
+*.temp
 
-# Environment files
-.env
-.env.local
-.env.*.local
-*.env
-
-# OS files
+# Operating System Artifacts
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+[Dd]esktop.ini
+
+# IDE & Editor Directories
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# Local Development Scripts & One-off Scratch Files
+tools/
+scripts/run_autocannon.ps1
+scripts/run_lighthouse.ps1
+scripts/capture_screenshots.mjs
+scripts/capture_round6_screenshots.mjs

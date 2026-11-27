@@ -16,10 +16,9 @@ The final text uses the confirmed legal and trading name.
 |---|---|
 | 2,500+ | Clients serviced |
 | 1,200+ | Mutual fund folios |
-| 800+ | Equity demat accounts |
 | 570+ | Insurance policies (250+ health, 180+ life, 140+ motor) |
 
-"As of [date]." The ₹50 crore+ figure appears here only after its definition is confirmed. See `00-client-data-register.md`.
+"As of [date]." Note: Equity demat accounts figure retired from public display at client request. The ₹50 crore+ figure appears here only after its definition is confirmed. See `00-client-data-register.md`.
 
 ## 4. Leadership
 - **Abhilash Dineshchandra Chudasama** — [designation as confirmed, for example Proprietor]. AMFI-registered Mutual Fund Distributor (ARN-160174). Short biography and photograph after approval.

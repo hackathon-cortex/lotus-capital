@@ -13,7 +13,7 @@
     {
       "id": "stat-strip",
       "type": "statStrip",
-      "statIds": ["clients_serviced", "insurance_policies_total", "mf_folios", "demat_accounts"]
+      "statIds": ["clients_serviced", "mf_folios", "insurance_policies_total"]
     },
     {
       "id": "services-grid",

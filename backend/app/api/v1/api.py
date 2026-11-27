@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     media,
     seo,
     audit,
+    partners,
 )
 
 api_router = APIRouter()
@@ -18,6 +19,7 @@ api_router = APIRouter()
 api_router.include_router(health.router, tags=["Health"])
 api_router.include_router(enquiries.router, tags=["Enquiries"])
 api_router.include_router(statistics.router, tags=["Statistics"])
+api_router.include_router(partners.router, tags=["Partners"])
 api_router.include_router(services.router, tags=["Services"])
 api_router.include_router(content.router, tags=["Content"])
 api_router.include_router(seo.router, tags=["SEO"])

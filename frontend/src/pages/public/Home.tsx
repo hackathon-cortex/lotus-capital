@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import seoData from '@content/data/seo.json';
+import disclaimersData from '@content/data/disclaimers.json';
 import partnersData from '@content/data/partners.json';
 import faqsData from '@content/data/faqs.json';
 import registrationsData from '@content/data/registrations.json';
@@ -29,16 +30,12 @@ export const Home: React.FC = () => {
   const mfProgress = useScrollProgress(mfBoardRef);
   const equityProgress = useScrollProgress(equityBoardRef);
 
-  // Statistics from single source of truth
+  // Statistics from single source of truth (3-item reflow)
   const { stats: mainStats } = useStatistics([
     'clients_serviced',
-    'aum_total',
     'mf_folios',
-    'demat_accounts',
+    'insurance_policies_total',
   ]);
-
-  // Hash scroll listener for direct section navigation
-  const { stats: secondaryStats } = useStatistics(['insurance_policies_total']);
 
   useEffect(() => {
     if (window.location.hash) {
@@ -65,11 +62,18 @@ export const Home: React.FC = () => {
   const bseReg = registrationsData.find((r) => r.id === 'religare_ap_bse');
 
   // Confirmed partners only
-  const confirmedPartners = partnersData.filter((p) => p.status === 'confirmed');
+  // Confirmed institutional partners with dedicated SVG logo files only
+  const confirmedPartners = partnersData.filter(
+    (p) =>
+      ['insurer', 'broking'].includes(p.category) &&
+      (p.status === 'confirmed' || p.confirmed) &&
+      p.permissionToDisplay !== false &&
+      p.logo !== null
+  );
 
-  // Partner logo mapping (check /images/partners/ and fallback to /assets/)
+  // Partner logo mapping
   const getPartnerLogo = (partner: typeof partnersData[0]) => {
-    return `/images/partners/${partner.id}.svg`;
+    return partner.logo || `/images/partners/${partner.id}.svg`;
   };
 
   return (
@@ -111,6 +115,11 @@ export const Home: React.FC = () => {
             src="/images/hero.svg"
             alt="Lotus Capital — Partnering Wealth Creation"
             className="home-hero__image anim-settle"
+            loading="eager"
+            {...({ fetchpriority: 'high' } as any)}
+            decoding="async"
+            width={1024}
+            height={575}
           />
           <div className="home-hero__scrim" />
         </div>
@@ -193,16 +202,33 @@ export const Home: React.FC = () => {
           }}
           data-reveal
         >
-          {/* Row of four chips: clients, aum, folios, demat */}
-          <div className="grid grid-cols-2 grid-cols-md-4" style={{ gap: '1.75rem', textAlign: 'center' }}>
+          {/* Row of three chips: clients, folios, insurance policies (Horizontal 3-column row on tablet & desktop) */}
+          <div
+            className="grid grid-cols-1 grid-cols-md-3"
+            style={{
+              gap: '1.75rem',
+              textAlign: 'center',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
             {mainStats.map((stat) => (
-              <div key={stat.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div
+                key={stat.id}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '0.5rem 1rem',
+                }}
+              >
                 <div
                   data-numeral="true"
                   style={{
                     fontFamily: 'var(--font-heading)',
                     fontWeight: 700,
-                    fontSize: 'clamp(1.85rem, 2.8vw, 2.4rem)',
+                    fontSize: 'clamp(2rem, 3vw, 2.5rem)',
                     color: 'var(--navy-900)',
                     lineHeight: 1.15,
                     whiteSpace: 'nowrap',
@@ -214,10 +240,10 @@ export const Home: React.FC = () => {
                 >
                   {stat.value}
                 </div>
-                <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink)', marginTop: '0.35rem' }}>
+                <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--ink)', marginTop: '0.4rem' }}>
                   {stat.label}
                 </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
                   {stat.asOfText}
                 </div>
                 {stat.isUnverified && (
@@ -241,50 +267,6 @@ export const Home: React.FC = () => {
               </div>
             ))}
           </div>
-
-          {/* Centered policy badge */}
-          {secondaryStats.length > 0 && (
-            <div
-              style={{
-                marginTop: '1.5rem',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid var(--silver-200)',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.6rem',
-                  backgroundColor: 'var(--silver-100)',
-                  padding: '0.45rem 1.25rem',
-                  borderRadius: 'var(--radius-pill)',
-                  border: '1px solid var(--silver-300)',
-                  fontSize: '0.85rem',
-                  color: 'var(--navy-900)',
-                }}
-              >
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--red-500)' }} />
-                <span>
-                  <strong
-                    data-numeral="true"
-                    style={{
-                      whiteSpace: 'nowrap',
-                      writingMode: 'horizontal-tb',
-                      fontVariantNumeric: 'tabular-nums',
-                      flexShrink: 0,
-                      minWidth: 'max-content',
-                    }}
-                  >
-                    570+
-                  </strong> Insurance Policies Serviced across Health, Life & Motor
-                </span>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Scroll Cue Visible Below the Card */}
@@ -339,6 +321,10 @@ export const Home: React.FC = () => {
                 <img
                   src={ownerPhoto}
                   alt="Abhilash Dineshchandra Chudasama — Proprietor"
+                  loading="lazy"
+                  decoding="async"
+                  width={420}
+                  height={480}
                   style={{ borderRadius: '28px', width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
@@ -367,7 +353,7 @@ export const Home: React.FC = () => {
                 touch after the first conversation. Our approach is to explain options, costs and risks clearly before proceeding.
               </p>
 
-              {/* 3 Pill Stat Chips with small icon and soft shadow */}
+              {/* 3 Pill Stat Chips with soft shadow */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '2rem' }}>
                 <div
                   style={{
@@ -382,7 +368,6 @@ export const Home: React.FC = () => {
                     gap: '0.45rem',
                   }}
                 >
-                  <span style={{ color: 'var(--navy-700)' }}>👥</span>
                   <strong style={{ color: 'var(--navy-900)' }}>2,500+</strong>
                   <span style={{ color: 'var(--muted)' }}>Clients Serviced</span>
                 </div>
@@ -400,7 +385,6 @@ export const Home: React.FC = () => {
                     gap: '0.45rem',
                   }}
                 >
-                  <span style={{ color: 'var(--navy-700)' }}>📊</span>
                   <strong style={{ color: 'var(--navy-900)' }}>1,200+</strong>
                   <span style={{ color: 'var(--muted)' }}>Mutual Fund Folios</span>
                 </div>
@@ -418,9 +402,8 @@ export const Home: React.FC = () => {
                     gap: '0.45rem',
                   }}
                 >
-                  <span style={{ color: 'var(--navy-700)' }}>🏛️</span>
-                  <strong style={{ color: 'var(--navy-900)' }}>800+</strong>
-                  <span style={{ color: 'var(--muted)' }}>Demat Accounts</span>
+                  <strong style={{ color: 'var(--navy-900)' }}>570+</strong>
+                  <span style={{ color: 'var(--muted)' }}>Insurance Policies</span>
                 </div>
               </div>
 
@@ -638,11 +621,17 @@ export const Home: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.75rem' }}>
                 <span className="arrow-link" style={{ color: 'var(--red-600)' }}>
                   <span>Explore Mutual Funds</span>
                   <span className="arrow-icon">&rarr;</span>
                 </span>
+              </div>
+
+              <div style={{ borderTop: '1px solid var(--silver-200)', paddingTop: '0.75rem' }}>
+                <p style={{ fontSize: '0.74rem', color: 'var(--muted)', lineHeight: '1.45', margin: 0 }}>
+                  {disclaimersData.footer_disclaimer}
+                </p>
               </div>
             </Link>
 
@@ -800,7 +789,7 @@ export const Home: React.FC = () => {
                     🏛️
                   </div>
                   <span style={{ fontSize: '0.75rem', color: 'var(--navy-800)', fontWeight: 600, backgroundColor: 'var(--white)', padding: '0.25rem 0.65rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--silver-300)' }}>
-                    800+ Demat Accounts
+                    Authorised Person partner
                   </span>
                 </div>
                 <h3 style={{ fontSize: '1.15rem', color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
@@ -826,51 +815,6 @@ export const Home: React.FC = () => {
               </span>
             </Link>
 
-            {/* Bento Card: Travel Insurance */}
-            <Link to="/services/general-insurance#travel" className="bento-card-v2" id="card-travel-insurance">
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '10px',
-                      backgroundColor: 'var(--navy-100)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: '1.2rem',
-                    }}
-                  >
-                    ✈️
-                  </div>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--navy-800)', fontWeight: 600, backgroundColor: 'var(--white)', padding: '0.25rem 0.65rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--silver-300)' }}>
-                    Domestic &amp; International
-                  </span>
-                </div>
-                <h3 style={{ fontSize: '1.15rem', color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
-                  Travel Insurance
-                </h3>
-                <p style={{ fontSize: '0.86rem', color: 'var(--muted)', lineHeight: '1.5', margin: '0 0 1rem' }}>
-                  Cover for trips in India and abroad. Coverage and exclusions depend on the policy; ask us what is included.
-                </p>
-
-                {/* Neutral Mockup */}
-                <div style={{ backgroundColor: 'var(--white)', borderRadius: '12px', padding: '0.85rem', border: '1px solid var(--silver-300)', marginBottom: '1rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--navy-700)', fontWeight: 600 }}>Trip Protection</span>
-                    <span style={{ fontSize: '0.65rem', color: 'var(--muted)' }}>Ask what is included</span>
-                  </div>
-                  <div style={{ height: '7px', backgroundColor: 'var(--silver-200)', borderRadius: '4px', width: '80%', marginBottom: '6px' }} />
-                  <div style={{ height: '7px', backgroundColor: 'var(--silver-200)', borderRadius: '4px', width: '50%' }} />
-                </div>
-              </div>
-              <span className="arrow-link">
-                <span>Explore Travel Insurance</span>
-                <span className="arrow-icon">&rarr;</span>
-              </span>
-            </Link>
-
             {/* Bento Card 6: More Solutions */}
             <Link to="/investments/other-solutions" className="bento-card-v2">
               <div>
@@ -890,20 +834,20 @@ export const Home: React.FC = () => {
                     💼
                   </div>
                   <span style={{ fontSize: '0.75rem', color: 'var(--navy-800)', fontWeight: 600, backgroundColor: 'var(--white)', padding: '0.25rem 0.65rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--silver-300)' }}>
-                    ₹50 Lakh+ in FDs
+                    FDs, Bonds, Real Estate &amp; Loans
                   </span>
                 </div>
                 <h3 style={{ fontSize: '1.15rem', color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
-                  Fixed Deposits & Bonds
+                  Fixed Income &amp; More Solutions
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: 'var(--muted)', lineHeight: '1.5', margin: '0 0 1rem' }}>
-                  Corporate FDs, Government Securities, Sovereign Gold Bonds and National Pension System (NPS).
+                  Corporate FDs, Government Securities, NPS, real estate facilitation, and loan assistance.
                 </p>
 
                 {/* Neutral Mockup */}
                 <div style={{ backgroundColor: 'var(--white)', borderRadius: '12px', padding: '0.85rem', border: '1px solid var(--silver-300)', marginBottom: '1rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--navy-700)', fontWeight: 600 }}>Capital Preservation</span>
+                    <span style={{ fontSize: '0.7rem', color: 'var(--navy-700)', fontWeight: 600 }}>Capital Preservation &amp; Financing</span>
                     <span style={{ fontSize: '0.65rem', color: 'var(--muted)' }}>Sample layout</span>
                   </div>
                   <div style={{ height: '7px', backgroundColor: 'var(--silver-200)', borderRadius: '4px', width: '70%', marginBottom: '6px' }} />
@@ -1125,7 +1069,7 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* Bottom Count-up Chip for 800+ demat accounts */}
+          {/* Non-Numeric Card: Open a demat account with Religare Authorised Person note */}
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
             <div
               style={{
@@ -1138,8 +1082,8 @@ export const Home: React.FC = () => {
                 gap: '0.75rem',
               }}
             >
-              <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--white)' }}>800+</span>
-              <span style={{ fontSize: '0.85rem', color: 'var(--silver-300)' }}>demat accounts serviced</span>
+              <span style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--white)' }}>Open a demat account</span>
+              <span style={{ fontSize: '0.82rem', color: 'var(--silver-300)' }}>&bull; Religare Broking Limited Authorised Person</span>
             </div>
           </div>
 
@@ -1421,7 +1365,7 @@ export const Home: React.FC = () => {
                 boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
               }}
             >
-              <strong>800+</strong> Demat Accounts
+              <strong>2,500+</strong> Clients Serviced
             </div>
 
             <div
@@ -1598,6 +1542,323 @@ export const Home: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Dedicated Section for Associate Developers and Associate Lenders */}
+      </section>
+
+      {/* =========================================================
+          8B. ASSOCIATE DEVELOPERS & LENDERS (Editorial Index Showcase)
+         ========================================================= */}
+      <section
+        id="home-associates"
+        className="section-padding stacked-section"
+        data-tone="light"
+        data-reveal
+        style={{
+          backgroundColor: '#f8fafc',
+          borderTop: '1px solid var(--silver-200, #e2e8f0)',
+          borderBottom: '1px solid var(--silver-200, #e2e8f0)',
+          padding: '4.5rem 1.5rem',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+          }}
+        >
+          {/* Header */}
+          <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+            <span
+              style={{
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                color: 'var(--crimson-600, #a01720)',
+                textTransform: 'uppercase',
+                display: 'block',
+                marginBottom: '0.4rem',
+              }}
+            >
+              DIRECTORY & REFERRAL ASSOCIATIONS
+            </span>
+            <h3
+              style={{
+                fontFamily: 'Cinzel, Georgia, serif',
+                fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)',
+                color: 'var(--navy-950, #051329)',
+                margin: '0 0 0.6rem 0',
+              }}
+            >
+              Associate Developers & Lending Partners
+            </h3>
+            <p
+              style={{
+                color: 'var(--slate-600, #5a6a80)',
+                fontSize: '0.98rem',
+                maxWidth: '740px',
+                margin: '0 auto',
+                lineHeight: 1.6,
+              }}
+            >
+              Strategic corporate relationships supporting residential, commercial property opportunities, and institutional credit assistance across Gujarat.
+            </p>
+          </div>
+
+          {/* Clean 2-Column Split Directory */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gap: '2rem',
+              marginBottom: '2rem',
+            }}
+          >
+            {/* Left Column: Associate Developers */}
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '24px',
+                border: '1.5px solid var(--silver-300, #d7d9dc)',
+                padding: '2.25rem 2rem',
+                boxShadow: '0 4px 20px rgba(10, 37, 64, 0.04)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+                  <h4
+                    style={{
+                      fontFamily: 'Cinzel, Georgia, serif',
+                      fontSize: '1.25rem',
+                      color: 'var(--navy-900, #0A2540)',
+                      margin: 0,
+                      fontWeight: 700,
+                    }}
+                  >
+                    Associate Developers
+                  </h4>
+                  <span
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      color: 'var(--navy-700, #123D67)',
+                      backgroundColor: 'rgba(18, 61, 103, 0.08)',
+                      padding: '0.25rem 0.65rem',
+                      borderRadius: '9999px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.06em',
+                    }}
+                  >
+                    Gujarat Region
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.86rem', color: 'var(--muted, #556270)', marginBottom: '1.5rem', lineHeight: 1.5 }}>
+                  Prominent developer associations across Vadodara, Ahmedabad, and GIFT City.
+                </p>
+
+                {/* Structured Pill-Chip Grid */}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '0.65rem',
+                  }}
+                >
+                  {partnersData
+                    .filter((p) => p.category === 'developer' && p.confirmed && p.permissionToDisplay)
+                    .map((d) => (
+                      <div
+                        key={d.id}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.5rem',
+                          backgroundColor: '#f8fafc',
+                          border: '1px solid var(--silver-300, #d7d9dc)',
+                          borderRadius: '12px',
+                          padding: '0.55rem 0.95rem',
+                          transition: 'all 0.2s ease',
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: '6px',
+                            height: '6px',
+                            borderRadius: '50%',
+                            backgroundColor: 'var(--crimson-600, #a01720)',
+                          }}
+                        />
+                        <strong
+                          style={{
+                            fontFamily: 'Poppins, sans-serif',
+                            fontSize: '0.88rem',
+                            color: 'var(--navy-900, #0A2540)',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {d.displayName}
+                        </strong>
+                        <span
+                          style={{
+                            fontSize: '0.7rem',
+                            color: 'var(--slate-500, #64748b)',
+                          }}
+                        >
+                          • Associate developer
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* RERA Notice */}
+              <div
+                style={{
+                  marginTop: '1.75rem',
+                  paddingTop: '1rem',
+                  borderTop: '1px solid var(--silver-200, #e2e8f0)',
+                  fontSize: '0.76rem',
+                  color: 'var(--slate-500, #64748b)',
+                  lineHeight: 1.5,
+                }}
+              >
+                Real estate projects are subject to respective Gujarat RERA registrations. Lotus Capital does not guarantee returns or project completion.
+              </div>
+            </div>
+
+            {/* Right Column: Associate Lenders */}
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '24px',
+                border: '1.5px solid var(--silver-300, #d7d9dc)',
+                padding: '2.25rem 2rem',
+                boxShadow: '0 4px 20px rgba(10, 37, 64, 0.04)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+                  <h4
+                    style={{
+                      fontFamily: 'Cinzel, Georgia, serif',
+                      fontSize: '1.25rem',
+                      color: 'var(--navy-900, #0A2540)',
+                      margin: 0,
+                      fontWeight: 700,
+                    }}
+                  >
+                    Associate Lenders
+                  </h4>
+                  <span
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      color: 'var(--navy-700, #123D67)',
+                      backgroundColor: 'rgba(18, 61, 103, 0.08)',
+                      padding: '0.25rem 0.65rem',
+                      borderRadius: '9999px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.06em',
+                    }}
+                  >
+                    Banking & NBFC
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.86rem', color: 'var(--muted, #556270)', marginBottom: '1.5rem', lineHeight: 1.5 }}>
+                  Institutional banking and NBFC associations for retail and commercial loan requirements.
+                </p>
+
+                {/* Structured Pill-Chip Grid */}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '0.65rem',
+                  }}
+                >
+                  {partnersData
+                    .filter((p) => p.category === 'lender' && p.confirmed && p.permissionToDisplay)
+                    .map((l) => (
+                      <div
+                        key={l.id}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.5rem',
+                          backgroundColor: '#f8fafc',
+                          border: '1px solid var(--silver-300, #d7d9dc)',
+                          borderRadius: '12px',
+                          padding: '0.55rem 0.95rem',
+                          transition: 'all 0.2s ease',
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: '6px',
+                            height: '6px',
+                            borderRadius: '50%',
+                            backgroundColor: 'var(--navy-700, #123D67)',
+                          }}
+                        />
+                        <strong
+                          style={{
+                            fontFamily: 'Poppins, sans-serif',
+                            fontSize: '0.88rem',
+                            color: 'var(--navy-900, #0A2540)',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {l.displayName}
+                        </strong>
+                        <span
+                          style={{
+                            fontSize: '0.7rem',
+                            color: 'var(--slate-500, #64748b)',
+                          }}
+                        >
+                          • Associate lender
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* Credit Notice */}
+              <div
+                style={{
+                  marginTop: '1.75rem',
+                  paddingTop: '1rem',
+                  borderTop: '1px solid var(--silver-200, #e2e8f0)',
+                  fontSize: '0.76rem',
+                  color: 'var(--slate-500, #64748b)',
+                  lineHeight: 1.5,
+                }}
+              >
+                Lotus Capital is not a lender. Loan sanctioning, interest rates, credit appraisal, and processing timelines are at the sole discretion of the respective lending institution.
+              </div>
+            </div>
+          </div>
+
+          {/* Master Non-Endorsement & Association Disclaimer Note */}
+          <p
+            style={{
+              textAlign: 'center',
+              fontSize: '0.76rem',
+              color: 'var(--slate-500, #64748b)',
+              maxWidth: '880px',
+              margin: '0 auto',
+              lineHeight: 1.55,
+            }}
+          >
+            Names are displayed to indicate business associations. Real estate projects are subject to respective Gujarat RERA registrations. Lotus Capital does not guarantee returns, rates, approvals, or project completion. Lotus Capital is not a lender. Trademarks belong to their respective owners.
+          </p>
         </div>
       </section>
 

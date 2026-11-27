@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useCountUp } from '../../hooks/useCountUp';
+
 
 interface EquityMarketBoardProps {
   onActionClick?: (targetId: string, chipId?: string) => void;
 }
 
 export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionClick }) => {
-  const accountsCount = useCountUp(800, 1600);
   const [isRendered, setIsRendered] = useState(false);
 
   useEffect(() => {
@@ -131,38 +130,38 @@ export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionCl
             </span>
           </div>
 
-          {/* 800+ Count-Up Metric Card */}
+          {/* Non-Numeric Card: Open a demat account with Religare Authorised Person note */}
           <div
             style={{
               display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.35rem 0.85rem',
+              flexDirection: 'column',
+              gap: '0.2rem',
+              padding: '0.4rem 0.85rem',
               backgroundColor: 'rgba(255, 255, 255, 0.07)',
               borderRadius: '12px',
               border: '1px solid rgba(215, 217, 220, 0.2)',
+              maxWidth: '220px',
             }}
           >
             <span
               style={{
-                fontFamily: 'Playfair Display, Georgia, serif',
-                fontSize: '1.2rem',
-                fontWeight: 700,
+                fontFamily: 'var(--font-heading, Poppins, sans-serif)',
+                fontSize: '0.85rem',
+                fontWeight: 600,
                 color: '#FFFFFF',
-                lineHeight: 1,
+                lineHeight: 1.2,
               }}
             >
-              {accountsCount}+
+              Open a demat account
             </span>
             <span
               style={{
-                fontSize: '0.72rem',
+                fontSize: '0.7rem',
                 color: '#8FA3C8',
                 lineHeight: 1.2,
-                fontWeight: 500,
               }}
             >
-              Demat Accounts<br />Serviced
+              Religare Broking Limited Authorised Person
             </span>
           </div>
         </div>

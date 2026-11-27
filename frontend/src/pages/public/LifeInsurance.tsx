@@ -30,8 +30,8 @@ export const LifeInsurance: React.FC = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['term']);
 
   // Confirmed Life Insurance Partners (Bharti AXA Life as priority partner, HDFC Life, ICICI Prudential, LIC)
-  const confirmedLifePartners: PartnerItem[] = (partnersData as PartnerItem[]).filter(
-    (p) => p.status === 'confirmed' && (
+  const confirmedLifePartners: PartnerItem[] = (partnersData as any[]).filter(
+    (p) => (p.status === 'confirmed' || p.confirmed) && p.permissionToDisplay !== false && (
       p.id === 'bharti_axa' ||
       p.id === 'hdfc_life' ||
       p.id === 'icici_prudential' ||

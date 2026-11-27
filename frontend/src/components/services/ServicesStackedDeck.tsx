@@ -80,7 +80,7 @@ export const SERVICES_DECK_CARDS: StackDeckCard[] = [
     numeral: '05',
     title: 'Equity & Investments',
     descriptor: 'Understand demat, trading and IPO access, and equity market risk.',
-    dataChip: '800+ demat accounts',
+    dataChip: 'Authorised Person partner',
     path: '/investments/equity',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -82,6 +82,10 @@ export const InsightArticle: React.FC = () => {
     article.relatedService === 'general-insurance' ||
     article.relatedService === 'life-insurance';
 
+  const isMutualFunds =
+    article.category.toLowerCase().includes('mutual fund') ||
+    article.relatedService === 'mutual-funds';
+
   // Service label and destination link
   const getServiceInfo = (serviceKey?: string) => {
     switch (serviceKey) {
@@ -338,6 +342,7 @@ export const InsightArticle: React.FC = () => {
                   faqs={article.faqs}
                   sources={article.sources}
                   isInsurance={isInsurance}
+                  isMutualFunds={isMutualFunds}
                 />
               </div>
 

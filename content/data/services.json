@@ -140,8 +140,8 @@
     "title": "Equity & Investments",
     "shortDescription": "Demat, trading and IPO access through our broking partner.",
     "category": "investment",
-    "statId": "demat_accounts",
-    "statDisplayText": "800+ demat accounts",
+    "statId": null,
+    "statDisplayText": "Authorised Person partner",
     "path": "/investments/equity",
     "theme": {
       "accent": "#4F5FB0",

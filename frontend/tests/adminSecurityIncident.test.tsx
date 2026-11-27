@@ -59,8 +59,6 @@ describe('Admin Security Incident Remediation & Fail-Closed Behavior', () => {
   });
 
   it('preserves deep link target in ?next= parameter on unauthenticated redirect', async () => {
-    let capturedLocation: any = null;
-
     const LocationSpy = () => {
       const loc = window.location;
       return <div data-testid="login-view">{loc.pathname}</div>;

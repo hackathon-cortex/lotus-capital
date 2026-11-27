@@ -6,6 +6,8 @@ import { ServiceHero } from '../../components/insurance/ServiceHero';
 import { EnquiryForm } from '../../components/enquiry/EnquiryForm';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { FaqAccordion } from '../../components/insurance/FaqAccordion';
+import { AssociateStrip } from '../../components/common/AssociateStrip';
+import { ReferenceTimelinePipeline } from '../../components/common/ReferenceTimelinePipeline';
 
 export const RohiniCashlessEmpanelment: React.FC = () => {
   const seo = (seoData as any)['/services/rohini-cashless-empanelment'] || {
@@ -141,6 +143,16 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
           style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}
         >
           <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            {/* Hospital Clientele Associate Strip */}
+            <div style={{ marginBottom: '3.5rem' }}>
+              <AssociateStrip
+                category="hospital-client"
+                title="Our hospital clientele"
+                subtitle="Hospitals we work with across Gujarat"
+                smallPrint="Names are shown to indicate professional consultation and empanelment assistance associations."
+              />
+            </div>
+
             <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem' }}>
               <span className="eyebrow-rule" style={{ margin: '0 auto 0.75rem' }} />
               <span className="eyebrow">REGULATORY FRAMEWORK</span>
@@ -221,14 +233,14 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
           </div>
         </section>
 
-        {/* 3. REGISTRATION STEPS (1-5) */}
+        {/* 3. REGISTRATION STEPS (1-5) AS CONNECTED TIMELINE GRAPH */}
         <section
           id="steps"
           data-tone="light"
           className="section-padding bg-light stacked-section"
           style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid var(--silver-300, #d7d9dc)' }}
         >
-          <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
             <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3rem' }}>
               <span className="eyebrow">REGISTRATION WORKFLOW</span>
               <h2
@@ -246,54 +258,100 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
               </p>
             </div>
 
+            {/* Connected Timeline Stepper */}
             <div
+              className="rohini-timeline-graph"
               style={{
+                position: 'relative',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: '1.25rem',
+                gap: '1.5rem',
+                alignItems: 'stretch',
               }}
             >
-              {rohiniData.registrationSteps.map((s) => (
+              {/* Connecting Track Line for Desktop */}
+              <div
+                className="rohini-timeline-track"
+                style={{
+                  position: 'absolute',
+                  top: '36px',
+                  left: '40px',
+                  right: '40px',
+                  height: '3px',
+                  background: 'linear-gradient(to right, rgba(185, 28, 28, 0.2) 0%, rgba(185, 28, 28, 0.8) 50%, rgba(185, 28, 28, 0.2) 100%)',
+                  zIndex: 1,
+                  display: 'none',
+                }}
+              />
+
+              {rohiniData.registrationSteps.map((s, idx) => (
                 <div
                   key={s.step}
+                  className="rohini-timeline-node"
                   style={{
                     backgroundColor: '#ffffff',
-                    borderRadius: '18px',
-                    padding: '1.5rem',
-                    border: '1px solid var(--silver-300, #d7d9dc)',
-                    boxShadow: '0 2px 8px rgba(10,37,64,0.04)',
+                    borderRadius: '20px',
+                    padding: '1.75rem 1.4rem',
+                    border: '1.5px solid var(--silver-300, #d7d9dc)',
+                    boxShadow: '0 4px 16px rgba(10,37,64,0.05)',
                     display: 'flex',
                     flexDirection: 'column',
+                    position: 'relative',
+                    zIndex: 2,
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
                   }}
                 >
                   <div
                     style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '50%',
-                      backgroundColor: 'rgba(217, 35, 45, 0.1)',
-                      color: 'var(--red-600, #b91c1c)',
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'center',
-                      fontWeight: 700,
-                      fontSize: '0.9rem',
+                      justifyContent: 'space-between',
                       marginBottom: '1rem',
                     }}
                   >
-                    0{s.step}
+                    <div
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '50%',
+                        backgroundColor: 'var(--red-600, #b91c1c)',
+                        color: '#ffffff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontWeight: 700,
+                        fontSize: '0.92rem',
+                        boxShadow: '0 2px 8px rgba(185, 28, 28, 0.35)',
+                      }}
+                    >
+                      0{s.step}
+                    </div>
+                    {idx < rohiniData.registrationSteps.length - 1 && (
+                      <span
+                        className="rohini-step-arrow"
+                        style={{
+                          color: 'var(--red-600, #b91c1c)',
+                          fontSize: '1.1rem',
+                          fontWeight: 700,
+                          opacity: 0.6,
+                        }}
+                        aria-hidden="true"
+                      >
+                        &rarr;
+                      </span>
+                    )}
                   </div>
-                  <h4 style={{ fontSize: '1rem', color: 'var(--navy-900, #0a2540)', marginBottom: '0.5rem' }}>
+                  <h4 style={{ fontSize: '1.02rem', color: 'var(--navy-900, #0a2540)', marginBottom: '0.5rem', fontWeight: 600 }}>
                     {s.title}
                   </h4>
-                  <p style={{ fontSize: '0.84rem', color: 'var(--muted, #556270)', lineHeight: 1.5, margin: 0 }}>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--muted, #556270)', lineHeight: 1.55, margin: 0 }}>
                     {s.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+            <div style={{ textAlign: 'center', marginTop: '3rem' }}>
               <a
                 href="https://rohini.iib.gov.in"
                 target="_blank"
@@ -539,72 +597,31 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
           </div>
         </section>
 
-        {/* 6. PROCESS TIMELINE (Steps 1 to 6) */}
-        <section
+        {/* 6. PROCESS TIMELINE: Connected Pipeline Graph */}
+        <ReferenceTimelinePipeline
           id="process"
-          data-tone="light"
-          className="section-padding bg-light stacked-section"
-          style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid var(--silver-300, #d7d9dc)' }}
-        >
-          <div className="container" style={{ maxWidth: '840px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <span className="eyebrow">STEP-BY-STEP ADVISORY</span>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-display, Playfair Display, serif)',
-                  fontSize: 'clamp(2rem, 3.2vw, 2.6rem)',
-                  color: 'var(--navy-900, #0a2540)',
-                  marginBottom: '1rem',
-                }}
-              >
-                Our 6-Step Empanelment Coordination
-              </h2>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'relative' }}>
-              {rohiniData.processTimeline.map((step) => (
-                <div
-                  key={step.step}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '50px 1fr',
-                    gap: '1.25rem',
-                    alignItems: 'start',
-                    padding: '1.25rem 1.5rem',
-                    backgroundColor: '#f8fafc',
-                    borderRadius: '16px',
-                    border: '1px solid var(--silver-300, #d7d9dc)',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '50%',
-                      backgroundColor: 'var(--navy-900, #0a2540)',
-                      color: '#ffffff',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontWeight: 700,
-                      fontSize: '0.95rem',
-                    }}
-                  >
-                    {step.step}
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: '1.05rem', color: 'var(--navy-900, #0a2540)', marginBottom: '0.35rem' }}>
-                      {step.title}
-                    </h4>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--muted, #556270)', lineHeight: 1.5, margin: 0 }}>
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+          ariaLabel="Our 6-Step Empanelment Coordination"
+          eyebrow="STEP-BY-STEP ADVISORY"
+          heading="Our 6-Step Empanelment Coordination"
+          lead="Procedural guidance through the official Insurance Information Bureau of India registry and cashless network coordination."
+          phases={[
+            { label: 'REGISTRY & VERIFICATION', span: 2 },
+            { label: 'DOSSIER COLLATION', span: 2 },
+            { label: 'TPA EMPANELMENT & AUDIT', span: 2 },
+          ]}
+          steps={rohiniData.processTimeline.map((step) => {
+            const stepNum = Number(step.step);
+            return {
+              number: `0${step.step}`,
+              title: step.title,
+              description: step.description,
+              tag: stepNum <= 2 ? 'IIB Registry' : stepNum <= 4 ? 'Dossier Prep' : 'TPA Empanelment',
+            };
+          })}
+          dataTone="light"
+          accentColor="var(--crimson-600, #a01720)"
+          onStepSelect={() => handleActionScroll('enquiry')}
+        />
 
         {/* 7. FAQS (8 Sourced Items) */}
         <FaqAccordion

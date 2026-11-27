@@ -58,6 +58,12 @@
 | 41 | `DELETE` | `/admin/enquiries/{id}` | Bearer Token | `admin`, `super_admin` (or editor if assigned) | `DeleteEnquiryRequest`: `{ reason? }` | `APIResponse[None]` | `AdminLeads.tsx`, `AdminLeadDetailModal.tsx` | Soft-deletes enquiry by setting `deleted_at`, `deleted_by`, and `delete_reason`. Triggers 8-second undo toast in UI. |
 | 42 | `POST` | `/admin/enquiries/{id}/restore` | Bearer Token | `admin`, `super_admin` | `id` path param | `APIResponse[EnquiryRead]` | `AdminLeads.tsx` (Trash tab) | Restores soft-deleted lead back to active leads list. |
 | 43 | `DELETE` | `/admin/enquiries/{id}/permanent` | Bearer Token | `admin`, `super_admin` | `id` path param | `APIResponse[None]` | `AdminLeads.tsx` (Trash tab) | Permanently deletes lead and cascading service relations. Requires typing "DELETE" in UI. Masks PII in audit log. |
+| 44 | `GET` | `/partners` | Public | None | Query: `category?` | `APIResponse[List[PartnerPublicRead]]` | `AssociateStrip.tsx` | Filtered to confirmed, permitted, published partners. |
+| 45 | `GET` | `/admin/partners` | Bearer Token | `editor`, `admin`, `super_admin` | Query: `category?` | `APIResponse[List[PartnerAdminRead]]` | `AdminPartnersAwards.tsx` | Category tabs: `insurer`, `broking`, `developer`, `lender`, `hospital-client`. |
+| 46 | `POST` | `/admin/partners` | Bearer Token | `editor`, `admin`, `super_admin` | `PartnerCreate` | `201 Created`: `APIResponse[PartnerAdminRead]` | `AdminPartnersAwards.tsx` | Partner creation with permissions and name-confirmation flag. Audited. |
+| 47 | `PATCH` | `/admin/partners/{id}` | Bearer Token | `editor`, `admin`, `super_admin` | `PartnerUpdate` | `APIResponse[PartnerAdminRead]` | `AdminPartnersAwards.tsx` | Partner edit & publish toggle. Audited. |
+| 48 | `DELETE` | `/admin/partners/{id}` | Bearer Token | `admin`, `super_admin` | None | `APIResponse[None]` | `AdminPartnersAwards.tsx` | Deletes partner record. Audited. |
+| 49 | `POST` | `/admin/partners/reorder` | Bearer Token | `editor`, `admin`, `super_admin` | `PartnerReorderRequest`: `{ order: [{ id, order }] }` | `APIResponse[List[PartnerAdminRead]]` | `AdminPartnersAwards.tsx` | Category partner reordering. Audited. |
 
 ---
 

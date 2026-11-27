@@ -653,6 +653,42 @@ export const api = {
       });
     },
 
+    getPartners: async (category?: string) => {
+      const qs = category ? `?category=${encodeURIComponent(category)}` : '';
+      const res = await request<any>(`/admin/partners${qs}`);
+      return res?.data || res || [];
+    },
+
+    createPartner: async (data: any) => {
+      const res = await request<any>('/admin/partners', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      });
+      return res?.data || res;
+    },
+
+    updatePartner: async (id: number, data: any) => {
+      const res = await request<any>(`/admin/partners/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      });
+      return res?.data || res;
+    },
+
+    deletePartner: async (id: number) => {
+      return request(`/admin/partners/${id}`, {
+        method: 'DELETE',
+      });
+    },
+
+    reorderPartners: async (order: { id: number; order: number }[]) => {
+      const res = await request<any>('/admin/partners/reorder', {
+        method: 'POST',
+        body: JSON.stringify({ order }),
+      });
+      return res?.data || res;
+    },
+
     getUsers: async () => {
       const res = await request<any>('/admin/users');
       return res?.data || [];

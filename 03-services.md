@@ -16,7 +16,7 @@ Explore the services available through Lotus Capital. Availability, eligibility,
 | Life Insurance | Understand life cover options and policy features. | 180+ life insurance policies | `/services/life-insurance` |
 | Health Insurance | Compare features, exclusions, waiting periods and claims process. | 250+ health insurance policies | `/services/health-insurance` |
 | Mutual Funds | Learn about fund categories, time horizons, costs and market risk. | 1,200+ mutual fund folios | `/investments/mutual-funds` |
-| Equity & Investments | Understand demat, trading and IPO access, and equity market risk. | 800+ demat accounts | `/investments/equity` |
+| Equity & Investments | Understand demat, trading and IPO access, and equity market risk. | Authorised Person partner (NSE & BSE) | `/investments/equity` |
 | More Solutions | Ask about fixed deposits, bonds, NPS and related services. | ₹50 lakh+ in fixed deposits (Tier B) | `/investments/other-solutions` |
 
 Real estate and loan assistance appear on the More Solutions page only after the client confirms they should be promoted (see `09-other-solutions.md`).

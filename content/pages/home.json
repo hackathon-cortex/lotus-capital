@@ -18,7 +18,7 @@
       "id": "trust-strip",
       "type": "statStrip",
       "title": "Verified Figures",
-      "statIds": ["clients_serviced", "aum_total", "mf_folios", "demat_accounts"],
+      "statIds": ["clients_serviced", "mf_folios", "insurance_policies_total"],
       "secondaryStatIds": ["insurance_policies_total"],
       "footnote": "Figures as of date confirmed by Lotus Capital records."
     },

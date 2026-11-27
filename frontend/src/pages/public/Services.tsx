@@ -29,10 +29,9 @@ type ServiceCategorySlug =
 export const Services: React.FC = () => {
   const seo = seoData['/services'];
   const { stats } = useStatistics([
-    'insurance_policies_total',
-    'mf_folios',
-    'demat_accounts',
     'clients_serviced',
+    'mf_folios',
+    'insurance_policies_total',
   ]);
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
@@ -104,9 +103,9 @@ export const Services: React.FC = () => {
   // Compile verified stat chips from data layer
   const verifiedStats = [
     {
-      id: 'insurance_total',
-      value: stats.find((s) => s.id === 'insurance_policies_total')?.displayText || '570+',
-      label: stats.find((s) => s.id === 'insurance_policies_total')?.label || 'Insurance policies',
+      id: 'clients',
+      value: stats.find((s) => s.id === 'clients_serviced')?.displayText || '2,500+',
+      label: stats.find((s) => s.id === 'clients_serviced')?.label || 'Clients serviced',
     },
     {
       id: 'mf_folios',
@@ -114,14 +113,9 @@ export const Services: React.FC = () => {
       label: stats.find((s) => s.id === 'mf_folios')?.label || 'MF folios',
     },
     {
-      id: 'demat',
-      value: stats.find((s) => s.id === 'demat_accounts')?.displayText || '800+',
-      label: stats.find((s) => s.id === 'demat_accounts')?.label || 'Demat accounts',
-    },
-    {
-      id: 'clients',
-      value: stats.find((s) => s.id === 'clients_serviced')?.displayText || '2,500+',
-      label: stats.find((s) => s.id === 'clients_serviced')?.label || 'Clients serviced',
+      id: 'insurance_total',
+      value: stats.find((s) => s.id === 'insurance_policies_total')?.displayText || '570+',
+      label: stats.find((s) => s.id === 'insurance_policies_total')?.label || 'Insurance policies',
     },
   ];
 

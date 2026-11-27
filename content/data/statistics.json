@@ -33,10 +33,11 @@
     "unit": "accounts",
     "tier": "A",
     "asOfDate": "2026-10",
-    "definitionNote": "Equity demat accounts serviced under Religare Broking Limited authorised person registration.",
+    "definitionNote": "Removed at client request",
     "sourceDocument": "Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["home", "services", "equity"]
+    "approvalStatus": "withheld",
+    "retired": true,
+    "pages": []
   },
   {
     "id": "health_policies",

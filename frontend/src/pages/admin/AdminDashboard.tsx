@@ -85,7 +85,7 @@ export const AdminDashboard: React.FC = () => {
   const rawLatest = metrics?.latest_enquiries ?? metrics?.recent_enquiries ?? [];
   const enquiries: EnquiryRow[] = rawLatest.map((item: any) => {
     const id = item.reference_id || `ENQ-${item.id}`;
-    let rowStatus: EnquiryRow['status'] = statusOverrides[id] || (
+    const rowStatus: EnquiryRow['status'] = statusOverrides[id] || (
       item.status === 'contacted' ? 'Contacted' :
       item.status === 'in_progress' ? 'In Progress' :
       item.status === 'resolved' ? 'Converted' :

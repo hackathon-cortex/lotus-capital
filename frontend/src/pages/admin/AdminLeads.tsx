@@ -113,6 +113,7 @@ export const AdminLeads: React.FC = () => {
 
   useEffect(() => {
     fetchLeads();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, statusFilter, serviceFilter, activeTab]);
 
   // 60-second background polling when tab is visible
@@ -134,6 +135,7 @@ export const AdminLeads: React.FC = () => {
       clearInterval(interval);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, statusFilter, serviceFilter, activeTab]);
 
   // Derived Quick Stats

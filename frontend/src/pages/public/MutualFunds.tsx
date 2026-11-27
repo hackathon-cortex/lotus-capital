@@ -150,6 +150,53 @@ export const MutualFunds: React.FC = () => {
           />
         </div>
 
+        {/* Prominent Mutual Fund Disclaimer Band directly under hero */}
+        <section
+          id="mf-hero-disclaimer"
+          style={{
+            backgroundColor: 'var(--silver-100, #F3F5F7)',
+            borderLeft: '3px solid var(--navy-900, #0A2540)',
+            borderBottom: '1px solid var(--silver-300, #D7D9DC)',
+            padding: '1.25rem 1.5rem',
+            width: '100%',
+            position: 'relative',
+            zIndex: 11,
+          }}
+        >
+          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--navy-900, #0A2540)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ flexShrink: 0, marginTop: '2px' }}
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <p
+                style={{
+                  fontSize: '15px',
+                  color: 'var(--ink, #1F2933)',
+                  lineHeight: 1.6,
+                  margin: 0,
+                  wordBreak: 'normal',
+                  overflowWrap: 'break-word',
+                }}
+              >
+                {disclaimersData.footer_disclaimer}
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* AMFI Registration Line directly under hero */}
         <section
           style={{
