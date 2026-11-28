@@ -22,6 +22,9 @@ This sprint completed comprehensive compliance, visual layout, and cross-device 
 4. **Navigation & Solutions Cleanups**: Removed Travel Insurance from header and mobile nav; removed Small & Micro Finance and Gold/Silver Finance sections from all navigation, chips, and content schemas.
 5. **SIP Calculator Slider Tracks**: Added distinct visible track lines and active dynamic fill gradients (`0%` to current thumb percentage) across all three sliders with accessible scale labels.
 6. **Performance & LCP Optimization**: Added high-priority preload for `hero.svg`, set `fetchpriority="high"` and explicit dimensions to avoid CLS, and minified SVG assets.
+7. **Team & Co-Founders Section on About Us**: Added a dedicated "Co-Founders & Key Associates" showcase to `/about-us` featuring 6 founding and regional associates (Dineshchandra Premjibhai Chudasama, Late. Mrs. Rashmiben Dineshchandra Chudasama, Ms. Falesha Raval, Mr. Bharat Kapadia, Ms. Monan, Mr Nishant Nair) using high-resolution `.webp` portraits from `public/images/team/`, CLS-safe image attributes, and graceful monogram initials fallbacks on image load error.
+8. **Symmetric Number Placement ("Lotus Capital in Numbers")**: Upgraded the "Lotus Capital in Numbers" card on `/about-us` (`2,500+ Total clients serviced`, `1,200+ Mutual fund folios`, `570+ Insurance policies`) to an evenly spaced 3-column layout (`numbers-banner__grid sm:grid-cols-3`) with centered values, red accent rules, and labels aligned symmetrically with the "Figures as of October 2026" caption.
+9. **Admin Login Placeholders & Sign Up Option Removal**: Removed the Sign Up tab/registration form and "Create one now" link from `/admin/login` to make admin access sign-in only. Cleaned inputs to use empty initial states and placeholder attributes (`Enter admin email` and `Enter password`) without hard-coded pre-filled values.
 
 ---
 

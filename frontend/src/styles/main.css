@@ -2384,10 +2384,34 @@ div[id],
   overflow: hidden;
 }
 
+.numbers-banner__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  align-items: stretch;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .numbers-banner {
+    padding: 2.5rem 1.25rem;
+  }
+  .numbers-banner__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
 .numbers-tile {
   text-align: center;
   padding: 1.5rem 1rem;
   position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .numbers-tile__val {
@@ -2397,6 +2421,8 @@ div[id],
   color: var(--white);
   line-height: 1.1;
   margin-bottom: 0.5rem;
+  text-align: center;
+  width: 100%;
 }
 
 .numbers-tile__line {
@@ -2405,6 +2431,15 @@ div[id],
   background: var(--red-500);
   margin: 0.75rem auto 1rem;
   border-radius: var(--radius-pill);
+}
+
+.numbers-tile__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--silver-200);
+  line-height: 1.35;
+  text-align: center;
+  width: 100%;
 }
 
 /* Founders Profile Sections */

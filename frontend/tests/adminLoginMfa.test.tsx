@@ -3,7 +3,7 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { TokenResponseSchema, UserProfileSchema } from '../src/api/types';
+import { TokenResponseSchema } from '../src/api/types';
 import { cleanAuthErrorMessage, AuthProvider } from '../src/context/AuthContext';
 import { AdminLogin } from '../src/pages/admin/AdminAuthPages';
 import { api, setAccessToken } from '../src/api/client';
@@ -167,6 +167,10 @@ describe('Admin Authentication & MFA Validation Flow Suite', () => {
 
       const { container } = renderAdminLogin();
 
+      // Fill in credentials using clean placeholders
+      fireEvent.change(screen.getByPlaceholderText('Enter admin email'), { target: { value: 'admin@lotuscapital.in' } });
+      fireEvent.change(screen.getByPlaceholderText('Enter password'), { target: { value: 'LotusAdmin@2026' } });
+
       // Submit login form via submit button
       const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
       fireEvent.click(submitBtn);
@@ -201,6 +205,10 @@ describe('Admin Authentication & MFA Validation Flow Suite', () => {
       );
 
       const { container } = renderAdminLogin();
+
+      // Fill in credentials
+      fireEvent.change(screen.getByPlaceholderText('Enter admin email'), { target: { value: 'admin@lotuscapital.in' } });
+      fireEvent.change(screen.getByPlaceholderText('Enter password'), { target: { value: 'LotusAdmin@2026' } });
 
       // Submit email & password
       const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
@@ -262,6 +270,9 @@ describe('Admin Authentication & MFA Validation Flow Suite', () => {
 
       const { container } = renderAdminLogin();
 
+      fireEvent.change(screen.getByPlaceholderText('Enter admin email'), { target: { value: 'admin@lotuscapital.in' } });
+      fireEvent.change(screen.getByPlaceholderText('Enter password'), { target: { value: 'LotusAdmin@2026' } });
+
       const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
       fireEvent.click(submitBtn);
 
@@ -295,12 +306,33 @@ describe('Admin Authentication & MFA Validation Flow Suite', () => {
 
       const { container } = renderAdminLogin();
 
+      fireEvent.change(screen.getByPlaceholderText('Enter admin email'), { target: { value: 'wrong@lotuscapital.in' } });
+      fireEvent.change(screen.getByPlaceholderText('Enter password'), { target: { value: 'WrongPass' } });
+
       const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
       fireEvent.click(submitBtn);
 
       await waitFor(() => {
         expect(screen.getByText('Invalid email or password.')).toBeInTheDocument();
       });
+    });
+
+    it('uses clean placeholders and initial empty values without hardcoded credentials', () => {
+      renderAdminLogin();
+      const emailInput = screen.getByLabelText(/email address/i) as HTMLInputElement;
+      const passwordInput = screen.getByLabelText(/password/i) as HTMLInputElement;
+
+      expect(emailInput.placeholder).toBe('Enter admin email');
+      expect(emailInput.value).toBe('');
+      expect(passwordInput.placeholder).toBe('Enter password');
+      expect(passwordInput.value).toBe('');
+    });
+
+    it('has no Sign Up tab or prompt on the admin sign in page', () => {
+      renderAdminLogin();
+      expect(screen.queryByRole('button', { name: /^sign up$/i })).not.toBeInTheDocument();
+      expect(screen.queryByText(/don't have an admin account/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/create one now/i)).not.toBeInTheDocument();
     });
   });
 });

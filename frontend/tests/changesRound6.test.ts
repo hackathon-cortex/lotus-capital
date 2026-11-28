@@ -144,4 +144,90 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
       });
     });
   });
+
+  describe('Change 7: Team & Co-Founders Section on About Us', () => {
+    it('verifies all 6 team webp images exist in public/images/team with non-zero size', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const teamImages = [
+        'Dineshchandra Premjibhai Chudasama.webp',
+        'Rashmiben Dineshchandra Chudasama.webp',
+        'Falesha Raval.webp',
+        'Bharat Kapadia.webp',
+        'Monan.webp',
+        'Nishant Nair.webp',
+      ];
+      teamImages.forEach((img) => {
+        const filePath = path.resolve(__dirname, '../public/images/team', img);
+        expect(fs.existsSync(filePath)).toBe(true);
+        const stats = fs.statSync(filePath);
+        expect(stats.size).toBeGreaterThan(100000);
+      });
+    });
+
+    it('verifies EXTENDED_TEAM_MEMBERS in AboutUs contains all 6 members with exact credentials', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const aboutUsCode = fs.readFileSync(path.resolve(__dirname, '../src/pages/public/AboutUs.tsx'), 'utf-8');
+
+      expect(aboutUsCode).toContain('Dineshchandra Premjibhai Chudasama');
+      expect(aboutUsCode).toContain('Co-Founder, Retired Chief Manager, SBI — Fixed Maturity Products');
+      expect(aboutUsCode).toContain('40 Years');
+
+      expect(aboutUsCode).toContain('Late. Mrs. Rashmiben Dineshchandra Chudasama');
+      expect(aboutUsCode).toContain('Co-founder, Retired Dy. Mamlatdar — Money Market Products');
+      expect(aboutUsCode).toContain('30 Years');
+
+      expect(aboutUsCode).toContain('Ms. Falesha Raval');
+      expect(aboutUsCode).toContain('TPA Co-ordinator, Ahmedabad');
+      expect(aboutUsCode).toContain('15 Years');
+
+      expect(aboutUsCode).toContain('Mr. Bharat Kapadia');
+      expect(aboutUsCode).toContain('Associate, Vadodara');
+
+      expect(aboutUsCode).toContain('Ms. Monan');
+      expect(aboutUsCode).toContain('Associate, Vadodara');
+
+      expect(aboutUsCode).toContain('Mr Nishant Nair');
+      expect(aboutUsCode).toContain('Associate, Health Insurance, Godhra');
+    });
+  });
+
+  describe('Change 8: Symmetric Numbers Placement (Lotus Capital in Numbers)', () => {
+    it('verifies AboutUs numbers banner uses 3-column symmetric grid layout without grid-cols-4', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const aboutUsCode = fs.readFileSync(path.resolve(__dirname, '../src/pages/public/AboutUs.tsx'), 'utf-8');
+
+      expect(aboutUsCode).not.toContain('grid grid-cols-4');
+      expect(aboutUsCode).toContain('numbers-banner__grid');
+      expect(aboutUsCode).toContain('sm:grid-cols-3');
+    });
+
+    it('verifies CSS definitions for numbers-banner__grid and numbers-tile centering in main.css', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const cssCode = fs.readFileSync(path.resolve(__dirname, '../src/styles/main.css'), 'utf-8');
+
+      expect(cssCode).toContain('.numbers-banner__grid');
+      expect(cssCode).toContain('grid-template-columns: repeat(3, minmax(0, 1fr))');
+      expect(cssCode).toContain('justify-items: center');
+      expect(cssCode).toContain('width: 48px'); // red underline bar centered with margin: auto
+    });
+  });
+
+  describe('Change 9: Admin Login Clean Placeholders & Sign Up Option Removal', () => {
+    it('verifies AdminAuthPages uses placeholder attributes and initial empty states without hardcoded credentials', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const authCode = fs.readFileSync(path.resolve(__dirname, '../src/pages/admin/AdminAuthPages.tsx'), 'utf-8');
+
+      expect(authCode).toContain('placeholder="Enter admin email"');
+      expect(authCode).toContain('placeholder="Enter password"');
+      expect(authCode).not.toContain("useState('admin@lotuscapital.in')");
+      expect(authCode).not.toContain("useState('LotusAdmin@2026')");
+      expect(authCode).not.toContain("Don't have an admin account?");
+      expect(authCode).not.toContain('Create one now');
+    });
+  });
 });

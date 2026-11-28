@@ -34,6 +34,64 @@ const AnimatedNum: React.FC<{ value: string; isDark?: boolean }> = ({ value, isD
   );
 };
 
+// Extended Leadership, Co-Founders & Associates Registry
+interface ExtendedTeamMember {
+  id: string;
+  name: string;
+  role: string;
+  experience?: string;
+  image: string;
+  category: 'co-founder' | 'associate';
+}
+
+const EXTENDED_TEAM_MEMBERS: ExtendedTeamMember[] = [
+  {
+    id: 'dineshchandra-chudasama',
+    name: 'Dineshchandra Premjibhai Chudasama',
+    role: 'Co-Founder, Retired Chief Manager, SBI — Fixed Maturity Products',
+    experience: '40 Years',
+    image: '/images/team/Dineshchandra%20Premjibhai%20Chudasama.webp',
+    category: 'co-founder',
+  },
+  {
+    id: 'late-rashmiben-chudasama',
+    name: 'Late. Mrs. Rashmiben Dineshchandra Chudasama',
+    role: 'Co-founder, Retired Dy. Mamlatdar — Money Market Products',
+    experience: '30 Years',
+    image: '/images/team/Rashmiben%20Dineshchandra%20Chudasama.webp',
+    category: 'co-founder',
+  },
+  {
+    id: 'falesha-raval',
+    name: 'Ms. Falesha Raval',
+    role: 'TPA Co-ordinator, Ahmedabad',
+    experience: '15 Years',
+    image: '/images/team/Falesha%20Raval.webp',
+    category: 'associate',
+  },
+  {
+    id: 'bharat-kapadia',
+    name: 'Mr. Bharat Kapadia',
+    role: 'Associate, Vadodara',
+    image: '/images/team/Bharat%20Kapadia.webp',
+    category: 'associate',
+  },
+  {
+    id: 'monan',
+    name: 'Ms. Monan',
+    role: 'Associate, Vadodara',
+    image: '/images/team/Monan.webp',
+    category: 'associate',
+  },
+  {
+    id: 'nishant-nair',
+    name: 'Mr Nishant Nair',
+    role: 'Associate, Health Insurance, Godhra',
+    image: '/images/team/Nishant%20Nair.webp',
+    category: 'associate',
+  },
+];
+
 export const AboutUs: React.FC = () => {
   const { openContactDrawer } = useContactDrawer();
   const seo = seoData['/about-us'];
@@ -478,21 +536,14 @@ export const AboutUs: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-4" style={{ gap: '1.5rem' }}>
+            <div className="numbers-banner__grid grid-cols-1 sm:grid-cols-3">
               {stats.map((s) => (
                 <div key={s.id} className="numbers-tile">
                   <div className="numbers-tile__val">
                     <AnimatedNum value={s.value} isDark />
                   </div>
                   <div className="numbers-tile__line" />
-                  <div
-                    style={{
-                      fontSize: '0.95rem',
-                      fontWeight: 600,
-                      color: 'var(--silver-200)',
-                      lineHeight: 1.35,
-                    }}
-                  >
+                  <div className="numbers-tile__label">
                     {s.label}
                   </div>
                 </div>
@@ -864,6 +915,168 @@ export const AboutUs: React.FC = () => {
                   {kajal.designation}
                 </span>
               </div>
+            </div>
+          </div>
+
+          {/* Extended Co-Founders & Key Associates Showcase */}
+          <div
+            id="team-associates"
+            style={{
+              marginTop: '5rem',
+              paddingTop: '3.5rem',
+              borderTop: '1px solid var(--silver-300)',
+            }}
+          >
+            <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem' }}>
+              <div className="eyebrow-rule" style={{ margin: '0 auto 1rem' }} />
+              <span className="eyebrow">Institutional Heritage & Network</span>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(1.75rem, 2.5vw, 2.25rem)',
+                  color: 'var(--navy-900)',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                Co-Founders & Key Associates
+              </h3>
+              <p style={{ fontSize: '1rem', color: 'var(--muted)', lineHeight: 1.6 }}>
+                Guided by experienced founding leadership and supported by dedicated regional associates across Gujarat.
+              </p>
+            </div>
+
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+              style={{ gap: '1.75rem' }}
+            >
+              {EXTENDED_TEAM_MEMBERS.map((member) => (
+                <div
+                  key={member.id}
+                  className="card-warm team-member-card"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    padding: '2rem 1.5rem',
+                    background: '#ffffff',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--silver-300)',
+                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: '130px',
+                      height: '130px',
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      marginBottom: '1.25rem',
+                      background: 'var(--silver-100)',
+                      border: '3px solid #ffffff',
+                      boxShadow: '0 4px 14px rgba(15, 23, 42, 0.1)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      width={130}
+                      height={130}
+                      loading="lazy"
+                      decoding="async"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'top center',
+                        display: 'block',
+                      }}
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.parentElement?.querySelector(
+                          '.team-monogram-fallback'
+                        ) as HTMLElement | null;
+                        if (fallback) fallback.style.display = 'flex';
+                      }}
+                    />
+                    <div
+                      className="team-monogram-fallback"
+                      style={{
+                        display: 'none',
+                        width: '100%',
+                        height: '100%',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: 'linear-gradient(135deg, var(--navy-900), var(--navy-800))',
+                        color: 'var(--gold-400)',
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '1.5rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.05em',
+                      }}
+                    >
+                      {member.name
+                        .replace(/^(Mr\.?|Ms\.?|Mrs\.?|Late\.?\s*(Mrs\.?)?)\s+/i, '')
+                        .split(/\s+/)
+                        .filter(Boolean)
+                        .slice(0, 2)
+                        .map((n) => n[0])
+                        .join('')
+                        .toUpperCase() || 'LC'}
+                    </div>
+                  </div>
+
+                  <strong
+                    style={{
+                      display: 'block',
+                      fontSize: '1.05rem',
+                      color: 'var(--navy-900)',
+                      marginBottom: '0.35rem',
+                      fontFamily: 'var(--font-sans)',
+                      fontWeight: 600,
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {member.name}
+                  </strong>
+
+                  <p
+                    style={{
+                      fontSize: '0.85rem',
+                      color: 'var(--muted)',
+                      lineHeight: 1.45,
+                      marginBottom: member.experience ? '0.75rem' : 0,
+                      flexGrow: 1,
+                    }}
+                  >
+                    {member.role}
+                  </p>
+
+                  {member.experience && (
+                    <div
+                      style={{
+                        marginTop: '0.5rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: '0.25rem 0.75rem',
+                        background: 'var(--silver-100)',
+                        borderRadius: '9999px',
+                        border: '1px solid var(--silver-300)',
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        color: 'var(--navy-900)',
+                      }}
+                    >
+                      <span>Experience:</span>
+                      <span style={{ color: 'var(--gold-600)' }}>{member.experience}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

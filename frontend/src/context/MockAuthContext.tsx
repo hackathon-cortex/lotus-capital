@@ -6,7 +6,7 @@ export * from './AuthContext';
 export const defaultMockAdminUser: AuthUser = {
   id: 'usr_mock_001',
   name: 'Abhilash Chudasama',
-  email: 'admin@lotuscapital.in',
+  email: 'lotuscapitalinfo@gmail.com',
   role: 'admin',
   permissions: ['all'],
 };

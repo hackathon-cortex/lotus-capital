@@ -75,8 +75,8 @@ def init_db_data(db: Session = None):
         run_migrations(db)
 
         # 1. Bootstrap super_admin user if none exists (IDEMPOTENT)
-        admin_email = os.getenv("BOOTSTRAP_ADMIN_EMAIL", "admin@lotuscapital.in").strip().lower()
-        admin_password = os.getenv("BOOTSTRAP_ADMIN_PASSWORD", "LotusAdmin@2026")
+        admin_email = os.getenv("BOOTSTRAP_ADMIN_EMAIL", "lotuscapitalinfo@gmail.com").strip().lower()
+        admin_password = os.getenv("BOOTSTRAP_ADMIN_PASSWORD", "Abhilash@123")
         admin_name = os.getenv("BOOTSTRAP_ADMIN_NAME", "Lotus Super Admin")
 
         existing_user = db.query(User).filter(User.email == admin_email).first()

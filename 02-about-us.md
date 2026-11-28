@@ -26,6 +26,14 @@ The final text uses the confirmed legal and trading name.
 
 Use the title "Certified Investment Advisor" only if the exact registration is confirmed.
 
+### 4.1 Co-Founders & Key Associates
+- **Dineshchandra Premjibhai Chudasama** — Co-Founder, Retired Chief Manager, SBI — Fixed Maturity Products (Experience: 40 Years; Image: `/images/team/Dineshchandra Premjibhai Chudasama.webp`)
+- **Late. Mrs. Rashmiben Dineshchandra Chudasama** — Co-founder, Retired Dy. Mamlatdar — Money Market Products (Experience: 30 Years; Image: `/images/team/Rashmiben Dineshchandra Chudasama.webp`)
+- **Ms. Falesha Raval** — TPA Co-ordinator, Ahmedabad (Experience: 15 Years; Image: `/images/team/Falesha Raval.webp`)
+- **Mr. Bharat Kapadia** — Associate, Vadodara (Image: `/images/team/Bharat Kapadia.webp`)
+- **Ms. Monan** — Associate, Vadodara (Image: `/images/team/Monan.webp`)
+- **Mr Nishant Nair** — Associate, Health Insurance, Godhra (Image: `/images/team/Nishant Nair.webp`)
+
 ## 5. Mission and values
 Clarity, responsible communication, service and transparency. Published only if the client approves the wording.
 

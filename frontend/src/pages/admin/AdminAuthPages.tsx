@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useSearchParams, Link, useParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link, useParams, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useAuth, UserRole, cleanAuthErrorMessage } from '../../context/AuthContext';
 import { api } from '../../api/client';
@@ -8,28 +8,17 @@ export interface AdminLoginProps {
   defaultTab?: 'login' | 'signup';
 }
 
-export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) => {
+export const AdminLogin: React.FC<AdminLoginProps> = () => {
   const { login, validateMfa, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const next = searchParams.get('next') || '/admin/dashboard';
 
-  // Active tab: 'login' | 'signup'
-  const [activeTab, setActiveTab] = useState<'login' | 'signup'>(defaultTab);
-
-  // Login form state
-  const [email, setEmail] = useState('admin@lotuscapital.in');
-  const [password, setPassword] = useState('LotusAdmin@2026');
+  // Login form state - clean placeholders without prefilled credentials
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isMockMode, setIsMockMode] = useState(false);
   const [role, setRole] = useState<UserRole>('admin');
-
-  // Sign Up form state
-  const [signupFullName, setSignupFullName] = useState('');
-  const [signupEmail, setSignupEmail] = useState('');
-  const [signupPassword, setSignupPassword] = useState('');
-  const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
-  const [signupRole, setSignupRole] = useState<'admin' | 'editor'>('admin');
-  const [signupSuccess, setSignupSuccess] = useState<string | null>(null);
 
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,7 +31,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setSignupSuccess(null);
     setIsSubmitting(true);
 
     try {
@@ -65,52 +53,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
       }
     } catch (err: any) {
       setError(cleanAuthErrorMessage(err, 'Unable to connect to backend service.'));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleSignupSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setSignupSuccess(null);
-
-    if (signupPassword !== signupConfirmPassword) {
-      setError('Passwords do not match. Please re-enter.');
-      return;
-    }
-
-    if (signupPassword.length < 12) {
-      setError('Password must be at least 12 characters long with mixed case, numbers, and symbols.');
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      if (isMockMode) {
-        // Mock mode local signup
-        setSignupSuccess('Account created in offline mode! You may now sign in.');
-        setEmail(signupEmail);
-        setActiveTab('login');
-      } else {
-        const res = await api.auth.register({
-          full_name: signupFullName.trim(),
-          email: signupEmail.trim().toLowerCase(),
-          password: signupPassword,
-          role: signupRole,
-        });
-
-        if (res && res.success !== false) {
-          setSignupSuccess('Account registered successfully! Please sign in with your credentials.');
-          setEmail(signupEmail.trim().toLowerCase());
-          setPassword('');
-          setActiveTab('login');
-        } else {
-          setError(cleanAuthErrorMessage(res?.message, 'Registration could not be completed.'));
-        }
-      }
-    } catch (err: any) {
-      setError(cleanAuthErrorMessage(err, 'Registration failed. The email address might already be registered.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -146,7 +88,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
   return (
     <>
       <Helmet>
-        <title>{activeTab === 'signup' ? 'Admin Sign Up | Lotus Capital' : 'Admin Sign In | Lotus Capital'}</title>
+        <title>Admin Sign In | Lotus Capital</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -158,80 +100,11 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
               alt="Lotus Capital"
               style={{ height: '48px', marginBottom: '1rem' }}
             />
-            <h2>{activeTab === 'signup' ? 'Admin Registration' : 'Admin Sign In'}</h2>
+            <h2>Admin Sign In</h2>
             <p style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>
               {isMockMode ? 'Mock Authentication' : 'Lotus Capital Secure Admin Portal'}
             </p>
           </div>
-
-          {/* Tab Switcher: Sign In vs Sign Up */}
-          {!mfaRequired && (
-            <div
-              style={{
-                display: 'flex',
-                borderRadius: '10px',
-                backgroundColor: 'var(--silver-200, #e2e8f0)',
-                padding: '4px',
-                marginBottom: '1.5rem',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => { setActiveTab('login'); setError(null); setSignupSuccess(null); }}
-                style={{
-                  flex: 1,
-                  padding: '0.6rem',
-                  borderRadius: '8px',
-                  border: 'none',
-                  backgroundColor: activeTab === 'login' ? '#ffffff' : 'transparent',
-                  color: activeTab === 'login' ? 'var(--navy-900, #0a2540)' : 'var(--muted, #556270)',
-                  fontWeight: activeTab === 'login' ? 700 : 500,
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  boxShadow: activeTab === 'login' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => { setActiveTab('signup'); setError(null); setSignupSuccess(null); }}
-                style={{
-                  flex: 1,
-                  padding: '0.6rem',
-                  borderRadius: '8px',
-                  border: 'none',
-                  backgroundColor: activeTab === 'signup' ? '#ffffff' : 'transparent',
-                  color: activeTab === 'signup' ? 'var(--navy-900, #0a2540)' : 'var(--muted, #556270)',
-                  fontWeight: activeTab === 'signup' ? 700 : 500,
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  boxShadow: activeTab === 'signup' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                Sign Up
-              </button>
-            </div>
-          )}
-
-          {signupSuccess && (
-            <div
-              style={{
-                display: 'block',
-                padding: '0.7rem 0.9rem',
-                marginBottom: '1rem',
-                color: '#15803d',
-                backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                border: '1px solid #16a34a',
-                borderRadius: '6px',
-                fontSize: '0.85rem',
-              }}
-            >
-              ✓ {signupSuccess}
-            </div>
-          )}
 
           {error && (
             <div
@@ -250,7 +123,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
             </div>
           )}
 
-          {isAuthenticated && !error && activeTab === 'login' && (
+          {isAuthenticated && !error && (
             <div className="badge badge-info" style={{ display: 'block', padding: '0.5rem', marginBottom: '1rem', textAlign: 'center' }}>
               Currently signed in. Submitting will refresh or switch session.
             </div>
@@ -307,7 +180,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
                 </button>
               </div>
             </form>
-          ) : activeTab === 'login' ? (
+          ) : (
             /* Sign In Form */
             <form onSubmit={handleLoginSubmit}>
               <div className="form-group">
@@ -318,7 +191,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
                   className="form-control"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@lotuscapital.in"
+                  placeholder="Enter admin email"
                   required
                 />
               </div>
@@ -332,7 +205,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
                     className="form-control"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter administrator password"
+                    placeholder="Enter password"
                     required
                   />
                 </div>
@@ -374,108 +247,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
               >
                 {isSubmitting ? 'Authenticating...' : isMockMode ? 'Sign In (Mock)' : 'Sign In'}
               </button>
-
-              <div style={{ textAlign: 'center', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--silver-300, #d7d9dc)' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>Don't have an admin account? </span>
-                <button
-                  type="button"
-                  onClick={() => { setActiveTab('signup'); setError(null); }}
-                  style={{ background: 'transparent', border: 'none', color: 'var(--navy-900, #0a2540)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  Create one now
-                </button>
-              </div>
-            </form>
-          ) : (
-            /* Sign Up Form */
-            <form onSubmit={handleSignupSubmit}>
-              <div className="form-group">
-                <label htmlFor="signup-name" className="form-label">Full Name</label>
-                <input
-                  id="signup-name"
-                  type="text"
-                  className="form-control"
-                  value={signupFullName}
-                  onChange={(e) => setSignupFullName(e.target.value)}
-                  placeholder="e.g. Rahul Sharma"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="signup-email" className="form-label">Email Address</label>
-                <input
-                  id="signup-email"
-                  type="email"
-                  className="form-control"
-                  value={signupEmail}
-                  onChange={(e) => setSignupEmail(e.target.value)}
-                  placeholder="name@lotuscapital.in"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="signup-role" className="form-label">Role</label>
-                <select
-                  id="signup-role"
-                  className="form-control"
-                  value={signupRole}
-                  onChange={(e) => setSignupRole(e.target.value as any)}
-                >
-                  <option value="admin">Administrator (Full Access)</option>
-                  <option value="editor">Staff / Associate (Assigned Access)</option>
-                </select>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="signup-password" className="form-label">Password</label>
-                <input
-                  id="signup-password"
-                  type="password"
-                  className="form-control"
-                  value={signupPassword}
-                  onChange={(e) => setSignupPassword(e.target.value)}
-                  placeholder="Minimum 12 characters"
-                  required
-                />
-                <span style={{ fontSize: '0.75rem', color: 'var(--muted)', display: 'block', marginTop: '3px' }}>
-                  Must be $\ge 12$ chars with uppercase, lowercase, numbers, and symbols.
-                </span>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="signup-confirm-password" className="form-label">Confirm Password</label>
-                <input
-                  id="signup-confirm-password"
-                  type="password"
-                  className="form-control"
-                  value={signupConfirmPassword}
-                  onChange={(e) => setSignupConfirmPassword(e.target.value)}
-                  placeholder="Re-enter password"
-                  required
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{ width: '100%', marginTop: '0.75rem' }}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Creating Account...' : 'Create Admin Account'}
-              </button>
-
-              <div style={{ textAlign: 'center', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--silver-300, #d7d9dc)' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>Already have an account? </span>
-                <button
-                  type="button"
-                  onClick={() => { setActiveTab('login'); setError(null); }}
-                  style={{ background: 'transparent', border: 'none', color: 'var(--navy-900, #0a2540)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  Sign in
-                </button>
-              </div>
             </form>
           )}
         </div>
@@ -485,7 +256,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ defaultTab = 'login' }) 
 };
 
 export const AdminSignUp: React.FC = () => {
-  return <AdminLogin defaultTab="signup" />;
+  return <Navigate to="/admin/login" replace />;
 };
 
 export const AdminForgotPassword: React.FC = () => {
