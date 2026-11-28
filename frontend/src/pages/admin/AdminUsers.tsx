@@ -34,6 +34,7 @@ export const AdminUsers: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<'super_admin' | 'admin' | 'editor'>('editor');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
   // Reset Password Modal
@@ -61,6 +62,25 @@ export const AdminUsers: React.FC = () => {
 
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFieldErrors({});
+
+    const errors: Record<string, string> = {};
+    if (!fullName.trim() || fullName.trim().length < 2) {
+      errors.full_name = 'Full name must be at least 2 characters.';
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (!password || password.length < 12) {
+      errors.password = 'Password must be at least 12 characters.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setToast({ type: 'error', message: 'Please fix input validation errors.' });
+      return;
+    }
+
     setSaving(true);
     setToast(null);
 
@@ -87,7 +107,11 @@ export const AdminUsers: React.FC = () => {
       setFullName('');
       setEmail('');
       setPassword('');
+      setFieldErrors({});
     } catch (err: any) {
+      if (err?.fieldErrors) {
+        setFieldErrors(err.fieldErrors);
+      }
       setToast({ type: 'error', message: err?.message || 'Failed to create user.' });
     } finally {
       setSaving(false);
@@ -317,9 +341,18 @@ export const AdminUsers: React.FC = () => {
                   type="text"
                   required
                   value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  onChange={(e) => {
+                    setFullName(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, full_name: '' }));
+                  }}
                   className="admin-input"
+                  style={fieldErrors.full_name ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.full_name && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.full_name}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -330,23 +363,41 @@ export const AdminUsers: React.FC = () => {
                   type="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, email: '' }));
+                  }}
                   className="admin-input"
+                  style={fieldErrors.email ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.email && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.email}
+                  </div>
+                )}
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#D7D9DC', marginBottom: '6px' }}>
-                  Initial Password (min 8 characters)
+                  Initial Password (min 12 characters)
                 </label>
                 <input
                   type="password"
                   required
-                  minLength={8}
+                  minLength={12}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, password: '' }));
+                  }}
                   className="admin-input"
+                  style={fieldErrors.password ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.password && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.password}
+                  </div>
+                )}
               </div>
 
               <div>

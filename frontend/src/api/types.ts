@@ -170,11 +170,130 @@ export const DashboardMetricsSchema = z.object({
   generated_at: z.string().optional(),
 });
 
+export const StatisticAdminItemSchema = z.object({
+  id: z.number(),
+  statistic_key: z.string(),
+  label: z.string(),
+  value: z.string(),
+  tier: z.string(),
+  approval_status: z.string(),
+  definition: z.string().nullable().optional(),
+  source_note: z.string().nullable().optional(),
+  as_of_date: z.string().nullable().optional(),
+  approved_by: z.number().nullable().optional(),
+  approved_at: z.string().nullable().optional(),
+  updated_at: z.string().optional(),
+});
+
+export const StatisticUpdatePayloadSchema = z.object({
+  label: z.string().min(2).max(128).optional(),
+  value: z.string().min(1, 'Value is required and must be a valid string').max(64).optional(),
+  tier: z.enum(['Tier A', 'Tier B', 'Tier C']).optional(),
+  approval_status: z.enum(['draft', 'pending', 'approved', 'withheld']).optional(),
+  definition: z.string().nullable().optional(),
+  source_note: z.string().nullable().optional(),
+  as_of_date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Please enter a valid date in YYYY-MM-DD format.')
+    .nullable()
+    .optional(),
+});
+
+export const StatisticCreatePayloadSchema = z.object({
+  statistic_key: z.string().min(2).max(64),
+  label: z.string().min(2).max(128),
+  value: z.string().min(1, 'Value is required and must be a valid string').max(64),
+  tier: z.enum(['Tier A', 'Tier B', 'Tier C']).default('Tier A'),
+  approval_status: z.enum(['draft', 'pending', 'approved', 'withheld']).default('pending'),
+  definition: z.string().nullable().optional(),
+  source_note: z.string().nullable().optional(),
+  as_of_date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Please enter a valid date in YYYY-MM-DD format.')
+    .nullable()
+    .optional(),
+});
+
+export const PartnerCreatePayloadSchema = z.object({
+  id: z.string().min(1, 'Partner ID is required'),
+  displayName: z.string().min(1, 'Display name is required'),
+  category: z.string().min(1, 'Category is required'),
+  relationshipLabel: z.string().min(1, 'Relationship label is required'),
+  confirmed: z.boolean().default(false),
+  permissionToDisplay: z.boolean().default(false),
+  logo: z.string().nullable().optional(),
+  needsNameConfirmation: z.boolean().default(false),
+  order: z.number().int('Order must be an integer').default(0),
+  status: z.string().default('published'),
+});
+
+export const PartnerUpdatePayloadSchema = z.object({
+  displayName: z.string().min(1).optional(),
+  category: z.string().min(1).optional(),
+  relationshipLabel: z.string().min(1).optional(),
+  confirmed: z.boolean().optional(),
+  permissionToDisplay: z.boolean().optional(),
+  logo: z.string().nullable().optional(),
+  needsNameConfirmation: z.boolean().optional(),
+  order: z.number().int('Order must be an integer').optional(),
+  status: z.string().optional(),
+  publishedAt: z.string().nullable().optional(),
+});
+
+export const ContentCreatePayloadSchema = z.object({
+  content_type: z.enum([
+    'page',
+    'service',
+    'faq',
+    'insight',
+    'seo',
+    'disclaimer',
+    'testimonial',
+    'team',
+    'achievement',
+    'contact_settings',
+  ]),
+  slug: z.string().min(2).max(128),
+  title: z.string().min(2).max(255),
+  content_json: z.record(z.any()),
+  status: z.enum(['draft', 'published', 'archived']).default('draft'),
+});
+
+export const ContentUpdatePayloadSchema = z.object({
+  title: z.string().min(2).max(255).optional(),
+  content_json: z.record(z.any()).optional(),
+  status: z.enum(['draft', 'published', 'archived']).optional(),
+});
+
+export const UserCreatePayloadSchema = z.object({
+  full_name: z.string().min(2, 'Full name must be at least 2 characters'),
+  email: z.string().email('Invalid email address'),
+  password: z.string().min(12, 'Password must be at least 12 characters'),
+  role: z.enum(['super_admin', 'admin', 'editor']),
+  is_active: z.boolean().default(true),
+});
+
+export const UserUpdatePayloadSchema = z.object({
+  full_name: z.string().min(2).optional(),
+  role: z.enum(['super_admin', 'admin', 'editor']).optional(),
+  is_active: z.boolean().optional(),
+  password: z.string().min(12).optional(),
+});
+
 // ============================================================
 // 2. TypeScript Types Inferred from Zod
 // ============================================================
 
 export type StatisticPublicItem = z.infer<typeof StatisticPublicItemSchema>;
+export type StatisticAdminItem = z.infer<typeof StatisticAdminItemSchema>;
+export type StatisticUpdatePayload = z.infer<typeof StatisticUpdatePayloadSchema>;
+export type StatisticCreatePayload = z.infer<typeof StatisticCreatePayloadSchema>;
+export type PartnerCreatePayload = z.infer<typeof PartnerCreatePayloadSchema>;
+export type PartnerUpdatePayload = z.infer<typeof PartnerUpdatePayloadSchema>;
+export type ContentCreatePayload = z.infer<typeof ContentCreatePayloadSchema>;
+export type ContentUpdatePayload = z.infer<typeof ContentUpdatePayloadSchema>;
+export type UserCreatePayload = z.infer<typeof UserCreatePayloadSchema>;
+export type UserUpdatePayload = z.infer<typeof UserUpdatePayloadSchema>;
 export type UserProfile = z.infer<typeof UserProfileSchema>;
 export type TokenResponse = z.infer<typeof TokenResponseSchema>;
 export type BackendEnquiry = z.infer<typeof BackendEnquirySchema>;

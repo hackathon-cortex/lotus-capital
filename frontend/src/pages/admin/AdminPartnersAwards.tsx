@@ -142,13 +142,22 @@ export const AdminPartnersAwards: React.FC = () => {
     setSaving(true);
     setToast(null);
 
-    const payload = {
-      display_name: displayName.trim(),
+    if (!displayName.trim()) {
+      setToast({ type: 'error', message: 'Partner name is required and must be a valid string.' });
+      setSaving(false);
+      return;
+    }
+
+    const partnerSlug = editingPartnerId || displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `partner-${Date.now()}`;
+
+    const payload: any = {
+      id: partnerSlug,
+      displayName: displayName.trim(),
       category,
-      relationship_label: relationshipLabel.trim(),
+      relationshipLabel: relationshipLabel.trim() || 'Authorised Provider',
       confirmed,
-      permission_to_display: permissionToDisplay,
-      needs_name_confirmation: needsNameConfirmation,
+      permissionToDisplay: permissionToDisplay,
+      needsNameConfirmation: needsNameConfirmation,
       status: partnerStatus,
     };
 
@@ -175,12 +184,15 @@ export const AdminPartnersAwards: React.FC = () => {
     setToast(null);
 
     try {
-      const payload = {
+      const payload: any = {
         title: awardTitle.trim(),
         slug: `achievement-${Date.now()}`,
         content_type: 'achievement',
-        meta_title: awardIssuer.trim(),
-        meta_description: awardYear.trim(),
+        content_json: {
+          award: awardTitle.trim(),
+          issuer: awardIssuer.trim(),
+          year: awardYear.trim(),
+        },
         status: 'published',
       };
       const created: any = await api.admin.createContent(payload);

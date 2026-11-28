@@ -76,12 +76,15 @@ export const AdminTestimonials: React.FC = () => {
     setSaving(true);
     setToast(null);
 
-    const payload = {
+    const payload: any = {
       title: clientName.trim(),
       slug: `testimonial-${Date.now()}`,
       content_type: 'testimonial',
-      meta_title: designation.trim(),
-      body: quote.trim(),
+      content_json: {
+        clientName: clientName.trim(),
+        designation: designation.trim(),
+        quote: quote.trim(),
+      },
       status: 'published',
     };
 

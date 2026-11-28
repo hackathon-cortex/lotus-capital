@@ -6,24 +6,27 @@ import { AdminToast } from '../../components/admin/AdminToast';
 
 export interface AdminStatItem {
   id: number;
-  key: string;
+  key?: string;
+  statistic_key?: string;
   label: string;
-  tier: 'tier_a' | 'tier_b' | 'tier_c';
-  value: number;
+  tier: string;
+  value: string;
   prefix?: string;
   suffix?: string;
-  as_of_date: string;
-  source_note: string;
-  approval_status: 'approved' | 'pending' | 'rejected';
+  as_of_date?: string;
+  source_note?: string;
+  definition?: string;
+  approval_status: string;
 }
 
 const DEFAULT_STATS: AdminStatItem[] = [
   {
     id: 1,
     key: 'cr_assets_under_guidance',
+    statistic_key: 'cr_assets_under_guidance',
     label: 'Assets Under Guidance (Cr)',
     tier: 'tier_a',
-    value: 500,
+    value: '500',
     prefix: '₹',
     suffix: ' Cr+',
     as_of_date: '2026-03-31',
@@ -33,9 +36,10 @@ const DEFAULT_STATS: AdminStatItem[] = [
   {
     id: 2,
     key: 'families_served',
+    statistic_key: 'families_served',
     label: 'Families Served',
     tier: 'tier_a',
-    value: 2500,
+    value: '2500',
     suffix: '+',
     as_of_date: '2026-03-31',
     source_note: 'Internal client register',
@@ -44,9 +48,10 @@ const DEFAULT_STATS: AdminStatItem[] = [
   {
     id: 3,
     key: 'claim_settlement_ratio',
+    statistic_key: 'claim_settlement_ratio',
     label: 'Claim Settlement Assistance Ratio',
     tier: 'tier_a',
-    value: 98.4,
+    value: '98.4',
     suffix: '%',
     as_of_date: '2026-03-31',
     source_note: 'Assisted claims outcome register',
@@ -55,9 +60,10 @@ const DEFAULT_STATS: AdminStatItem[] = [
   {
     id: 4,
     key: 'mf_active_sips',
+    statistic_key: 'mf_active_sips',
     label: 'Active SIP Count',
     tier: 'tier_b',
-    value: 4800,
+    value: '4800',
     suffix: '+',
     as_of_date: '2026-03-31',
     source_note: 'RTA registrar records',
@@ -66,9 +72,10 @@ const DEFAULT_STATS: AdminStatItem[] = [
   {
     id: 5,
     key: 'equity_cagr',
+    statistic_key: 'equity_cagr',
     label: 'Equity Model Portfolio CAGR (Tier C)',
     tier: 'tier_c',
-    value: 16.8,
+    value: '16.8',
     suffix: '%',
     as_of_date: '2026-03-31',
     source_note: 'SEBI Audited Performance Register',
@@ -83,9 +90,10 @@ export const AdminStatistics: React.FC = () => {
 
   // Edit / Confirmation states
   const [editingStat, setEditingStat] = useState<AdminStatItem | null>(null);
-  const [editValue, setEditValue] = useState<number>(0);
+  const [editValue, setEditValue] = useState<string>('');
   const [editDate, setEditDate] = useState('');
   const [editSource, setEditSource] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
   // Tier C Compliance Confirmation Modal
@@ -97,7 +105,14 @@ export const AdminStatistics: React.FC = () => {
     try {
       const res: any = await api.admin.getStatistics();
       if (res && Array.isArray(res) && res.length > 0) {
-        setStats(res);
+        setStats(
+          res.map((item: any) => ({
+            ...item,
+            value: String(item.value ?? ''),
+            as_of_date: item.as_of_date || '',
+            source_note: item.source_note || item.definition || '',
+          }))
+        );
       }
     } catch {
       // Fallback to default
@@ -112,12 +127,14 @@ export const AdminStatistics: React.FC = () => {
 
   const openEditModal = (stat: AdminStatItem) => {
     setEditingStat(stat);
-    setEditValue(stat.value);
-    setEditDate(stat.as_of_date);
-    setEditSource(stat.source_note);
+    setEditValue(String(stat.value ?? ''));
+    setEditDate(stat.as_of_date || '');
+    setEditSource(stat.source_note || stat.definition || '');
+    setFieldErrors({});
     setComplianceConfirmed(false);
 
-    if (stat.tier === 'tier_c') {
+    const isTierC = stat.tier === 'tier_c' || stat.tier === 'Tier C';
+    if (isTierC) {
       setShowTierCModal(true);
     } else {
       setShowTierCModal(false);
@@ -126,22 +143,46 @@ export const AdminStatistics: React.FC = () => {
 
   const handleCommitUpdate = async () => {
     if (!editingStat) return;
+    setFieldErrors({});
+
+    // 1. Strict Frontend Pre-submission Validation
+    const errors: Record<string, string> = {};
+    const trimmedValue = editValue.trim();
+    if (!trimmedValue) {
+      errors.value = 'Metric value is required and must be a valid string.';
+    }
+
+    const trimmedDate = editDate.trim();
+    if (trimmedDate && !/^\d{4}-\d{2}-\d{2}$/.test(trimmedDate)) {
+      errors.as_of_date = 'Please enter a valid date in YYYY-MM-DD format.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setToast({ type: 'error', message: 'Please correct the validation errors before saving.' });
+      return;
+    }
+
     setSaving(true);
     setToast(null);
 
     const payload = {
-      value: editValue,
-      as_of_date: editDate,
-      source_note: editSource,
-      approval_status: editingStat.approval_status,
+      value: trimmedValue,
+      as_of_date: trimmedDate || undefined,
+      source_note: editSource.trim() || undefined,
+      approval_status: editingStat.approval_status as any,
     };
 
     try {
-      await api.admin.updateStatistic(editingStat.id, payload);
+      const updated: any = await api.admin.updateStatistic(editingStat.id, payload);
+      const nextValue = updated?.value ? String(updated.value) : trimmedValue;
+      const nextDate = updated?.as_of_date || trimmedDate;
+      const nextSource = updated?.source_note || updated?.definition || editSource.trim();
+
       setStats((prev) =>
         prev.map((s) =>
           s.id === editingStat.id
-            ? { ...s, value: editValue, as_of_date: editDate, source_note: editSource }
+            ? { ...s, value: nextValue, as_of_date: nextDate, source_note: nextSource }
             : s
         )
       );
@@ -149,6 +190,9 @@ export const AdminStatistics: React.FC = () => {
       setEditingStat(null);
       setShowTierCModal(false);
     } catch (err: any) {
+      if (err?.fieldErrors && Object.keys(err.fieldErrors).length > 0) {
+        setFieldErrors(err.fieldErrors);
+      }
       setToast({ type: 'error', message: err?.message || 'Failed to update statistic.' });
     } finally {
       setSaving(false);
@@ -336,15 +380,24 @@ export const AdminStatistics: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#D7D9DC', marginBottom: '6px' }}>
-                  Metric Value
+                  Metric Value (String)
                 </label>
                 <input
-                  type="number"
-                  step="any"
+                  type="text"
                   value={editValue}
-                  onChange={(e) => setEditValue(Number(e.target.value))}
+                  onChange={(e) => {
+                    setEditValue(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, value: '' }));
+                  }}
+                  placeholder="e.g. 2,500+ or ₹50 Cr+ or 50"
                   className="admin-input"
+                  style={fieldErrors.value ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.value && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.value}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -354,9 +407,19 @@ export const AdminStatistics: React.FC = () => {
                 <input
                   type="text"
                   value={editDate}
-                  onChange={(e) => setEditDate(e.target.value)}
+                  onChange={(e) => {
+                    setEditDate(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, as_of_date: '' }));
+                  }}
+                  placeholder="YYYY-MM-DD"
                   className="admin-input"
+                  style={fieldErrors.as_of_date ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.as_of_date && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.as_of_date}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -367,6 +430,7 @@ export const AdminStatistics: React.FC = () => {
                   type="text"
                   value={editSource}
                   onChange={(e) => setEditSource(e.target.value)}
+                  placeholder="e.g. Audited AUM aggregation report"
                   className="admin-input"
                 />
               </div>
@@ -472,27 +536,46 @@ export const AdminStatistics: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#D7D9DC', marginBottom: '4px' }}>
-                  New Value (%)
+                  New Value (% or string)
                 </label>
                 <input
-                  type="number"
-                  step="any"
+                  type="text"
                   value={editValue}
-                  onChange={(e) => setEditValue(Number(e.target.value))}
+                  onChange={(e) => {
+                    setEditValue(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, value: '' }));
+                  }}
+                  placeholder="e.g. 16.8% or 16.8"
                   className="admin-input"
+                  style={fieldErrors.value ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.value && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.value}
+                  </div>
+                )}
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#D7D9DC', marginBottom: '4px' }}>
-                  Audited As-of Date
+                  Audited As-of Date (YYYY-MM-DD)
                 </label>
                 <input
                   type="text"
                   value={editDate}
-                  onChange={(e) => setEditDate(e.target.value)}
+                  onChange={(e) => {
+                    setEditDate(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, as_of_date: '' }));
+                  }}
+                  placeholder="YYYY-MM-DD"
                   className="admin-input"
+                  style={fieldErrors.as_of_date ? { borderColor: '#E92332' } : {}}
                 />
+                {fieldErrors.as_of_date && (
+                  <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                    {fieldErrors.as_of_date}
+                  </div>
+                )}
               </div>
 
               <div>

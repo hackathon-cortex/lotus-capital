@@ -80,12 +80,15 @@ export const AdminFaqs: React.FC = () => {
     setSaving(true);
     setToast(null);
 
-    const payload = {
+    const payload: any = {
       title: formQuestion.trim(),
       slug: `faq-${Date.now()}`,
       content_type: 'faq',
-      body: formAnswer.trim(),
-      meta_description: formCategory,
+      content_json: {
+        question: formQuestion.trim(),
+        answer: formAnswer.trim(),
+        category: formCategory,
+      },
       status: formStatus,
     };
 

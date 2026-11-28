@@ -100,6 +100,8 @@ class StatisticsService:
             stat.tier = payload.tier
         if payload.definition is not None:
             stat.definition = payload.definition
+        elif payload.source_note is not None:
+            stat.definition = payload.source_note
         if payload.as_of_date is not None:
             stat.as_of_date = payload.as_of_date
 

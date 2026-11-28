@@ -28,6 +28,8 @@ VALID_SERVICES = {
 
 
 class EnquiryCreate(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     name: Optional[str] = None
     full_name: Optional[str] = None
     mobile: str = Field(..., description="10-digit Indian Mobile Number")
@@ -150,6 +152,8 @@ class EnquiryCreate(BaseModel):
 
 
 class AdminEnquiryCreate(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     name: Optional[str] = None
     full_name: Optional[str] = None
     mobile: str = Field(..., description="10-digit Indian Mobile Number")
@@ -253,6 +257,8 @@ class AdminEnquiryCreate(BaseModel):
 
 
 class DeleteEnquiryRequest(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     reason: Optional[str] = Field(default="other", description="Reason for deletion")
     confirm: Optional[bool] = Field(default=False, description="Confirmation flag for permanent delete")
 
@@ -314,6 +320,8 @@ class EnquiryRead(BaseModel):
 
 
 class EnquiryUpdate(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     status: Optional[str] = Field(None, pattern="^(new|contacted|in_progress|resolved|closed)$")
     assigned_to: Optional[int] = None
     admin_notes: Optional[str] = None

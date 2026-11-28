@@ -127,13 +127,16 @@ export const AdminTeam: React.FC = () => {
     setSaving(true);
     setToast(null);
 
-    const payload = {
+    const payload: any = {
       title: formName.trim(),
       slug: `team-${Date.now()}`,
       content_type: 'team',
-      meta_title: formDesignation.trim(),
-      body: formBio.trim(),
-      featured_image: formPhoto.trim() || undefined,
+      content_json: {
+        name: formName.trim(),
+        designation: formDesignation.trim(),
+        bio: formBio.trim(),
+        photo_url: formPhoto.trim() || undefined,
+      },
       status: formStatus,
     };
 

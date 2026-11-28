@@ -28,3 +28,7 @@ class Statistic(Base):
     # Relationships
     approver_user = relationship("User", back_populates="approved_statistics")
 
+    @property
+    def source_note(self) -> Optional[str]:
+        return self.definition
+

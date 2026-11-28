@@ -74,13 +74,15 @@ export const AdminInsightEditor: React.FC = () => {
     const targetStatus = publishNow ? 'published' : status;
     const computedSlug = slug.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-    const payload = {
+    const payload: any = {
       title: title.trim(),
       slug: computedSlug,
       content_type: 'insight',
-      meta_title: excerpt.trim(),
-      meta_description: category,
-      body: bodyText,
+      content_json: {
+        meta_title: excerpt.trim(),
+        meta_description: category,
+        body: bodyText,
+      },
       status: targetStatus,
     };
 

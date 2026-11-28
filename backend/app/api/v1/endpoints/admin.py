@@ -98,6 +98,8 @@ def get_followups_count(
 
 
 class FollowUpCreate(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     enquiry_id: int
     due_at: datetime
     topic: Optional[str] = None

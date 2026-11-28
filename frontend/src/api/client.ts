@@ -22,6 +22,14 @@ import {
   TokenResponseSchema,
   UserProfileSchema,
   EnquirySubmitResponseSchema,
+  StatisticAdminItem,
+  StatisticUpdatePayload,
+  PartnerCreatePayload,
+  PartnerUpdatePayload,
+  ContentCreatePayload,
+  ContentUpdatePayload,
+  UserCreatePayload,
+  UserUpdatePayload,
 } from './types';
 
 const API_PREFIX = '/api/v1';
@@ -232,20 +240,37 @@ export async function request<T>(
         let fieldErrors: Record<string, string> | undefined;
 
         // Extract Pydantic 422 validation errors into friendly key-value map
-        if (response.status === 422 && Array.isArray(data?.detail)) {
+        if (response.status === 422) {
           fieldErrors = {};
-          data.detail.forEach((err: any) => {
-            const field = err.loc?.[err.loc.length - 1];
-            if (field) {
-              fieldErrors![String(field)] = err.msg || 'Invalid field value';
-            }
-          });
+          if (Array.isArray(data?.detail)) {
+            data.detail.forEach((err: any) => {
+              const field = err.loc?.[err.loc.length - 1];
+              if (field) {
+                fieldErrors![String(field)] = err.msg || 'Invalid field value';
+              }
+            });
+          } else if (Array.isArray(data?.details)) {
+            data.details.forEach((item: any) => {
+              if (typeof item === 'string') {
+                const parts = item.split(': ');
+                const fieldPart = parts[0]?.replace(/^body\s*->\s*/, '').trim();
+                const msgPart = parts.slice(1).join(': ').trim() || 'Invalid value';
+                if (fieldPart) {
+                  fieldErrors![fieldPart] = msgPart;
+                }
+              }
+            });
+          }
         }
 
-        const message =
+        let message =
           data?.message ||
           (typeof data?.detail === 'string' ? data.detail : null) ||
           `Request failed with status ${response.status}`;
+
+        if (response.status === 422 && Array.isArray(data?.details) && data.details.length > 0) {
+          message = `${data.message || 'Validation error'}: ${data.details.join('; ')}`;
+        }
 
         throw new ApiClientError(message, {
           status: response.status,
@@ -661,12 +686,12 @@ export const api = {
       return res?.data || res;
     },
 
-    getStatistics: async () => {
+    getStatistics: async (): Promise<StatisticAdminItem[]> => {
       const res = await request<any>('/admin/statistics');
       return res?.data || [];
     },
 
-    updateStatistic: async (id: number, data: any) => {
+    updateStatistic: async (id: number, data: StatisticUpdatePayload): Promise<StatisticAdminItem> => {
       const res = await request<any>(`/admin/statistics/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(data),
@@ -689,7 +714,7 @@ export const api = {
       return request(`/admin/content${queryStr ? `?${queryStr}` : ''}`);
     },
 
-    createContent: async (data: any) => {
+    createContent: async (data: ContentCreatePayload) => {
       const res = await request<any>('/admin/content', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -697,7 +722,7 @@ export const api = {
       return res?.data || res;
     },
 
-    updateContent: async (id: number, data: any) => {
+    updateContent: async (id: number, data: ContentUpdatePayload) => {
       const res = await request<any>(`/admin/content/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(data),
@@ -724,7 +749,7 @@ export const api = {
       return res?.data || res || [];
     },
 
-    createPartner: async (data: any) => {
+    createPartner: async (data: PartnerCreatePayload) => {
       const res = await request<any>('/admin/partners', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -732,7 +757,7 @@ export const api = {
       return res?.data || res;
     },
 
-    updatePartner: async (id: number, data: any) => {
+    updatePartner: async (id: number | string, data: PartnerUpdatePayload) => {
       const res = await request<any>(`/admin/partners/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(data),
@@ -759,7 +784,7 @@ export const api = {
       return res?.data || [];
     },
 
-    createUser: async (data: any) => {
+    createUser: async (data: UserCreatePayload) => {
       const res = await request<any>('/admin/users', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -767,7 +792,7 @@ export const api = {
       return res?.data || res;
     },
 
-    updateUser: async (id: number, data: any) => {
+    updateUser: async (id: number, data: UserUpdatePayload) => {
       const res = await request<any>(`/admin/users/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(data),

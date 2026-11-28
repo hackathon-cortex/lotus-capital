@@ -1,14 +1,29 @@
 from datetime import datetime
 from typing import Optional, Any, Dict, List
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 
 
 class ContentBase(BaseModel):
-    content_type: str = Field(..., pattern="^(page|service|faq|insight|seo|disclaimer)$")
+    model_config = ConfigDict(strict=True)
+
+    content_type: str = Field(
+        ...,
+        pattern="^(page|service|faq|insight|seo|disclaimer|testimonial|team|achievement|contact_settings)$",
+    )
     slug: str = Field(..., min_length=2, max_length=128)
     title: str = Field(..., min_length=2, max_length=255)
     content_json: Dict[str, Any]
     status: str = Field(default="draft", pattern="^(draft|published|archived)$")
+
+    @model_validator(mode="before")
+    @classmethod
+    def auto_wrap_content_json(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            if "content_json" not in data or data["content_json"] is None:
+                known = {"content_type", "slug", "title", "content_json", "status"}
+                extras = {k: v for k, v in data.items() if k not in known}
+                data["content_json"] = extras
+        return data
 
 
 class ContentCreate(ContentBase):
@@ -16,6 +31,8 @@ class ContentCreate(ContentBase):
 
 
 class ContentUpdate(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     title: Optional[str] = None
     content_json: Optional[Dict[str, Any]] = None
     status: Optional[str] = Field(None, pattern="^(draft|published|archived)$")

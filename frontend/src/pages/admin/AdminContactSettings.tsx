@@ -8,11 +8,31 @@ export const AdminContactSettings: React.FC = () => {
   const [address, setAddress] = useState('Lotus Capital Advisory, Gujarat, India');
   const [hours, setHours] = useState('Monday - Saturday: 9:30 AM - 6:30 PM IST');
   const [arnNumber, setArnNumber] = useState('ARN-123456');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    setFieldErrors({});
+
+    const errors: Record<string, string> = {};
+    if (!phone.trim()) {
+      errors.phone = 'Phone number is required.';
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (!address.trim()) {
+      errors.address = 'Office address is required.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setToast({ type: 'error', message: 'Please correct the validation errors.' });
+      return;
+    }
+
     setSaving(true);
     setToast(null);
     setTimeout(() => {
@@ -52,9 +72,18 @@ export const AdminContactSettings: React.FC = () => {
               type="text"
               required
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                setFieldErrors((prev) => ({ ...prev, phone: '' }));
+              }}
               className="admin-input"
+              style={fieldErrors.phone ? { borderColor: '#E92332' } : {}}
             />
+            {fieldErrors.phone && (
+              <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                {fieldErrors.phone}
+              </div>
+            )}
           </div>
 
           <div>
@@ -65,9 +94,18 @@ export const AdminContactSettings: React.FC = () => {
               type="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setFieldErrors((prev) => ({ ...prev, email: '' }));
+              }}
               className="admin-input"
+              style={fieldErrors.email ? { borderColor: '#E92332' } : {}}
             />
+            {fieldErrors.email && (
+              <div style={{ color: '#E92332', fontSize: '11px', marginTop: '4px' }}>
+                {fieldErrors.email}
+              </div>
+            )}
           </div>
 
           <div>

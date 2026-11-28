@@ -13,12 +13,16 @@ class UserProfile(BaseModel):
 
 
 class LoginRequest(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     email: EmailStr
     password: str = Field(..., min_length=1)
     totp_code: Optional[str] = None
 
 
 class UserBase(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     full_name: str = Field(..., min_length=2, max_length=100)
     email: EmailStr
     role: str = Field(default="editor", pattern="^(super_admin|admin|editor)$")
@@ -36,6 +40,8 @@ class UserCreate(UserBase):
 
 
 class UserUpdate(BaseModel):
+    model_config = ConfigDict(strict=True)
+
     full_name: Optional[str] = Field(None, min_length=2, max_length=100)
     role: Optional[str] = Field(None, pattern="^(super_admin|admin|editor)$")
     is_active: Optional[bool] = None

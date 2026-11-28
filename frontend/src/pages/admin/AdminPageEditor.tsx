@@ -64,13 +64,15 @@ export const AdminPageEditor: React.FC = () => {
     setToast(null);
 
     const targetStatus = publishNow ? 'published' : status;
-    const payload = {
+    const payload: any = {
       title,
       slug: pageKey,
       content_type: 'page',
-      meta_title: metaTitle,
-      meta_description: metaDescription,
-      body: bodyText,
+      content_json: {
+        meta_title: metaTitle,
+        meta_description: metaDescription,
+        body: bodyText,
+      },
       status: targetStatus,
     };
 
