@@ -84,8 +84,10 @@ export const getApiUrl = (endpoint: string): string => {
   // 5. Construct canonical path with exactly one API_PREFIX
   const canonicalPath = cleanPath ? `${API_PREFIX}/${cleanPath}` : API_PREFIX;
 
-  // 6. Return combined URL preserving base and query/hash
-  return base ? `${base}${canonicalPath}${suffix}` : `${canonicalPath}${suffix}`;
+  // 6. Return combined URL preserving base and query/hash, stripping any duplicate slashes in the path
+  const combined = base ? `${base}${canonicalPath}` : canonicalPath;
+  const normalized = combined.replace(/([^:]\/)\/+/g, '$1');
+  return `${normalized}${suffix}`;
 };
 
 // Queue to handle multiple concurrent 401s during refresh
@@ -143,6 +145,14 @@ export async function request<T>(
     if (token && !headers['Authorization']) {
       headers['Authorization'] = `Bearer ${token}`;
     }
+
+    // Diagnostic logging immediately before fetch
+    console.warn('[API Client Request Diagnostic]', {
+      endpoint,
+      API_BASE_URL: import.meta.env.VITE_API_BASE_URL,
+      finalUrl: url,
+      mode: import.meta.env.MODE,
+    });
 
     try {
       const response = await fetch(url, {
