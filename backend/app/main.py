@@ -1,16 +1,19 @@
 
 
+import re
 import time
 import uuid
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request, status, Response
+from fastapi import FastAPI, Request, status, Response, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.logging import setup_logging, logger
 from app.core.exceptions import LotusException
+from app.dependencies.database import get_db
 from app.api.v1.api import api_router
 from app.db.base import Base
 from app.db.session import engine
@@ -45,6 +48,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Pure ASGI Path Normalization Middleware (collapses accidental duplicate slashes e.g. //api/v1 -> /api/v1)
+class PathNormalizationMiddleware:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] in ("http", "websocket") and "//" in scope.get("path", ""):
+            scope["path"] = re.sub(r"/+", "/", scope["path"])
+        await self.app(scope, receive, send)
+
+
 # CORS Middleware (strict allowlist from env, credentials only for allowed origins)
 app.add_middleware(
     CORSMiddleware,
@@ -53,6 +67,8 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+# Added after CORSMiddleware so it normalizes paths BEFORE CORS and router matching
+app.add_middleware(PathNormalizationMiddleware)
 
 
 # Request ID, CSRF & Security Headers Middleware
@@ -194,5 +210,11 @@ def root():
         "documentation": "/docs",
         "health": "/api/v1/health",
     }
+
+
+@app.get("/health", tags=["Root"], include_in_schema=False)
+def root_health(db: Session = Depends(get_db)):
+    from app.api.v1.endpoints.health import get_health
+    return get_health(db)
 
 

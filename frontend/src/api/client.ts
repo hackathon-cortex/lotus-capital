@@ -24,7 +24,6 @@ import {
   EnquirySubmitResponseSchema,
 } from './types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 const API_PREFIX = '/api/v1';
 const TOKEN_KEY = 'lotus_access_token';
 const DEFAULT_TIMEOUT_MS = 10000;
@@ -54,11 +53,39 @@ export const setAccessToken = (token: string | null): void => {
 };
 
 export const getApiUrl = (endpoint: string): string => {
-  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-  if (cleanEndpoint.startsWith(API_PREFIX)) {
-    return `${API_BASE_URL}${cleanEndpoint}`;
+  if (!endpoint) return '';
+
+  // Return absolute URLs as-is
+  if (/^https?:\/\//i.test(endpoint)) {
+    return endpoint;
   }
-  return `${API_BASE_URL}${API_PREFIX}${cleanEndpoint}`;
+
+  // 1. Separate path and query string / hash fragment
+  const queryOrHashIndex = endpoint.search(/[?#]/);
+  const rawPath = queryOrHashIndex >= 0 ? endpoint.slice(0, queryOrHashIndex) : endpoint;
+  const suffix = queryOrHashIndex >= 0 ? endpoint.slice(queryOrHashIndex) : '';
+
+  // 2. Normalize Base URL: strip trailing slashes and redundant trailing /api/v1
+  let base = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (base.endsWith(API_PREFIX)) {
+    base = base.slice(0, -API_PREFIX.length).replace(/\/+$/, '');
+  }
+
+  // 3. Normalize Endpoint Path: strip leading slashes and collapse duplicate slashes
+  let cleanPath = rawPath.replace(/^\/+/, '').replace(/\/+/g, '/');
+
+  // 4. Strip leading 'api/v1/' or 'api/v1' from endpoint to prevent duplicate prefix
+  if (cleanPath === 'api/v1') {
+    cleanPath = '';
+  } else if (cleanPath.startsWith('api/v1/')) {
+    cleanPath = cleanPath.slice('api/v1/'.length);
+  }
+
+  // 5. Construct canonical path with exactly one API_PREFIX
+  const canonicalPath = cleanPath ? `${API_PREFIX}/${cleanPath}` : API_PREFIX;
+
+  // 6. Return combined URL preserving base and query/hash
+  return base ? `${base}${canonicalPath}${suffix}` : `${canonicalPath}${suffix}`;
 };
 
 // Queue to handle multiple concurrent 401s during refresh
