@@ -212,3 +212,32 @@ describe('WCAG 2.1 Contrast Calculations', () => {
     expect(bodyRatio).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('Vercel Build & Header Processing Configuration', () => {
+  it('resolves sharp dynamically from frontend/node_modules with prebuilt fallback', () => {
+    const scriptPath = path.resolve(__dirname, '../../scripts/process-header-images.mjs');
+    const src = fs.readFileSync(scriptPath, 'utf8');
+    expect(src).not.toMatch(/^\s*import\s+sharp\s+from\s+['"]sharp['"]/m);
+    expect(src).toContain('tryLoadSharp');
+    expect(src).toContain('hasPrebuiltHeaderAssets');
+  });
+
+  it('defines valid root and frontend vercel.json Vite build configs', () => {
+    const rootCfg = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, '../../vercel.json'), 'utf8')
+    );
+    const frontendCfg = JSON.parse(
+      fs.readFileSync(path.resolve(__dirname, '../vercel.json'), 'utf8')
+    );
+
+    expect(rootCfg.framework).toBe('vite');
+    expect(rootCfg.outputDirectory).toBe('frontend/dist');
+    expect(rootCfg.buildCommand).toBe('npm run build');
+    expect(Array.isArray(rootCfg.rewrites)).toBe(true);
+
+    expect(frontendCfg.framework).toBe('vite');
+    expect(frontendCfg.outputDirectory).toBe('dist');
+    expect(frontendCfg.buildCommand).toBe('npm run build');
+    expect(Array.isArray(frontendCfg.rewrites)).toBe(true);
+  });
+});
