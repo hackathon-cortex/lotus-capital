@@ -51,6 +51,7 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
         {/* 1. HERO SECTION */}
         <div id="hero">
           <ServiceHero
+            sectorKey="rohini"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Services', path: '/services' },
@@ -69,9 +70,8 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
             customRightBoard={
               <div
                 style={{
-                  background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%)',
-                  backdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  background: 'linear-gradient(145deg, rgba(10, 37, 64, 0.86) 0%, rgba(18, 61, 103, 0.78) 100%)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
                   borderRadius: '24px',
                   padding: '2rem 1.75rem',
                   color: '#ffffff',

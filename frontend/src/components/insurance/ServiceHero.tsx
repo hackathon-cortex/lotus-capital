@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCountUp } from '../../hooks/useCountUp';
-import { LotusLogo } from '../common/LotusLogo';
+import { useHeaderStyle, HeaderStyle } from '../../utils/headerStyle';
+import { SectorHeaderBackground, getHeaderImageEntry } from '../common/SectorHeader';
+import '../../styles/sectorHeader.css';
 
 export interface BreadcrumbItem {
   label: string;
@@ -33,6 +35,8 @@ export interface CoverageBoardConfig {
 }
 
 export interface ServiceHeroProps {
+  sectorKey?: string;
+  styleOverride?: HeaderStyle;
   breadcrumb?: BreadcrumbItem[];
   eyebrow?: string;
   headlinePlain?: string;
@@ -108,6 +112,8 @@ export const DEFAULT_GI_HERO_CONFIG = {
 };
 
 export const ServiceHero: React.FC<ServiceHeroProps> = ({
+  sectorKey,
+  styleOverride,
   breadcrumb = DEFAULT_GI_HERO_CONFIG.breadcrumb,
   eyebrow = DEFAULT_GI_HERO_CONFIG.eyebrow,
   headlinePlain = DEFAULT_GI_HERO_CONFIG.headlinePlain,
@@ -120,10 +126,13 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
   coverageBoard = DEFAULT_GI_HERO_CONFIG.coverageBoard,
   customRightBoard,
   backgroundGradient,
-  heroPhotoPath,
   onEnquiryClick,
   statChip,
 }) => {
+  const { currentStyle } = useHeaderStyle(styleOverride, sectorKey);
+  const imageData = getHeaderImageEntry(sectorKey);
+  const hasFullBg = currentStyle === 'full' && Boolean(imageData);
+  const hasSplitPanel = currentStyle === 'split' && Boolean(imageData);
   const animatedMainNumber = useCountUp(coverageBoard.headlineValue, 1600);
   const [ringDrawn, setRingDrawn] = useState(false);
   const [underlineDrawn, setUnderlineDrawn] = useState(false);
@@ -159,8 +168,10 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
 
   return (
     <section
-      className="service-hero-section stacked-section"
+      className={`service-hero-section stacked-section ${hasFullBg ? 'service-hero-section--has-image' : ''}`}
       data-tone="dark"
+      data-header-style={currentStyle}
+      data-sector-key={sectorKey || undefined}
       style={{
         position: 'relative',
         minHeight: '660px',
@@ -175,56 +186,16 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
         paddingBottom: '4.5rem',
       }}
     >
-      {/* Background Hero Photo (if available) with navy scrim */}
-      {heroPhotoPath && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: `url(${heroPhotoPath})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            opacity: 0.15,
-            mixBlendMode: 'luminosity',
-            zIndex: 0,
-            pointerEvents: 'none',
-          }}
+      {/* Shared SectorHeader background layer: image (z0) -> overlay + bottom fade (z1) -> content (z2) */}
+      {hasFullBg && (
+        <SectorHeaderBackground
+          sectorKey={sectorKey}
+          mode="full"
+          isHero={true}
         />
       )}
 
-      {/* Faint grid texture overlay */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: `
-            linear-gradient(to right, rgba(215, 217, 220, 0.03) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(215, 217, 220, 0.03) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px',
-          zIndex: 1,
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Lotus Watermark (6% opacity, slow drift) */}
-      <div
-        style={{
-          position: 'absolute',
-          right: '-50px',
-          bottom: '-60px',
-          width: '520px',
-          height: '520px',
-          opacity: 0.06,
-          zIndex: 1,
-          pointerEvents: 'none',
-          animation: 'lotusDrift 40s linear infinite alternate',
-        }}
-      >
-        <LotusLogo variant="watermark" width="100%" height="100%" />
-      </div>
-
-      <div className="container" style={{ position: 'relative', zIndex: 3 }}>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Breadcrumb INSIDE the hero under the header */}
         <nav
           aria-label="Breadcrumb inside hero"
@@ -295,14 +266,16 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
               {eyebrow}
             </div>
 
-            {/* Headline with clean, normal sans-serif font + drawing underline */}
+            {/* Headline — Playfair Display 700, pure white #FFFFFF + soft text shadow */}
             <h1
+              className="service-hero-headline"
               style={{
-                fontFamily: 'var(--font-heading, "Poppins", sans-serif)',
+                fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: 'clamp(2.4rem, 4.4vw, 3.8rem)',
                 lineHeight: 1.15,
                 fontWeight: 700,
-                color: 'var(--white)',
+                color: '#FFFFFF',
+                textShadow: hasFullBg ? '0 2px 24px rgba(7, 27, 48, 0.45)' : undefined,
                 marginBottom: '1.5rem',
               }}
             >
@@ -312,7 +285,7 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
                   style={{
                     fontStyle: 'normal',
                     fontWeight: 700,
-                    color: '#ffffff',
+                    color: '#FFFFFF',
                   }}
                 >
                   {headlineItalic}
@@ -337,9 +310,10 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
 
             {/* Lead Copy */}
             <p
+              className="service-hero-lead"
               style={{
                 fontSize: '1.12rem',
-                color: 'var(--silver-300)',
+                color: '#E6EDF5',
                 lineHeight: 1.68,
                 marginBottom: '2.25rem',
                 maxWidth: '640px',
@@ -420,10 +394,56 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
           </div>
 
           {/* Right Column: Board (5 cols on desktop) */}
-          <div className="col-span-12 col-span-lg-5">
-            {customRightBoard ? (
-              customRightBoard
-            ) : (
+          <div className="col-span-12 col-span-lg-5" style={{ position: 'relative' }}>
+            {/* Mobile split strip using shared SectorHeaderBackground */}
+            {hasSplitPanel && (
+              <div
+                className="sector-header-split-mobile d-md-none"
+                aria-hidden="true"
+                style={{
+                  height: '140px',
+                  borderRadius: 'var(--radius-panel, 28px)',
+                  overflow: 'hidden',
+                  marginBottom: '1.5rem',
+                  position: 'relative',
+                }}
+              >
+                <SectorHeaderBackground
+                  sectorKey={sectorKey}
+                  mode="panel"
+                  isHero={true}
+                />
+              </div>
+            )}
+
+            {/* Desktop split right-hand image panel using shared SectorHeaderBackground */}
+            {hasSplitPanel && (
+              <div
+                className="service-hero-split-backdrop d-none d-lg-block"
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: '-10px',
+                  borderRadius: 'calc(var(--radius-panel, 28px) + 10px)',
+                  overflow: 'hidden',
+                  zIndex: 0,
+                  opacity: 0.72,
+                  pointerEvents: 'none',
+                  border: '1px solid rgba(215, 217, 220, 0.16)',
+                }}
+              >
+                <SectorHeaderBackground
+                  sectorKey={sectorKey}
+                  mode="panel"
+                  isHero={true}
+                />
+              </div>
+            )}
+
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              {customRightBoard ? (
+                customRightBoard
+              ) : (
               <div
                 className="coverage-board-card"
               style={{
@@ -671,6 +691,7 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
               </div>
             </div>
             )}
+            </div>
           </div>
         </div>
       </div>

@@ -41,6 +41,8 @@ export const BrokingPartnerFrame: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        contentVisibility: 'auto',
+        containIntrinsicSize: 'auto 680px',
         backgroundColor: 'var(--navy-900, #0A2540)',
         backgroundImage: 'linear-gradient(180deg, var(--navy-950, #071B30) 0%, var(--navy-900, #0A2540) 100%)',
         position: 'relative',
@@ -50,22 +52,7 @@ export const BrokingPartnerFrame: React.FC = () => {
         borderBottom: '1px solid rgba(215, 217, 220, 0.12)',
       }}
     >
-      {/* Background Watermark */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          right: '-80px',
-          bottom: '-60px',
-          width: '520px',
-          height: '520px',
-          opacity: 0.035,
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      >
-        <LotusLogo variant="watermark" width="100%" height="100%" />
-      </div>
+      
 
       <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: '1240px' }}>
         <div

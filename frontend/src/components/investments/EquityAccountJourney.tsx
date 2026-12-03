@@ -71,6 +71,7 @@ export const EquityAccountJourney: React.FC = () => {
         steps={steps}
         dataTone="dark"
         accentColor="#4F5FB0"
+        headerSectorKey="equity"
       />
       <div
         style={{

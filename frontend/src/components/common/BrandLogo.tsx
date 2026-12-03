@@ -17,8 +17,8 @@ export interface BrandLogoProps {
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'light',
-  height = 54,
-  width = 190,
+  height,
+  width,
   className = '',
   priority = true,
   style = {},
@@ -32,8 +32,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   // Proportional aspect ratio calculations
   const intrinsicW = isMark ? 250 : 725;
   const intrinsicH = isMark ? 250 : 405;
-  const renderWidth = typeof width === 'number' ? width : isMark ? 54 : 190;
-  const renderHeight = typeof height === 'number' ? height : 54;
+  const defaultHeight = 72;
+  const renderHeight = typeof height === 'number' ? height : defaultHeight;
+  const renderWidth = typeof width === 'number' ? width : Math.round((intrinsicW / intrinsicH) * renderHeight);
 
   return (
     <div
@@ -49,9 +50,18 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         ...style,
       }}
     >
-      <picture style={{ display: 'block', flex: '0 0 auto', lineHeight: 0 }}>
+      <picture style={{ display: 'inline-flex', alignItems: 'center', flex: '0 0 auto', lineHeight: 0 }}>
+        {/* Render a mark-only asset paired with brand text below 400px */}
+        {!isMark && (
+          <source
+            media="(max-width: 399px)"
+            srcSet="/images/logo/mark.svg"
+            width={48}
+            height={48}
+          />
+        )}
         {/* Modern Vector Asset with explicit layout sizing */}
-        <source type="image/svg+xml" srcSet={logoSrc} />
+        <source type="image/svg+xml" srcSet={logoSrc} width={renderWidth} height={renderHeight} />
         <img
           src={logoSrc}
           alt={logoAlt}
@@ -62,8 +72,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           style={{
             display: 'block',
             width: 'auto',
-            height: typeof height === 'number' ? `${height}px` : height,
-            maxWidth: 'min(190px, 46vw)',
+            height: height !== undefined ? (typeof height === 'number' ? `${height}px` : height) : 'var(--logo-h, 72px)',
+            maxWidth: 'var(--logo-max-w, min(260px, 54vw))',
             maxHeight: '100%',
             aspectRatio: `${intrinsicW} / ${intrinsicH}`,
             objectFit: 'contain',
@@ -79,6 +89,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           }}
         />
       </picture>
+      {!isMark && (
+        <span className="brand-logo-mobile-text" aria-hidden="true">
+          Lotus Capital
+        </span>
+      )}
     </div>
   );
 };

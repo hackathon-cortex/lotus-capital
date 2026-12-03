@@ -83,7 +83,7 @@ export const GeneralInsurance: React.FC = () => {
         
         {/* 1. Page Hero + Coverage Board */}
         <div id="hero">
-          <ServiceHero onEnquiryClick={handleEnquiryScroll} />
+          <ServiceHero sectorKey="general-insurance" onEnquiryClick={handleEnquiryScroll} />
         </div>
 
         {/* 2. Categories Bento Grid */}

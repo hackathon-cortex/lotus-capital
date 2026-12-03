@@ -83,8 +83,8 @@ describe('iOS Safari & Cross-Device Layout and Brand Hardening Suite', () => {
       const logoImg = screen.getByRole('img', { name: /Lotus Capital/i });
       expect(logoImg).toBeInTheDocument();
       expect(logoImg).toHaveAttribute('src', '/images/logo/light.svg');
-      expect(logoImg).toHaveAttribute('width', '190');
-      expect(logoImg).toHaveAttribute('height', '54');
+      expect(logoImg).toHaveAttribute('width', '129');
+      expect(logoImg).toHaveAttribute('height', '72');
 
       const logoWrapper = logoImg.closest('.site-header__logo-wrapper');
       expect(logoWrapper).toBeInTheDocument();
@@ -92,7 +92,7 @@ describe('iOS Safari & Cross-Device Layout and Brand Hardening Suite', () => {
   });
 
   describe('Part 1.3: Hero Section Background & Artwork Isolation', () => {
-    it('renders hero SVG background and watermark artwork without text crossing', () => {
+    it('confirms decorative candlestick chart and cropped half-logo artwork are removed', () => {
       const { container } = render(
         <HelmetProvider>
           <MemoryRouter initialEntries={['/']}>
@@ -103,17 +103,15 @@ describe('iOS Safari & Cross-Device Layout and Brand Hardening Suite', () => {
         </HelmetProvider>
       );
 
-      // Hero background image must point to /images/hero.svg
-      const heroBgImg = container.querySelector('.home-hero__image');
-      expect(heroBgImg).toBeInTheDocument();
-      expect(heroBgImg).toHaveAttribute('src', '/images/hero.svg');
+      // Hero background candlestick chart (/images/hero.svg) must be removed per client specification
+      const heroCandlestickImg = container.querySelector('img[src*="hero.svg"]');
+      expect(heroCandlestickImg).toBeNull();
 
-      // Hero artwork container must exist and contain only the clean emblem
+      // Half-logo cropped watermark (.hero-lotus-art) must be completely removed
       const heroArt = container.querySelector('.hero-lotus-art');
-      expect(heroArt).toBeInTheDocument();
-      expect(heroArt?.querySelector('text')).toBeNull();
+      expect(heroArt).toBeNull();
 
-      // Hero content container must exist
+      // Hero content and text container must exist with strong headline
       const heroContent = container.querySelector('.home-hero__content');
       expect(heroContent).toBeInTheDocument();
       const heroText = container.querySelector('.home-hero__text');

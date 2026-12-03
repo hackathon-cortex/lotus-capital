@@ -94,6 +94,7 @@ export const LifeInsurance: React.FC = () => {
         {/* 1. Page Hero with Life Protection Board */}
         <div id="hero">
           <ServiceHero
+            sectorKey="life-insurance"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Services', path: '/services' },

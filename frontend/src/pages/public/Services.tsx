@@ -134,6 +134,7 @@ export const Services: React.FC = () => {
         {/* 1. Page Hero with Lineup Board */}
         <div id="hero">
           <ServiceHero
+            sectorKey="services"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Services' },

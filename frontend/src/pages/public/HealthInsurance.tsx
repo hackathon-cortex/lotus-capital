@@ -14,6 +14,8 @@ import { FaqAccordion } from '../../components/insurance/FaqAccordion';
 import { EnquiryPanel, ServiceDetailOption } from '../../components/enquiry/EnquiryPanel';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { AssociateStrip } from '../../components/common/AssociateStrip';
+import { SectorHeaderBackground, getHeaderImageEntry } from '../../components/common/SectorHeader';
+import { useHeaderStyle } from '../../utils/headerStyle';
 
 const HEALTH_SERVICE_OPTIONS: ServiceDetailOption[] = [
   { id: 'individual', label: 'Individual' },
@@ -25,6 +27,8 @@ const HEALTH_SERVICE_OPTIONS: ServiceDetailOption[] = [
 
 export const HealthInsurance: React.FC = () => {
   const seo = seoData['/services/health-insurance'];
+  const { currentStyle: rohiniStyle } = useHeaderStyle(undefined, 'rohini');
+  const hasRohiniImg = Boolean(getHeaderImageEntry('rohini'));
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
 
@@ -93,6 +97,7 @@ export const HealthInsurance: React.FC = () => {
         {/* 1. Page Hero with Health Care Board */}
         <div id="hero">
           <ServiceHero
+            sectorKey="health-insurance"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Services', path: '/services' },
@@ -132,54 +137,86 @@ export const HealthInsurance: React.FC = () => {
           }}
         >
           <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            {/* Compact dark ROHINI header band with shared SectorHeader background layer */}
             <div
+              className="sector-header-compact-band"
+              data-tone="dark"
+              data-header-style={rohiniStyle}
               style={{
+                marginBottom: '2rem',
+                minHeight: '276px',
                 borderRadius: '28px',
-                background: 'linear-gradient(135deg, rgba(18, 61, 103, 0.04) 0%, rgba(217, 35, 45, 0.04) 100%)',
-                border: '1.5px solid rgba(18, 61, 103, 0.15)',
-                padding: '3rem 2.5rem',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                gap: '2.5rem',
-                alignItems: 'center',
+                position: 'relative',
+                overflow: 'hidden',
+                backgroundColor: '#071B30',
               }}
             >
-              <div>
+              {rohiniStyle !== 'plain' && hasRohiniImg && (
+                <SectorHeaderBackground
+                  sectorKey="rohini"
+                  mode="section"
+                  isHero={false}
+                  useSectionFocal={true}
+                  compactBand={true}
+                />
+              )}
+
+              <div
+                className="sector-header-content-layer"
+                style={{
+                  position: 'relative',
+                  zIndex: 2,
+                  maxWidth: '680px',
+                }}
+              >
                 <span
                   style={{
-                    display: 'inline-block',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
                     fontSize: '0.75rem',
                     fontWeight: 700,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: 'var(--red-600, #d9232d)',
+                    color: 'var(--silver-300, #D7D9DC)',
                     marginBottom: '0.65rem',
                   }}
                 >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      backgroundColor: 'var(--red-500, #E92332)',
+                    }}
+                  />
                   FOR HOSPITALS AND DAY-CARE CENTRES
                 </span>
                 <h2
                   style={{
-                    fontFamily: 'var(--font-display, Playfair Display, serif)',
-                    fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)',
-                    color: 'var(--navy-900, #0a2540)',
-                    lineHeight: 1.25,
-                    marginBottom: '1rem',
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontSize: 'clamp(1.75rem, 2.8vw, 2.35rem)',
+                    fontWeight: 700,
+                    color: '#FFFFFF',
+                    textShadow: '0 2px 24px rgba(7, 27, 48, 0.45)',
+                    lineHeight: 1.2,
+                    marginBottom: '0.9rem',
                   }}
                 >
                   ROHINI Registration &amp; Cashless Empanelment
                 </h2>
                 <p
                   style={{
-                    fontSize: '0.96rem',
-                    color: 'var(--ink, #1f2933)',
-                    lineHeight: 1.6,
+                    fontSize: '0.98rem',
+                    color: '#E6EDF5',
+                    lineHeight: 1.65,
                     marginBottom: '1.5rem',
                   }}
                 >
                   Healthcare providers participating in cashless claims are expected to be registered
-                  on the official <strong>ROHINI</strong> registry (Registry of Hospitals in Network of Insurers),
-                  developed by the <strong>Insurance Information Bureau of India (IIB)</strong> under IRDAI.
+                  on the official <strong style={{ color: '#FFFFFF' }}>ROHINI</strong> registry (Registry of Hospitals in Network of Insurers),
+                  developed by the <strong style={{ color: '#FFFFFF' }}>Insurance Information Bureau of India (IIB)</strong> under IRDAI.
                   Each facility receives a 13-digit GS1 identifier with verified geocoding.
                 </p>
 
@@ -198,6 +235,7 @@ export const HealthInsurance: React.FC = () => {
                       fontSize: '0.9rem',
                       border: 'none',
                       cursor: 'pointer',
+                      backgroundColor: 'var(--red-600, #C81B29)',
                     }}
                   >
                     Talk to us about empanelment
@@ -205,10 +243,15 @@ export const HealthInsurance: React.FC = () => {
 
                   <Link
                     to="/services/rohini-cashless-empanelment"
+                    className="btn btn-secondary-light"
                     style={{
                       fontSize: '0.9rem',
                       fontWeight: 700,
-                      color: 'var(--navy-900, #0a2540)',
+                      color: '#FFFFFF',
+                      borderColor: 'rgba(215, 217, 220, 0.45)',
+                      backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                      padding: '0.68rem 1.25rem',
+                      borderRadius: '12px',
                       textDecoration: 'none',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -220,28 +263,28 @@ export const HealthInsurance: React.FC = () => {
                   </Link>
                 </div>
               </div>
+            </div>
 
-              {/* Right Disclosures & Verification Box */}
-              <div
-                style={{
-                  backgroundColor: '#ffffff',
-                  borderRadius: '20px',
-                  padding: '1.75rem',
-                  border: '1px solid var(--silver-300, #d7d9dc)',
-                  boxShadow: '0 4px 16px rgba(10,37,64,0.06)',
-                }}
-              >
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900, #0a2540)', marginBottom: '0.75rem' }}>
-                  Institutional Guidance Notice
-                </div>
-                <p style={{ fontSize: '0.82rem', color: 'var(--muted, #556270)', lineHeight: 1.5, margin: '0 0 1rem' }}>
-                  ROHINI registration is carried out by the Insurance Information Bureau of India (IIB). Empanelment decisions rest with each insurer and TPA. Lotus Capital does not guarantee registration, approval or timelines. Fees, if any, are set by the relevant bodies.
-                </p>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.76rem', color: 'var(--navy-800, #0a2540)' }}>
-                  <span style={{ padding: '0.25rem 0.5rem', background: '#f1f5f9', borderRadius: '6px' }}>✓ Official IIB Portal</span>
-                  <span style={{ padding: '0.25rem 0.5rem', background: '#f1f5f9', borderRadius: '6px' }}>✓ 13-Digit GS1 ID</span>
-                  <span style={{ padding: '0.25rem 0.5rem', background: '#f1f5f9', borderRadius: '6px' }}>✓ TPA Dossiers</span>
-                </div>
+            {/* Institutional Guidance Notice card on light surface */}
+            <div
+              style={{
+                backgroundColor: '#f8fafc',
+                borderRadius: '20px',
+                padding: '1.75rem 2rem',
+                border: '1px solid var(--silver-300, #d7d9dc)',
+                boxShadow: '0 4px 16px rgba(10,37,64,0.04)',
+              }}
+            >
+              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--navy-900, #0a2540)', marginBottom: '0.6rem' }}>
+                Institutional Guidance Notice
+              </div>
+              <p style={{ fontSize: '0.86rem', color: 'var(--muted, #556270)', lineHeight: 1.55, margin: '0 0 1rem' }}>
+                ROHINI registration is carried out by the Insurance Information Bureau of India (IIB). Empanelment decisions rest with each insurer and TPA. Lotus Capital does not guarantee registration, approval or timelines. Fees, if any, are set by the relevant bodies.
+              </p>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.78rem', color: 'var(--navy-800, #0a2540)' }}>
+                <span style={{ padding: '0.28rem 0.65rem', background: '#ffffff', border: '1px solid var(--silver-300, #d7d9dc)', borderRadius: '6px' }}>Official IIB Portal</span>
+                <span style={{ padding: '0.28rem 0.65rem', background: '#ffffff', border: '1px solid var(--silver-300, #d7d9dc)', borderRadius: '6px' }}>13-Digit GS1 ID</span>
+                <span style={{ padding: '0.28rem 0.65rem', background: '#ffffff', border: '1px solid var(--silver-300, #d7d9dc)', borderRadius: '6px' }}>TPA Dossiers</span>
               </div>
             </div>
 

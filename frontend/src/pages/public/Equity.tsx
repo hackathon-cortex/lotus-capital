@@ -88,6 +88,7 @@ export const Equity: React.FC = () => {
         {/* 1. Page Hero with Market Board */}
         <div id="hero">
           <ServiceHero
+            sectorKey="equity"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Equity & Investments' },

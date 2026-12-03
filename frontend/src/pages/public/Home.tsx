@@ -10,19 +10,20 @@ import registrationsData from '@content/data/registrations.json';
 import contactData from '@content/data/contact.json';
 import { useStatistics } from '../../hooks/useStatistics';
 import { EnquiryForm } from '../../components/enquiry/EnquiryForm';
-import { useCountUp, useScrollProgress, useParallax } from '../../motion';
+import { useCountUp, useScrollProgress } from '../../motion';
 import { LotusLogo } from '../../components/common/LotusLogo';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { SipIllustrationBoard } from '../../components/investments/SipIllustrationBoard';
 import { HomeHowWeWork } from '../../components/home/HomeHowWeWork';
+import { useHeaderStyle } from '../../utils/headerStyle';
+import { SectorHeaderBackground, getHeaderImageEntry } from '../../components/common/SectorHeader';
 import ownerPhoto from '../../assets/Owner.png';
 
 export const Home: React.FC = () => {
+  const { currentStyle } = useHeaderStyle(undefined, 'home');
+  const homeImageData = getHeaderImageEntry('home');
   const { openContactDrawer } = useContactDrawer();
   const seo = seoData['/'];
-
-  // Scroll Parallax for Hero
-  const parallaxOffset = useParallax(0.2);
 
   // Scroll Progress for Rising Boards
   const mfBoardRef = useRef<HTMLDivElement>(null);
@@ -109,76 +110,83 @@ export const Home: React.FC = () => {
       {/* =========================================================
           1. HERO SECTION (Screenshot 1: fiatwm.com style)
          ========================================================= */}
-      <section className="home-hero" id="hero" data-tone="dark" aria-labelledby="home-hero-title">
-        <div className="home-hero__bg">
-          <img
-            src="/images/hero.svg"
-            alt="Lotus Capital — Partnering Wealth Creation"
-            className="home-hero__image anim-settle"
-            loading="eager"
-            {...({ fetchpriority: 'high' } as any)}
-            decoding="async"
-            width={1024}
-            height={575}
-          />
-          <div className="home-hero__scrim" />
-        </div>
+      <section
+        className={`home-hero ${currentStyle === 'split' ? 'home-hero--split' : ''}`}
+        id="hero"
+        data-tone="dark"
+        data-header-style={currentStyle}
+        aria-labelledby="home-hero-title"
+      >
+        {/* Shared SectorHeader background layer when configured for home */}
+        {currentStyle === 'full' && homeImageData && (
+          <SectorHeaderBackground sectorKey="home" mode="full" isHero={true} />
+        )}
 
-        {/* Slow 40s rotating lotus watermark on right with faint parallax */}
-        <div
-          className="hero-lotus-art"
-          style={{
-            transform: `translateY(calc(-50% + ${parallaxOffset * 0.4}px))`,
-          }}
-          aria-hidden="true"
-        >
-          <LotusLogo variant="watermark" width={480} height={480} />
-        </div>
-
-        <div className="container home-hero__content">
-          <div className="home-hero__text">
-            <span className="eyebrow-rule" />
-            <span className="eyebrow home-hero__eyebrow anim-fade-up anim-fade-up-1">
-              FINANCIAL SOLUTIONS • GODHRA, GUJARAT
-            </span>
-
-            {/* Clean headline with red drawing underline under "future." */}
-            <h1 id="home-hero-title" className="home-hero__headline anim-fade-up anim-fade-up-2">
-              <span className="hero-headline-normal hero-headline-italic">Plan with confidence. Protect what matters.</span> <br />
-              <span className="hero-headline-bold">
-                Build your{' '}
-                <span className="hero-headline-future">
-                  future.
-                  <span className="future-underline" />
-                </span>
+        <div className="container home-hero__content" style={{ position: 'relative', zIndex: 2 }}>
+          <div className={currentStyle === 'split' ? 'grid grid-cols-12' : ''} style={currentStyle === 'split' ? { gap: '2.5rem', alignItems: 'center' } : {}}>
+            {/* Left Content */}
+            <div className={currentStyle === 'split' ? 'col-span-12 col-span-lg-7 home-hero__text' : 'home-hero__text'}>
+              <span className="eyebrow-rule" />
+              <span className="eyebrow home-hero__eyebrow anim-fade-up anim-fade-up-1">
+                FINANCIAL SOLUTIONS • GODHRA, GUJARAT
               </span>
-            </h1>
 
-            <p
-              className="home-hero__intro anim-fade-up anim-fade-up-3"
-              style={{ color: 'var(--silver-300)', maxWidth: '640px', lineHeight: '1.7' }}
-            >
-              Lotus Capital helps individuals and families explore insurance, mutual funds, equity and other
-              disciplined financial solutions. Start with a clear conversation about your goals and horizon.
-            </p>
+              {/* Clean headline with red drawing underline under "future." */}
+              <h1 id="home-hero-title" className="home-hero__headline anim-fade-up anim-fade-up-2">
+                <span className="hero-headline-normal hero-headline-italic">Plan with confidence. Protect what matters.</span> <br />
+                <span className="hero-headline-bold">
+                  Build your{' '}
+                  <span className="hero-headline-future">
+                    future.
+                    <span className="future-underline" />
+                  </span>
+                </span>
+              </h1>
 
-            <div className="home-hero__cta-group anim-fade-up anim-fade-up-4">
-              <Link
-                to="/services"
-                className="btn btn-primary btn-lg"
-                style={{ borderRadius: 'var(--radius-btn)', backgroundColor: 'var(--red-600)' }}
+              <p
+                className="home-hero__intro anim-fade-up anim-fade-up-3"
+                style={{ color: 'var(--silver-300)', maxWidth: '640px', lineHeight: '1.7' }}
               >
-                Explore Our Services
-              </Link>
-              <button
-                type="button"
-                onClick={(e) => openContactDrawer(undefined, e.currentTarget)}
-                className="btn btn-secondary-light btn-lg"
-                style={{ borderRadius: 'var(--radius-btn)', cursor: 'pointer' }}
-              >
-                Talk to an Advisor
-              </button>
+                Lotus Capital helps individuals and families explore insurance, mutual funds, equity and other
+                disciplined financial solutions. Start with a clear conversation about your goals and horizon.
+              </p>
+
+              <div className="home-hero__cta-group anim-fade-up anim-fade-up-4">
+                <Link
+                  to="/services"
+                  className="btn btn-primary btn-lg"
+                  style={{ borderRadius: 'var(--radius-btn)', backgroundColor: 'var(--red-600)' }}
+                >
+                  Explore Our Services
+                </Link>
+                <button
+                  type="button"
+                  onClick={(e) => openContactDrawer(undefined, e.currentTarget)}
+                  className="btn btn-secondary-light btn-lg"
+                  style={{ borderRadius: 'var(--radius-btn)', cursor: 'pointer' }}
+                >
+                  Talk to an Advisor
+                </button>
+              </div>
             </div>
+
+            {/* Split Mode Right Image Panel via shared SectorHeaderBackground */}
+            {currentStyle === 'split' && homeImageData && (
+              <div className="col-span-12 col-span-lg-5 d-none d-lg-block">
+                <div
+                  style={{
+                    position: 'relative',
+                    height: '420px',
+                    borderRadius: '28px',
+                    overflow: 'hidden',
+                    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)',
+                    border: '1px solid rgba(215, 217, 220, 0.16)',
+                  }}
+                >
+                  <SectorHeaderBackground sectorKey="home" mode="panel" isHero={true} />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -321,7 +329,7 @@ export const Home: React.FC = () => {
                 <img
                   src={ownerPhoto}
                   alt="Abhilash Dineshchandra Chudasama — Proprietor"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   width={420}
                   height={480}
@@ -981,7 +989,7 @@ export const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Centre (4 Cols): Animated Abstract Candlestick / Line Illustration (No prices, no returns) */}
+            {/* Centre (4 Cols): Regulated Market Infrastructure */}
             <div
               className="col-span-12 col-span-md-4 card"
               style={{
@@ -993,32 +1001,25 @@ export const Home: React.FC = () => {
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
+                textAlign: 'center',
               }}
             >
-              <span style={{ fontSize: '0.78rem', color: 'var(--silver-300)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1.25rem' }}>
-                Market Execution Flow
+              <span style={{ fontSize: '0.78rem', color: 'var(--silver-300)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
+                Regulated Market Infrastructure
               </span>
 
-              {/* Abstract Candlestick Line Illustration drawing itself */}
-              <svg viewBox="0 0 200 120" style={{ width: '100%', height: '110px' }}>
-                <line x1="25" y1="30" x2="25" y2="90" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-                <rect x="18" y="45" width="14" height="30" rx="3" fill="#1b4f82" />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%', maxWidth: '240px' }}>
+                <div style={{ padding: '0.6rem 0.8rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.08)', fontSize: '0.85rem', color: 'var(--white)', fontWeight: 600 }}>
+                  Order Routing &amp; Execution
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--silver-500)' }}>↓</div>
+                <div style={{ padding: '0.6rem 0.8rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.08)', fontSize: '0.85rem', color: 'var(--white)', fontWeight: 600 }}>
+                  Clearing Corporation &amp; Depository
+                </div>
+              </div>
 
-                <line x1="65" y1="20" x2="65" y2="100" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-                <rect x="58" y="30" width="14" height="45" rx="3" fill="#1e7f4f" />
-
-                <line x1="105" y1="40" x2="105" y2="105" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-                <rect x="98" y="55" width="14" height="35" rx="3" fill="#c81b29" />
-
-                <line x1="145" y1="15" x2="145" y2="95" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-                <rect x="138" y="25" width="14" height="50" rx="3" fill="#1e7f4f" />
-
-                <line x1="185" y1="35" x2="185" y2="85" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-                <rect x="178" y="42" width="14" height="25" rx="3" fill="#1b4f82" />
-              </svg>
-
-              <span style={{ fontSize: '0.74rem', color: 'var(--silver-500)', marginTop: '0.75rem' }}>
-                Direct exchange clearing & settlement
+              <span style={{ fontSize: '0.74rem', color: 'var(--silver-500)', marginTop: '1rem' }}>
+                Direct exchange clearing &amp; settlement
               </span>
             </div>
 

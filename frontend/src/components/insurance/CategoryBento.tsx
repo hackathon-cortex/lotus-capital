@@ -1,4 +1,5 @@
 import React from 'react';
+import { getHeaderImageEntry } from '../common/SectorHeader';
 
 export interface CategoryItem {
   id: string;
@@ -200,6 +201,31 @@ export const CategoryBento: React.FC<CategoryBentoProps> = ({
                 }}
                 onClick={(e) => handleTileClick(cat.serviceDetail, e)}
               >
+                {/* Subtle Background for Travel card when configured */}
+                {cat.id === 'travel' && getHeaderImageEntry('general-insurance-travel') && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: 0,
+                      bottom: 0,
+                      width: '50%',
+                      height: '100%',
+                      opacity: 0.16,
+                      pointerEvents: 'none',
+                      maskImage: 'linear-gradient(to left, black 20%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to left, black 20%, transparent 100%)',
+                    }}
+                  >
+                    <img
+                      src={getHeaderImageEntry('general-insurance-travel')?.variants?.webp?.['768']}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </div>
+                )}
+
                 {/* Top header within card */}
                 <div>
                   <div

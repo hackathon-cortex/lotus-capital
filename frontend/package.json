@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "images:headers": "node ../scripts/process-header-images.mjs",
+    "images:duotone": "node ../scripts/process-header-images.mjs",
+    "header-lab:pdf": "node ../scripts/export-header-lab-pdf.mjs",
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node ../scripts/process-header-images.mjs && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

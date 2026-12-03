@@ -17,6 +17,7 @@ export const Breadcrumbs: React.FC = () => {
     path === '/services/general-insurance' ||
     path === '/services/life-insurance' ||
     path === '/services/health-insurance' ||
+    path === '/services/rohini-cashless-empanelment' ||
     path === '/investments/mutual-funds' ||
     path === '/investments/equity' ||
     path === '/investments/other-solutions' ||

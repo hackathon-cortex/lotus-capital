@@ -1,5 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
+import { SectorHeaderBackground, getHeaderImageEntry } from './SectorHeader';
+import { useHeaderStyle } from '../../utils/headerStyle';
 
 export interface TimelinePhase {
   label: string;
@@ -25,6 +27,7 @@ export interface ReferenceTimelinePipelineProps {
   steps: TimelineStepItem[];
   dataTone?: 'light' | 'dark';
   accentColor?: string;
+  headerSectorKey?: string;
   onStepSelect?: (index: number) => void;
 }
 
@@ -39,6 +42,7 @@ export const ReferenceTimelinePipeline: React.FC<ReferenceTimelinePipelineProps>
   steps,
   dataTone = 'light',
   accentColor = 'var(--lotus-red, #E92332)',
+  headerSectorKey,
   onStepSelect,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -100,8 +104,11 @@ export const ReferenceTimelinePipeline: React.FC<ReferenceTimelinePipelineProps>
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    const rafId = window.requestAnimationFrame(handleScroll);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, [manualActiveIndex]);
 
   const stepsCount = steps.length;
@@ -119,6 +126,12 @@ export const ReferenceTimelinePipeline: React.FC<ReferenceTimelinePipelineProps>
       onStepSelect(idx);
     }
   };
+
+  const { currentStyle: sectionHeaderStyle } = useHeaderStyle(undefined, headerSectorKey);
+  const showCompactBand =
+    Boolean(headerSectorKey) &&
+    Boolean(getHeaderImageEntry(headerSectorKey)) &&
+    sectionHeaderStyle !== 'plain';
 
   const isDark = dataTone === 'dark';
   const cardBg = isDark ? 'var(--navy-800, #0E3154)' : 'var(--white, #FFFFFF)';
@@ -150,14 +163,87 @@ export const ReferenceTimelinePipeline: React.FC<ReferenceTimelinePipelineProps>
         position: 'relative',
         padding: '3.75rem 0 4.25rem',
         overflow: 'clip',
+        contentVisibility: 'auto',
+        containIntrinsicSize: 'auto 620px',
         backgroundColor: isDark
           ? 'var(--navy-950, #071B30)'
           : 'var(--canvas-grey, #EEF1F4)',
       }}
     >
       <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 1.5rem' }}>
-        {/* Header Block */}
-        {(heading || eyebrow || lead) && (
+        {/* Header Block (Compact Band behind section title when headerSectorKey configured) */}
+        {(heading || eyebrow || lead) && showCompactBand && headerSectorKey ? (
+          <div
+            className="sector-header-compact-band"
+            data-tone="dark"
+            style={{
+              margin: '0 auto 2.5rem',
+              minHeight: '264px',
+              borderRadius: '28px',
+              position: 'relative',
+              overflow: 'hidden',
+              backgroundColor: '#071B30',
+            }}
+          >
+            <SectorHeaderBackground
+              sectorKey={headerSectorKey}
+              mode="section"
+              isHero={false}
+              useSectionFocal={true}
+              compactBand={true}
+            />
+            <div
+              className="sector-header-content-layer"
+              style={{ position: 'relative', zIndex: 2, maxWidth: '720px' }}
+            >
+              {eyebrow && (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: 'var(--silver-300, #D7D9DC)',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      backgroundColor: 'var(--red-500, #E92332)',
+                    }}
+                  />
+                  {eyebrow}
+                </div>
+              )}
+              {heading && (
+                <h2
+                  style={{
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontSize: 'clamp(1.85rem, 3.2vw, 2.55rem)',
+                    fontWeight: 700,
+                    color: '#FFFFFF',
+                    textShadow: '0 2px 24px rgba(7, 27, 48, 0.45)',
+                    margin: '0 0 0.75rem',
+                  }}
+                >
+                  {heading}
+                </h2>
+              )}
+              {lead && (
+                <p style={{ color: '#E6EDF5', fontSize: '1rem', margin: 0, lineHeight: 1.6 }}>
+                  {lead}
+                </p>
+              )}
+            </div>
+          </div>
+        ) : (heading || eyebrow || lead) ? (
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.5rem' }}>
             {eyebrow && (
               <>
@@ -188,7 +274,7 @@ export const ReferenceTimelinePipeline: React.FC<ReferenceTimelinePipelineProps>
               </p>
             )}
           </div>
-        )}
+        ) : null}
 
         {/* Phase Capsules Header Bar (Reference: [ DISCOVER ] [ DESIGN ] [ BUILD ] [ LAUNCH ]) */}
         {phases && phases.length > 0 && isDesktop && (

@@ -3,11 +3,11 @@ import { useState, useEffect } from 'react';
 /**
  * useCountUp Hook (Animation A12)
  * Smoothly animates a numeric value from 0 to the target number once when mounted.
- * Uses ease-out cubic deceleration over 1600ms per Design.md section 12.
+ * Throttles state commits to avoid excessive re-renders during initial page paint.
  * Instantly renders final value if prefers-reduced-motion is active.
  */
 export function useCountUp(targetNumber: number, duration: number = 1600): number {
-  const [count, setCount] = useState<number>(0);
+  const [count, setCount] = useState<number>(targetNumber);
 
   useEffect(() => {
     const isReduced =
@@ -19,21 +19,32 @@ export function useCountUp(targetNumber: number, duration: number = 1600): numbe
       return;
     }
 
+    setCount(0);
     let startTimestamp: number | null = null;
+    let lastEmitTime = 0;
+    let lastValue = -1;
     let animationFrameId: number;
 
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      // Soft cubic ease-out
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(targetNumber * eased));
+      const nextVal = Math.round(targetNumber * eased);
 
-      if (progress < 1) {
-        animationFrameId = requestAnimationFrame(step);
-      } else {
-        setCount(targetNumber);
+      if (progress >= 1) {
+        if (lastValue !== targetNumber) {
+          setCount(targetNumber);
+        }
+        return;
       }
+
+      if (timestamp - lastEmitTime >= 48 && nextVal !== lastValue) {
+        lastEmitTime = timestamp;
+        lastValue = nextVal;
+        setCount(nextVal);
+      }
+
+      animationFrameId = requestAnimationFrame(step);
     };
 
     animationFrameId = requestAnimationFrame(step);

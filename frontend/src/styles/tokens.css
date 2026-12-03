@@ -1,3 +1,37 @@
+/* Metric-matched sans fallbacks prevent layout shift while Google Fonts stream */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 109%;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial Bold'), local('Segoe UI Semibold'), local('Segoe UI Bold'), local('Helvetica Neue Bold'), local('Liberation Sans Bold'), local('Arial');
+  size-adjust: 109%;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+  font-weight: 600 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  font-weight: 400 600;
+  font-style: normal;
+}
+
 :root {
   /* Breakpoint Tokens (Single Source of Truth) */
   --bp-xs: 0px;
@@ -37,9 +71,9 @@
   --danger: #B42318;
 
   /* Type */
-  --font-heading: "Poppins", system-ui, "Noto Sans Gujarati", sans-serif;
-  --font-body: "Inter", system-ui, "Noto Sans Gujarati", sans-serif;
-  --font-display: "Poppins", system-ui, "Noto Sans Gujarati", sans-serif;
+  --font-heading: "Poppins", "Poppins Fallback", system-ui, "Noto Sans Gujarati", sans-serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, "Noto Sans Gujarati", sans-serif;
+  --font-display: "Poppins", "Poppins Fallback", system-ui, "Noto Sans Gujarati", sans-serif;
   --font-brand: "Felix Titling", "Cinzel", "Trajan Pro", serif;
 
   /* Fluid Typography with clamp() */
@@ -58,9 +92,11 @@
   --container-pad-md: 32px;
   --container-pad-lg: 48px;
 
-  /* Header Heights */
-  --header-h: 96px;
-  --header-h-scrolled: 76px;
+  /* Header & Logo Dimensions (Single Source of Truth) */
+  --logo-h: 72px;
+  --logo-max-w: min(260px, 54vw);
+  --header-h: 104px;
+  --header-h-scrolled: 84px;
   --sidebar-w: 248px;
   --sidebar-w-collapsed: 72px;
   --topbar-h: 64px;
@@ -110,19 +146,30 @@
   --stagger: 80ms;
 }
 
-/* Tablet Header Height (768px - 1023px) */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* Small Desktop Header & Logo (1024px - 1279px) */
+@media (min-width: 1024px) and (max-width: 1279px) {
   :root {
-    --header-h: 72px;
-    --header-h-scrolled: 64px;
+    --logo-h: 64px;
+    --header-h: 104px;
+    --header-h-scrolled: 84px;
   }
 }
 
-/* Mobile Header Height (< 768px) */
+/* Tablet Header Height & Logo (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --logo-h: 56px;
+    --header-h: 88px;
+    --header-h-scrolled: 72px;
+  }
+}
+
+/* Mobile Header Height & Logo (< 768px) */
 @media (max-width: 767px) {
   :root {
-    --header-h: 64px;
-    --header-h-scrolled: 56px;
+    --logo-h: 48px;
+    --header-h: 76px;
+    --header-h-scrolled: 64px;
     --radius-card: 20px;
     --radius-panel: 24px;
   }

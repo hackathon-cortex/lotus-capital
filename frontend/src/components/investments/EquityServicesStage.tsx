@@ -165,6 +165,8 @@ export const EquityServicesStage: React.FC<EquityServicesStageProps> = ({ onServ
         padding: '5rem 0',
         position: 'relative',
         color: '#FFFFFF',
+        contentVisibility: 'auto',
+        containIntrinsicSize: 'auto 620px',
       }}
     >
       <div className="container" style={{ maxWidth: '1240px' }}>

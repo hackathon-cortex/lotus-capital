@@ -18,7 +18,7 @@ export const PublicLayout: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Activate scroll-reveal animations across all public routes
-  useScrollReveal();
+  useScrollReveal(location.pathname);
 
   // Scroll to hash anchor on route or hash change
   useEffect(() => {

@@ -1,9 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   StatisticUpdatePayloadSchema,
-  StatisticCreatePayloadSchema,
   PartnerCreatePayloadSchema,
-  PartnerUpdatePayloadSchema,
   ContentCreatePayloadSchema,
   UserCreatePayloadSchema,
   ApiClientError,

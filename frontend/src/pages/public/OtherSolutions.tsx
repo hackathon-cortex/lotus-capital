@@ -126,6 +126,7 @@ export const OtherSolutions: React.FC = () => {
         {/* 1. Page Hero with Options Board */}
         <div id="hero">
           <ServiceHero
+            sectorKey="more-solutions"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Services', path: '/services' },

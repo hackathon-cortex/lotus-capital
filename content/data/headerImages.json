@@ -1,0 +1,731 @@
+{
+  "home": {
+    "id": "home",
+    "title": "Home",
+    "focalPoint": {
+      "x": 0.7,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/home/hero-480.avif",
+        "768": "/images/headers/home/hero-768.avif",
+        "1200": "/images/headers/home/hero-1200.avif",
+        "1600": "/images/headers/home/hero-1600.avif",
+        "2400": "/images/headers/home/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/home/hero-480.webp",
+        "768": "/images/headers/home/hero-768.webp",
+        "1200": "/images/headers/home/hero-1200.webp",
+        "1600": "/images/headers/home/hero-1600.webp",
+        "2400": "/images/headers/home/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/home/hero-480.jpg",
+        "768": "/images/headers/home/hero-768.jpg",
+        "1200": "/images/headers/home/hero-1200.jpg",
+        "1600": "/images/headers/home/hero-1600.jpg",
+        "2400": "/images/headers/home/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/home/hero-portrait-800.avif",
+      "webp": "/images/headers/home/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "general-insurance": {
+    "id": "general-insurance",
+    "title": "General Insurance",
+    "file": "general-insurance.webp",
+    "alt": "",
+    "ariaHidden": true,
+    "focalPoint": {
+      "x": 0.8,
+      "y": 0.5,
+      "css": "80% 50%"
+    },
+    "sectionVariantFocal": {
+      "x": 0.8,
+      "y": 0.5,
+      "css": "80% 50%"
+    },
+    "overlayStrength": 0.78,
+    "side": "left",
+    "defaultStyle": "full",
+    "fileMappingNote": "Mapped uploaded check shield and motor/home/fire/travel/umbrella icons to general-insurance.webp",
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoYAAkAPyV6tVIuJ6UjsAgBwCSJYgCdMoR3ADlYAAD+7Mcho5gKT9Cz+pOG2u6MVz7wAAAA",
+    "aspectRatio": "822/304",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/general-insurance/hero-480.avif",
+        "768": "/images/headers/general-insurance/hero-768.avif",
+        "1200": "/images/headers/general-insurance/hero-1200.avif",
+        "1600": "/images/headers/general-insurance/hero-1600.avif",
+        "2400": "/images/headers/general-insurance/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/general-insurance/hero-480.webp",
+        "768": "/images/headers/general-insurance/hero-768.webp",
+        "1200": "/images/headers/general-insurance/hero-1200.webp",
+        "1600": "/images/headers/general-insurance/hero-1600.webp",
+        "2400": "/images/headers/general-insurance/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/general-insurance/hero-480.jpg",
+        "768": "/images/headers/general-insurance/hero-768.jpg",
+        "1200": "/images/headers/general-insurance/hero-1200.jpg",
+        "1600": "/images/headers/general-insurance/hero-1600.jpg",
+        "2400": "/images/headers/general-insurance/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "webp": "/images/headers/general-insurance/hero-portrait-800.webp",
+      "width": 800,
+      "height": 1000,
+      "avif": "/images/headers/general-insurance/hero-portrait-800.avif",
+      "jpeg": "/images/headers/general-insurance/hero-portrait-800.jpg"
+    },
+    "missing": false,
+    "source": "assets/source-images/headers/general-insurance.webp",
+    "width": 822,
+    "height": 304
+  },
+  "general-insurance-travel": {
+    "id": "general-insurance-travel",
+    "title": "General Insurance (Travel)",
+    "focalPoint": {
+      "x": 0.7,
+      "y": 0.45
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/general-insurance-travel/hero-480.avif",
+        "768": "/images/headers/general-insurance-travel/hero-768.avif",
+        "1200": "/images/headers/general-insurance-travel/hero-1200.avif",
+        "1600": "/images/headers/general-insurance-travel/hero-1600.avif",
+        "2400": "/images/headers/general-insurance-travel/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/general-insurance-travel/hero-480.webp",
+        "768": "/images/headers/general-insurance-travel/hero-768.webp",
+        "1200": "/images/headers/general-insurance-travel/hero-1200.webp",
+        "1600": "/images/headers/general-insurance-travel/hero-1600.webp",
+        "2400": "/images/headers/general-insurance-travel/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/general-insurance-travel/hero-480.jpg",
+        "768": "/images/headers/general-insurance-travel/hero-768.jpg",
+        "1200": "/images/headers/general-insurance-travel/hero-1200.jpg",
+        "1600": "/images/headers/general-insurance-travel/hero-1600.jpg",
+        "2400": "/images/headers/general-insurance-travel/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/general-insurance-travel/hero-portrait-800.avif",
+      "webp": "/images/headers/general-insurance-travel/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "life-insurance": {
+    "id": "life-insurance",
+    "title": "Life Insurance",
+    "file": "life-insurance.webp",
+    "alt": "",
+    "ariaHidden": true,
+    "focalPoint": {
+      "x": 0.8,
+      "y": 0.52,
+      "css": "80% 52%"
+    },
+    "sectionVariantFocal": {
+      "x": 0.8,
+      "y": 0.52,
+      "css": "80% 52%"
+    },
+    "overlayStrength": 0.72,
+    "side": "left",
+    "defaultStyle": "full",
+    "fileMappingNote": "Mapped uploaded cupped hands cradling shield and family silhouette to life-insurance.webp",
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoYAAkAPyV6tFGuJ6UnsAgBwCSJYgCdMoRwADlYAAD+7IgP2FRLu8f/QaDxDvakGsd2DtXgAAA=",
+    "aspectRatio": "846/304",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/life-insurance/hero-480.avif",
+        "768": "/images/headers/life-insurance/hero-768.avif",
+        "1200": "/images/headers/life-insurance/hero-1200.avif",
+        "1600": "/images/headers/life-insurance/hero-1600.avif",
+        "2400": "/images/headers/life-insurance/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/life-insurance/hero-480.webp",
+        "768": "/images/headers/life-insurance/hero-768.webp",
+        "1200": "/images/headers/life-insurance/hero-1200.webp",
+        "1600": "/images/headers/life-insurance/hero-1600.webp",
+        "2400": "/images/headers/life-insurance/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/life-insurance/hero-480.jpg",
+        "768": "/images/headers/life-insurance/hero-768.jpg",
+        "1200": "/images/headers/life-insurance/hero-1200.jpg",
+        "1600": "/images/headers/life-insurance/hero-1600.jpg",
+        "2400": "/images/headers/life-insurance/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "webp": "/images/headers/life-insurance/hero-portrait-800.webp",
+      "width": 800,
+      "height": 1000,
+      "avif": "/images/headers/life-insurance/hero-portrait-800.avif",
+      "jpeg": "/images/headers/life-insurance/hero-portrait-800.jpg"
+    },
+    "missing": false,
+    "source": "assets/source-images/headers/life-insurance.webp",
+    "width": 846,
+    "height": 304
+  },
+  "health-insurance": {
+    "id": "health-insurance",
+    "title": "Health Insurance",
+    "file": "health-insurance.webp",
+    "alt": "",
+    "ariaHidden": true,
+    "focalPoint": {
+      "x": 0.78,
+      "y": 0.52,
+      "css": "78% 52%"
+    },
+    "sectionVariantFocal": {
+      "x": 0.78,
+      "y": 0.52,
+      "css": "78% 52%"
+    },
+    "overlayStrength": 0.72,
+    "side": "left",
+    "defaultStyle": "full",
+    "fileMappingNote": "Mapped uploaded medical cross shield, ECG pulse, and family graphic to health-insurance.webp",
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoYAAkAPyV8tVIuJ6UnsAgBwCSJYgCdMoRwADfwAAD+7NJEIALuRv0Gg3TTgdH0z1O4AAAA",
+    "aspectRatio": "846/307",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/health-insurance/hero-480.avif",
+        "768": "/images/headers/health-insurance/hero-768.avif",
+        "1200": "/images/headers/health-insurance/hero-1200.avif",
+        "1600": "/images/headers/health-insurance/hero-1600.avif",
+        "2400": "/images/headers/health-insurance/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/health-insurance/hero-480.webp",
+        "768": "/images/headers/health-insurance/hero-768.webp",
+        "1200": "/images/headers/health-insurance/hero-1200.webp",
+        "1600": "/images/headers/health-insurance/hero-1600.webp",
+        "2400": "/images/headers/health-insurance/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/health-insurance/hero-480.jpg",
+        "768": "/images/headers/health-insurance/hero-768.jpg",
+        "1200": "/images/headers/health-insurance/hero-1200.jpg",
+        "1600": "/images/headers/health-insurance/hero-1600.jpg",
+        "2400": "/images/headers/health-insurance/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "webp": "/images/headers/health-insurance/hero-portrait-800.webp",
+      "width": 800,
+      "height": 1000,
+      "avif": "/images/headers/health-insurance/hero-portrait-800.avif",
+      "jpeg": "/images/headers/health-insurance/hero-portrait-800.jpg"
+    },
+    "missing": false,
+    "source": "assets/source-images/headers/health-insurance.webp",
+    "width": 846,
+    "height": 307
+  },
+  "rohini": {
+    "id": "rohini",
+    "title": "ROHINI & Cashless Empanelment",
+    "file": "rohini.webp",
+    "alt": "",
+    "ariaHidden": true,
+    "focalPoint": {
+      "x": 0.84,
+      "y": 0.5,
+      "css": "84% 50%"
+    },
+    "sectionVariantFocal": {
+      "x": 0.82,
+      "y": 0.46,
+      "css": "82% 46%"
+    },
+    "overlayStrength": 0.78,
+    "side": "left",
+    "defaultStyle": "full",
+    "fileMappingNote": "Mapped uploaded hand holding verified checklist clipboard graphic to rohini.webp",
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoYAAkAPyV8tFIuJ6UrsAgBwCSJYgCdMoRwADfwAAD+7CnVQBdyN+g0GlXfjK2En+pSkAAA",
+    "aspectRatio": "822/322",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/rohini/hero-480.avif",
+        "768": "/images/headers/rohini/hero-768.avif",
+        "1200": "/images/headers/rohini/hero-1200.avif",
+        "1600": "/images/headers/rohini/hero-1600.avif",
+        "2400": "/images/headers/rohini/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/rohini/hero-480.webp",
+        "768": "/images/headers/rohini/hero-768.webp",
+        "1200": "/images/headers/rohini/hero-1200.webp",
+        "1600": "/images/headers/rohini/hero-1600.webp",
+        "2400": "/images/headers/rohini/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/rohini/hero-480.jpg",
+        "768": "/images/headers/rohini/hero-768.jpg",
+        "1200": "/images/headers/rohini/hero-1200.jpg",
+        "1600": "/images/headers/rohini/hero-1600.jpg",
+        "2400": "/images/headers/rohini/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "webp": "/images/headers/rohini/hero-portrait-800.webp",
+      "width": 800,
+      "height": 1000,
+      "avif": "/images/headers/rohini/hero-portrait-800.avif",
+      "jpeg": "/images/headers/rohini/hero-portrait-800.jpg"
+    },
+    "missing": false,
+    "source": "assets/source-images/headers/rohini.webp",
+    "width": 822,
+    "height": 322
+  },
+  "equity": {
+    "id": "equity",
+    "title": "Equity & Investments",
+    "file": "equity-chart.webp",
+    "alt": "",
+    "ariaHidden": true,
+    "focalPoint": {
+      "x": 0.72,
+      "y": 0.5,
+      "css": "72% 50%"
+    },
+    "sectionVariantFocal": {
+      "x": 0.58,
+      "y": 0.38,
+      "css": "58% 38%"
+    },
+    "overlayStrength": 0.72,
+    "side": "left",
+    "defaultStyle": "full",
+    "fileMappingNote": "Mapped uploaded candlestick chart and bull graphic to equity-chart.webp",
+    "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASoYAAkAPyV6tVIuJ6UisAgBwCSJYgCdMoAEagAA/uzSX4VZ0qVQiY1n8Ow9TugA",
+    "aspectRatio": "822/307",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/equity/hero-480.avif",
+        "768": "/images/headers/equity/hero-768.avif",
+        "1200": "/images/headers/equity/hero-1200.avif",
+        "1600": "/images/headers/equity/hero-1600.avif",
+        "2400": "/images/headers/equity/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/equity/hero-480.webp",
+        "768": "/images/headers/equity/hero-768.webp",
+        "1200": "/images/headers/equity/hero-1200.webp",
+        "1600": "/images/headers/equity/hero-1600.webp",
+        "2400": "/images/headers/equity/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/equity/hero-480.jpg",
+        "768": "/images/headers/equity/hero-768.jpg",
+        "1200": "/images/headers/equity/hero-1200.jpg",
+        "1600": "/images/headers/equity/hero-1600.jpg",
+        "2400": "/images/headers/equity/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "webp": "/images/headers/equity/hero-portrait-800.webp",
+      "width": 800,
+      "height": 1000,
+      "avif": "/images/headers/equity/hero-portrait-800.avif",
+      "jpeg": "/images/headers/equity/hero-portrait-800.jpg"
+    },
+    "missing": false,
+    "source": "assets/source-images/headers/equity-chart.webp",
+    "width": 822,
+    "height": 307
+  },
+  "mutual-funds": {
+    "id": "mutual-funds",
+    "title": "Mutual Funds",
+    "focalPoint": {
+      "x": 0.65,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/mutual-funds/hero-480.avif",
+        "768": "/images/headers/mutual-funds/hero-768.avif",
+        "1200": "/images/headers/mutual-funds/hero-1200.avif",
+        "1600": "/images/headers/mutual-funds/hero-1600.avif",
+        "2400": "/images/headers/mutual-funds/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/mutual-funds/hero-480.webp",
+        "768": "/images/headers/mutual-funds/hero-768.webp",
+        "1200": "/images/headers/mutual-funds/hero-1200.webp",
+        "1600": "/images/headers/mutual-funds/hero-1600.webp",
+        "2400": "/images/headers/mutual-funds/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/mutual-funds/hero-480.jpg",
+        "768": "/images/headers/mutual-funds/hero-768.jpg",
+        "1200": "/images/headers/mutual-funds/hero-1200.jpg",
+        "1600": "/images/headers/mutual-funds/hero-1600.jpg",
+        "2400": "/images/headers/mutual-funds/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/mutual-funds/hero-portrait-800.avif",
+      "webp": "/images/headers/mutual-funds/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "more-solutions": {
+    "id": "more-solutions",
+    "title": "More Solutions",
+    "focalPoint": {
+      "x": 0.7,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/more-solutions/hero-480.avif",
+        "768": "/images/headers/more-solutions/hero-768.avif",
+        "1200": "/images/headers/more-solutions/hero-1200.avif",
+        "1600": "/images/headers/more-solutions/hero-1600.avif",
+        "2400": "/images/headers/more-solutions/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/more-solutions/hero-480.webp",
+        "768": "/images/headers/more-solutions/hero-768.webp",
+        "1200": "/images/headers/more-solutions/hero-1200.webp",
+        "1600": "/images/headers/more-solutions/hero-1600.webp",
+        "2400": "/images/headers/more-solutions/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/more-solutions/hero-480.jpg",
+        "768": "/images/headers/more-solutions/hero-768.jpg",
+        "1200": "/images/headers/more-solutions/hero-1200.jpg",
+        "1600": "/images/headers/more-solutions/hero-1600.jpg",
+        "2400": "/images/headers/more-solutions/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/more-solutions/hero-portrait-800.avif",
+      "webp": "/images/headers/more-solutions/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "more-solutions-real-estate": {
+    "id": "more-solutions-real-estate",
+    "title": "More Solutions (Real Estate)",
+    "focalPoint": {
+      "x": 0.65,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/more-solutions-real-estate/hero-480.avif",
+        "768": "/images/headers/more-solutions-real-estate/hero-768.avif",
+        "1200": "/images/headers/more-solutions-real-estate/hero-1200.avif",
+        "1600": "/images/headers/more-solutions-real-estate/hero-1600.avif",
+        "2400": "/images/headers/more-solutions-real-estate/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/more-solutions-real-estate/hero-480.webp",
+        "768": "/images/headers/more-solutions-real-estate/hero-768.webp",
+        "1200": "/images/headers/more-solutions-real-estate/hero-1200.webp",
+        "1600": "/images/headers/more-solutions-real-estate/hero-1600.webp",
+        "2400": "/images/headers/more-solutions-real-estate/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/more-solutions-real-estate/hero-480.jpg",
+        "768": "/images/headers/more-solutions-real-estate/hero-768.jpg",
+        "1200": "/images/headers/more-solutions-real-estate/hero-1200.jpg",
+        "1600": "/images/headers/more-solutions-real-estate/hero-1600.jpg",
+        "2400": "/images/headers/more-solutions-real-estate/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/more-solutions-real-estate/hero-portrait-800.avif",
+      "webp": "/images/headers/more-solutions-real-estate/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "more-solutions-loans": {
+    "id": "more-solutions-loans",
+    "title": "More Solutions (Loans)",
+    "focalPoint": {
+      "x": 0.65,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/more-solutions-loans/hero-480.avif",
+        "768": "/images/headers/more-solutions-loans/hero-768.avif",
+        "1200": "/images/headers/more-solutions-loans/hero-1200.avif",
+        "1600": "/images/headers/more-solutions-loans/hero-1600.avif",
+        "2400": "/images/headers/more-solutions-loans/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/more-solutions-loans/hero-480.webp",
+        "768": "/images/headers/more-solutions-loans/hero-768.webp",
+        "1200": "/images/headers/more-solutions-loans/hero-1200.webp",
+        "1600": "/images/headers/more-solutions-loans/hero-1600.webp",
+        "2400": "/images/headers/more-solutions-loans/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/more-solutions-loans/hero-480.jpg",
+        "768": "/images/headers/more-solutions-loans/hero-768.jpg",
+        "1200": "/images/headers/more-solutions-loans/hero-1200.jpg",
+        "1600": "/images/headers/more-solutions-loans/hero-1600.jpg",
+        "2400": "/images/headers/more-solutions-loans/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/more-solutions-loans/hero-portrait-800.avif",
+      "webp": "/images/headers/more-solutions-loans/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "more-solutions-gold": {
+    "id": "more-solutions-gold",
+    "title": "More Solutions (Gold)",
+    "focalPoint": {
+      "x": 0.65,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/more-solutions-gold/hero-480.avif",
+        "768": "/images/headers/more-solutions-gold/hero-768.avif",
+        "1200": "/images/headers/more-solutions-gold/hero-1200.avif",
+        "1600": "/images/headers/more-solutions-gold/hero-1600.avif",
+        "2400": "/images/headers/more-solutions-gold/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/more-solutions-gold/hero-480.webp",
+        "768": "/images/headers/more-solutions-gold/hero-768.webp",
+        "1200": "/images/headers/more-solutions-gold/hero-1200.webp",
+        "1600": "/images/headers/more-solutions-gold/hero-1600.webp",
+        "2400": "/images/headers/more-solutions-gold/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/more-solutions-gold/hero-480.jpg",
+        "768": "/images/headers/more-solutions-gold/hero-768.jpg",
+        "1200": "/images/headers/more-solutions-gold/hero-1200.jpg",
+        "1600": "/images/headers/more-solutions-gold/hero-1600.jpg",
+        "2400": "/images/headers/more-solutions-gold/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/more-solutions-gold/hero-portrait-800.avif",
+      "webp": "/images/headers/more-solutions-gold/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "more-solutions-microfinance": {
+    "id": "more-solutions-microfinance",
+    "title": "More Solutions (Microfinance)",
+    "focalPoint": {
+      "x": 0.65,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/more-solutions-microfinance/hero-480.avif",
+        "768": "/images/headers/more-solutions-microfinance/hero-768.avif",
+        "1200": "/images/headers/more-solutions-microfinance/hero-1200.avif",
+        "1600": "/images/headers/more-solutions-microfinance/hero-1600.avif",
+        "2400": "/images/headers/more-solutions-microfinance/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/more-solutions-microfinance/hero-480.webp",
+        "768": "/images/headers/more-solutions-microfinance/hero-768.webp",
+        "1200": "/images/headers/more-solutions-microfinance/hero-1200.webp",
+        "1600": "/images/headers/more-solutions-microfinance/hero-1600.webp",
+        "2400": "/images/headers/more-solutions-microfinance/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/more-solutions-microfinance/hero-480.jpg",
+        "768": "/images/headers/more-solutions-microfinance/hero-768.jpg",
+        "1200": "/images/headers/more-solutions-microfinance/hero-1200.jpg",
+        "1600": "/images/headers/more-solutions-microfinance/hero-1600.jpg",
+        "2400": "/images/headers/more-solutions-microfinance/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/more-solutions-microfinance/hero-portrait-800.avif",
+      "webp": "/images/headers/more-solutions-microfinance/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  },
+  "about": {
+    "id": "about",
+    "title": "About Us",
+    "focalPoint": {
+      "x": 0.7,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoYAA4APzmGulOvKSWisAgB4CcJYwAAQeTbxE/PGt5wAP65xmUhQzVfZat0+3fo/18HnkgAAAA=",
+    "aspectRatio": "16/9",
+    "portraitAspectRatio": "4/5",
+    "dominantTone": {
+      "shadows": "#071B30",
+      "midtones": "#123D67",
+      "highlights": "#D7D9DC"
+    },
+    "variants": {
+      "avif": {
+        "480": "/images/headers/about/hero-480.avif",
+        "768": "/images/headers/about/hero-768.avif",
+        "1200": "/images/headers/about/hero-1200.avif",
+        "1600": "/images/headers/about/hero-1600.avif",
+        "2400": "/images/headers/about/hero-2400.avif"
+      },
+      "webp": {
+        "480": "/images/headers/about/hero-480.webp",
+        "768": "/images/headers/about/hero-768.webp",
+        "1200": "/images/headers/about/hero-1200.webp",
+        "1600": "/images/headers/about/hero-1600.webp",
+        "2400": "/images/headers/about/hero-2400.webp"
+      },
+      "jpeg": {
+        "480": "/images/headers/about/hero-480.jpg",
+        "768": "/images/headers/about/hero-768.jpg",
+        "1200": "/images/headers/about/hero-1200.jpg",
+        "1600": "/images/headers/about/hero-1600.jpg",
+        "2400": "/images/headers/about/hero-2400.jpg"
+      }
+    },
+    "portrait": {
+      "avif": "/images/headers/about/hero-portrait-800.avif",
+      "webp": "/images/headers/about/hero-portrait-800.webp"
+    },
+    "file": null,
+    "enabled": false,
+    "defaultStyle": "plain"
+  }
+}

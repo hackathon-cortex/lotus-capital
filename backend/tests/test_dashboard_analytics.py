@@ -284,8 +284,9 @@ def test_ist_day_boundaries(db_session, admin_user):
 
     # Only 1 lead belongs to today IST
     assert metrics.summary.new_enquiries_today == 1
-    # Both belong to this month
-    assert metrics.summary.new_enquiries_this_month == 2
+    # Check month boundary depending on whether yesterday was in the same month
+    expected_month_count = 2 if dt_yesterday_ist.month == now_i.month else 1
+    assert metrics.summary.new_enquiries_this_month == expected_month_count
 
 
 def test_staff_role_scoping(db_session, admin_user, editor_user_1, editor_user_2):

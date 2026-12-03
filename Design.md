@@ -134,9 +134,31 @@ Proportions on a typical page: **white and light surfaces about 60%, navy about 
 
 Rules that follow: **buttons use `--red-600`, not the brand red; brand red is for icons, accents and large text**; silver is a border and background colour, not a text colour on white.
 
-### 3.5 Lotus watermark
+### 3.5 Lotus mark usage rules (Client Feedback 2026 update)
 
-Use the lotus mark from the logo in `--silver-300` at **6–8% opacity** (on dark: white at 5%), 480–640px wide, cropped by the section edge. Allowed in the trust section, customer-count section, footer and 404 page. Never behind body text.
+Cropped viewport-edge watermarks and "half-logo" background illustrations are permanently retired across the entire application:
+- No cropped lotus artwork extending outside the viewport edge (including former 6–8% watermarks in `main.css`, `BrokingPartnerFrame.tsx`, `LegalLayout.tsx`, `ServiceHero.tsx`, and `AboutUs.tsx`).
+- Rotation/drift animations on the lotus mark are removed.
+- Any kept lotus mark or emblem must be complete (never clipped by the viewport boundary), small ($\le 96\text{px}$), and used at most once per page in balanced alignment.
+
+### 3.6 Header Image System & Navy Overlay Protection
+
+Page headers and compact section bands render client-supplied WebP imagery (`assets/source-images/headers/*.webp` copied unmodified from `public/images/headers/`) through **one shared `<SectorHeaderBackground>` layer** (`SectorHeader.tsx`) used consistently by `SectorHeader`, `ServiceHero`, `Home`, `AboutUs`, `HealthInsurance` (`#rohini` band), and `EquityAccountJourney` (`#journey` band):
+- **Active Mappings**:
+  - `equity` (`/investments/equity` hero + `#journey` compact band using distinct `sectionVariantFocal`) → `equity-chart.webp`
+  - `health-insurance` (`/services/health-insurance` hero) → `health-insurance.webp`
+  - `general-insurance` (`/services/general-insurance` hero) → `general-insurance.webp`
+  - `life-insurance` (`/services/life-insurance` hero) → `life-insurance.webp`
+  - `rohini` (`/services/rohini-cashless-empanelment` hero + `#rohini` compact band on Health Insurance) → `rohini.webp`
+  - Unconfigured keys (`home`, `about`, `mutual-funds`, `more-solutions`, `services`, `insights`, legal) default cleanly to the solid/gradient navy header until a `file` entry is added in `content/data/headerImages.json`. Missing or failed files fall back cleanly to navy without console errors.
+- **Layer Stack**: Image (`z-index: 0`, explicit dimensions, `object-fit: cover` using `focalPoint`) → Plain CSS Navy Gradient Overlay + 80px bottom fade (`z-index: 1`, zero `background-attachment: fixed`, zero CSS filter/blend-mode tricks) → Content (`z-index: 2`).
+- **Navy Gradient & Overlay Rules (`overlayStrength` 0.55–0.85, default 0.72)**:
+  - Desktop (`>= 1024px`): `linear-gradient(90deg, rgba(7,27,48,0.92) 0%, rgba(7,27,48,0.78) 40%, rgba(7,27,48,0.35) 75%, rgba(7,27,48,0.15) 100%)` scaled by `overlayStrength`.
+  - Tablet (`768px–1023px`): full-width protection gradient (`0.95 -> 0.90 -> 0.84 -> 0.76`) scaled by `overlayStrength` so full-width headlines over the banner maintain AAA contrast.
+  - Mobile (`<= 767px`): `linear-gradient(180deg, rgba(7,27,48,0.78) 0%, rgba(7,27,48,0.90) 100%)` over a focal-centered 4:5 portrait crop.
+- **Text Protection**: Headline remains `#FFFFFF` in Playfair Display 700 with soft drop-shadow `0 2px 24px rgba(7,27,48,0.45)` on headlines only; lead copy renders in `#E6EDF5` without shadow; eyebrows remain silver `#D7D9DC`.
+- **Switchable Preview Variants**: `full` (default for the 5 mapped pages), `split` (right-hand image panel), and `plain` (navy baseline control) switchable via `?header=split|full|plain`.
+- **WCAG 2.1 Contrast & Performance Budget**: Automated pixel-sampling checks verify `>= 7:1` headline contrast and `>= 4.5:1` lead contrast at `390px`, `768px`, and `1440px` (`general-insurance` and `rohini` auto-tuned to `overlayStrength: 0.78`). Hero images build via `npm run images:headers` into WebP, AVIF (where smaller than WebP), JPEG, LQIP, and 4:5 portrait crops (`<= 150KB` at 1600px and `<= 80KB` at 800px). Every image entry requires a record in `docs/IMAGE_CREDITS.md`.
 
 ---
 
@@ -959,35 +981,49 @@ The layout enforces `document.documentElement.scrollWidth <= window.innerWidth` 
   --font-heading: "Poppins", system-ui, "Noto Sans Gujarati", sans-serif;
   --font-body: "Inter", system-ui, "Noto Sans Gujarati", sans-serif;
 
-  /* Layout */
+  /* Layout & Sizing Tokens (Client Feedback 2026 update) */
   --container: 1240px;
-  --header-h: 88px;
-  --header-h-scrolled: 72px;
+  --logo-h: 72px;
+  --logo-max-w: min(260px, 54vw);
+  --header-h: 104px;
+  --header-h-scrolled: 84px;
   --sidebar-w: 248px;
   --sidebar-w-collapsed: 72px;
   --topbar-h: 64px;
 
   /* Shape and elevation */
+  --radius-btn: 14px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --radius-pill: 9999px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  --radius-lg: 16px;
   --shadow-1: 0 6px 20px rgba(10, 37, 64, 0.08);
   --shadow-2: 0 16px 40px rgba(10, 37, 64, 0.14);
 
   /* Focus */
   --focus-ring: 0 0 0 3px #fff, 0 0 0 6px var(--navy-600);
 }
+@media (max-width: 1279px) and (min-width: 1024px) {
+  :root {
+    --logo-h: 64px;
+    --header-h: 104px;
+    --header-h-scrolled: 84px;
+  }
+}
 @media (max-width: 1023px) {
   :root {
-    --header-h: 72px;
-    --header-h-scrolled: 64px;
+    --logo-h: 56px;
+    --header-h: 88px;
+    --header-h-scrolled: 72px;
   }
 }
 @media (max-width: 767px) {
   :root {
-    --header-h: 64px;
-    --header-h-scrolled: 56px;
+    --logo-h: 48px;
+    --header-h: 76px;
+    --header-h-scrolled: 64px;
   }
 }
 ```

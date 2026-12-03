@@ -11,6 +11,45 @@
 
 ## 1. Executive Summary
 
+### Round 8: Client-Supplied Header Images, Shared `SectorHeader` Layer & Home Reveal Fix (December 2026)
+1. **Unmodified Client Header Assets & Build Pipeline (`npm run images:headers`)**:
+   - Copied client-supplied WebP originals unmodified (no recolouring or cropping) into `assets/source-images/headers/` and `frontend/public/images/headers/`: `equity-chart.webp`, `health-insurance.webp`, `general-insurance.webp`, `life-insurance.webp`, and `rohini.webp`.
+   - Updated `scripts/process-header-images.mjs` (`npm run images:headers`, auto-run on `npm run build`) to generate WebP, AVIF (emitted strictly where smaller in bytes than WebP), JPEG fallbacks across `[480, 768, 1200, 1600, 2400]`, LQIP data URIs, and 4:5 mobile portrait crops anchored to configured focal points (`<= 21KB` at 1600px, `<= 19KB` at 800px portrait).
+   - Simple admin-ready metadata schema in `content/data/headerImages.json` (`file`, `alt`, `ariaHidden`, `focalPoint`, `sectionVariantFocal`, `overlayStrength`, `side`, `defaultStyle`). Missing or unconfigured files safely render the standard navy header with zero console errors.
+2. **One Shared `SectorHeader` Background Layer**:
+   - Consolidated `<SectorHeaderBackground>` in `frontend/src/components/common/SectorHeader.tsx` across `SectorHeader`, `ServiceHero`, `Home`, `AboutUs`, `HealthInsurance` (`#rohini` compact band), and `EquityAccountJourney` (`#journey` compact band).
+   - Replaced stale Health Insurance custom artwork and removed `/services` Hub fallback mapping (`sectorKey="services"`) so unconfigured pages (`Home`, `AboutUs`, `Services`, `MutualFunds`, `OtherSolutions`, `Insights`, legal) preserve their clean navy headers.
+   - Layering enforces `image (z0)` → `navy gradient overlay + 80px bottom fade (z1)` → `content (z2)` with `#FFFFFF` Playfair Display 700 headlines + `0 2px 24px rgba(7,27,48,0.45)` headline-only text-shadow, `#E6EDF5` lead copy, `scale(1.05 -> 1)` image settle, LQIP blur-to-sharp fade, desktop non-touch parallax only (`>= 1024px`, `hover: hover`), `prefers-reduced-motion` bypass, and route-scoped LCP preloads only for the active hero (`loading="lazy"` on below-the-fold compact bands).
+3. **Pixel-Sampled WCAG Contrast Auto-Tuning**:
+   - Verified rendered pixels under `h1` and `.service-hero-lead` bounding boxes at `390px`, `768px`, and `1440px` in `scripts/verify-header-contrast-and-audit.mjs`.
+   - Initial `768px` tablet runs flagged `general-insurance` (`5.66:1`) and `rohini` (`5.69:1`) under full-width tablet headlines; auto-raised `overlayStrength` from `0.72` to `0.78` in `content/data/headerImages.json` and strengthened tablet gradient protection (`768px–1023px`), bringing all 15 checks to `10.41:1–16.51:1` (`h1 >= 7:1`) and `9.40:1–13.85:1` (`lead >= 4.5:1`).
+4. **Breadcrumbs, Code Splitting & Home `#about` Founder Reveal Fix**:
+   - Added `/services/rohini-cashless-empanelment` to `Breadcrumbs.tsx` exclusion list so it uses only its in-hero breadcrumb cleanly without an extra bar above `#hero`.
+   - Added shared `RouteTable.tsx` + `AppRoutesLazy.tsx` (`App.tsx`) for per-route code splitting while keeping synchronous `AppRoutes.tsx` intact for unit tests; fixed `useScrollReveal` (`hooks/useScrollReveal.ts`) with a `MutationObserver` + immediate viewport check so `[data-reveal]` sections (including `#overview-strip` and `#about` Founder on Home) reveal cleanly after `<Suspense>` chunk hydration.
+   - Deferred off-screen `ReferenceTimelinePipeline` layout reads, throttled `useCountUp` state commits, and applied `content-visibility: auto` on footer/below-the-fold bands, raising Lighthouse mobile Performance scores to `87–90` across all 5 pages.
+
+### Round 7: Client Visual Refinement & Header Image System (December 2026)
+This sprint implemented client feedback across the public frontend and introduced a previewable header-image system:
+1. **Logo Enlargement & Header Height Tokens**:
+   - Header logo height `--logo-h` increased: Desktop (>= 1280px): `72px`, Small Desktop (1024-1279px): `64px`, Tablet: `56px`, Mobile: `48px`. Max-width: `min(260px, 54vw)`.
+   - Header height tokens updated to `104px` at top / `84px` scrolled on desktop, `88px`/`72px` tablet, `76px`/`64px` mobile. Footer logo height enforced at `72px`.
+   - Nav gaps reduced to prevent collisions between 1100px-1440px; hamburger menu collapse below 1100px.
+2. **Elimination of Decorative Charts & Cropped Half-Logo Watermarks**:
+   - Removed candlestick/arrow chart backgrounds from Home hero (`/images/hero.svg`) and Equity sections.
+   - Completely deleted the "half logo" cropped mark (`.hero-lotus-art`) and cropped watermarks (`.watermark-lotus`) from Home, Equity, About Us, and Legal layouts.
+3. **Sector Header Image System (Two-Tone Navy & Silver)**:
+   - Sourced and generated header imagery across all sectors using a strict two-tone LUT palette (`#071B30` navy shadows, `#123D67` midtones, `#D7D9DC` silver highlights) with zero red/foreign color bleed.
+   - Built three previewable styles:
+     - `split` (recommended default): 55% solid navy text column / 45% duotone image in a 28px rounded panel with soft left edge fade.
+     - `full`: full-bleed duotone imagery behind a dark navy gradient overlay.
+     - `plain`: flat solid navy control without photography.
+   - Added automated WCAG 2.1 AAA contrast verification (>= 14:1 for headlines, >= 7:1 for body).
+   - Created `/dev/header-lab` review page and compiled `docs/header-lab/Header_Options_For_Client.pdf`.
+4. **Health Insurance Custom Header Background**:
+   - Integrated custom client artwork featuring a glowing medical cross shield, orbital ring, and family silhouette on the Health Insurance header with a directional navy scrim to guarantee headline legibility and deep brand atmosphere.
+
+---
+
 ### Round 6 Refinements & Architecture Enhancements (November 2026)
 This sprint completed comprehensive compliance, visual layout, and cross-device performance upgrades:
 1. **Horizontal Stats Row**: Restructured the Home statistics strip (`2,500+ Total clients serviced`, `1,200+ Mutual fund folios`, `570+ Insurance policies`) into a balanced horizontal 3-column row on tablet and desktop without vertical stacking or empty demat slots.

@@ -116,16 +116,19 @@ On first start, the database bootstraps a single super administrator (idempotent
 
 ### Frontend (`frontend/`)
 
-| Command              | Action                                                           |
-| -------------------- | ---------------------------------------------------------------- |
-| `npm run dev`        | Start the Vite dev server on `localhost:5173`                    |
-| `npm run build`      | Type-check (`tsc`) and create the production bundle              |
-| `npm test`           | Run the full Vitest suite                                        |
-| `npm run test:watch` | Run Vitest in watch mode                                         |
-| `npm run lint`       | Run ESLint, Prettier, and stylelint                              |
-| `npm run e2e`        | Run Playwright end-to-end tests (routes, responsive, layout)     |
-| `npm run seed:demo`  | Seed development-only Gujarat demo leads (`is_demo = True`)      |
-| `npm run purge:demo` | Purge all demo records back to a zero-record state               |
+| Command                  | Action                                                           |
+| ------------------------ | ---------------------------------------------------------------- |
+| `npm run dev`            | Start the Vite dev server on `localhost:5173`                    |
+| `npm run build`          | Run `images:headers`, type-check (`tsc`), and create production bundle |
+| `npm run images:headers` | Process `assets/source-images/headers/` into WebP/AVIF/JPEG & LQIP |
+| `npm run images:duotone` | Alias for `images:headers`                                       |
+| `npm run header-lab:pdf` | Export client header comparison PDF to `docs/header-lab/`        |
+| `npm test`               | Run the full Vitest suite                                        |
+| `npm run test:watch`     | Run Vitest in watch mode                                         |
+| `npm run lint`           | Run ESLint, Prettier, and stylelint                              |
+| `npm run e2e`            | Run Playwright end-to-end tests (routes, responsive, layout)     |
+| `npm run seed:demo`      | Seed development-only Gujarat demo leads (`is_demo = True`)      |
+| `npm run purge:demo`     | Purge all demo records back to a zero-record state               |
 
 ### Backend (`backend/`, inside the virtual environment)
 

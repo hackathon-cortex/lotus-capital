@@ -10,9 +10,10 @@ import siteData from '@content/data/site.json';
 import teamData from '@content/data/team.json';
 import { useStatistics } from '../../hooks/useStatistics';
 import { useCountUp } from '../../hooks/useCountUp';
-import { LotusLogo } from '../../components/common/LotusLogo';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { OurJourneyTimeline } from '../../components/about/OurJourneyTimeline';
+import { useHeaderStyle } from '../../utils/headerStyle';
+import { SectorHeaderBackground, getHeaderImageEntry } from '../../components/common/SectorHeader';
 
 const AnimatedNum: React.FC<{ value: string; isDark?: boolean }> = ({ value, isDark }) => {
   const match = value.match(/^([^\d]*)(\d+)(.*)$/);
@@ -93,6 +94,8 @@ const EXTENDED_TEAM_MEMBERS: ExtendedTeamMember[] = [
 ];
 
 export const AboutUs: React.FC = () => {
+  const { currentStyle } = useHeaderStyle(undefined, 'about');
+  const aboutImage = getHeaderImageEntry('about');
   const { openContactDrawer } = useContactDrawer();
   const seo = seoData['/about-us'];
   const [searchParams] = useSearchParams();
@@ -169,20 +172,11 @@ export const AboutUs: React.FC = () => {
       <ScrollProgressBar />
 
       {/* 1. HERO SECTION (FINRE reference: portrait right, headline + copy + 3 chips left) */}
-      <section id="hero" data-tone="dark" className="about-hero-section" aria-label="About Lotus Capital Hero">
-        <div
-          style={{
-            position: 'absolute',
-            right: '-60px',
-            bottom: '-60px',
-            width: '460px',
-            height: '460px',
-            opacity: 0.05,
-            pointerEvents: 'none',
-          }}
-        >
-          <LotusLogo variant="watermark" width="100%" height="100%" />
-        </div>
+      <section id="hero" data-tone="dark" className="about-hero-section" aria-label="About Lotus Capital Hero" style={{ position: 'relative', overflow: 'hidden' }}>
+        {/* Shared SectorHeader background layer when configured for about */}
+        {currentStyle === 'full' && aboutImage && (
+          <SectorHeaderBackground sectorKey="about" mode="full" isHero={true} />
+        )}
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="about-hero-grid">

@@ -101,6 +101,7 @@ export const MutualFunds: React.FC = () => {
         {/* 1. Page Hero with Groww-style Scheme Card */}
         <div id="hero">
           <ServiceHero
+            sectorKey="mutual-funds"
             breadcrumb={[
               { label: 'Home', path: '/' },
               { label: 'Services', path: '/services' },

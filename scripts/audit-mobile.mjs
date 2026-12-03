@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { chromium } from '@playwright/test';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,7 +20,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'frontend', 'dist');
 const SCREENSHOT_BASE = path.join(ROOT_DIR, 'docs', 'screenshots', 'mobile-audit');
 const AUDIT_REPORT_PATH = path.join(ROOT_DIR, 'docs', 'MOBILE_AUDIT.md');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = chromium.executablePath();
 
 const PORT = 4299;
 const CDP_PORT = 9299;
@@ -34,6 +35,7 @@ const ROUTES = [
   '/services/general-insurance',
   '/services/life-insurance',
   '/services/health-insurance',
+  '/services/rohini-cashless-empanelment',
   '/investments/mutual-funds',
   '/investments/equity',
   '/investments/other-solutions',
@@ -55,6 +57,9 @@ const MIME_TYPES = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.svg': 'image/svg+xml',
   '.ttf': 'font/ttf',
   '.woff': 'font/woff',
@@ -100,6 +105,7 @@ function launchChrome() {
   const args = [
     '--headless=new',
     '--disable-gpu',
+    '--no-sandbox',
     '--hide-scrollbars',
     '--mute-audio',
     `--remote-debugging-port=${CDP_PORT}`,

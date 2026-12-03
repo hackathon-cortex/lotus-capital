@@ -25,6 +25,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onMenuToggle }) => {
   const barRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
   const lastScrollYRef = useRef(0);
+  const lastHeaderHRef = useRef<number | null>(null);
   const openTimerRef = useRef<NodeJS.Timeout | null>(null);
   const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -45,12 +46,22 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onMenuToggle }) => {
 
   // Sync --header-h variable to documentElement for sticky offsets and hero positioning
   const updateHeaderHeightVar = useCallback(() => {
-    if (!barRef.current) return;
-    const rect = barRef.current.getBoundingClientRect();
-    // Height including the 16px top offset on floating desktop or standard mobile height
-    const isDesktop = window.innerWidth >= 1024;
-    const totalHeight = isDesktop ? Math.round(rect.height + 32) : Math.round(rect.height + 16);
-    document.documentElement.style.setProperty('--header-h', `${totalHeight}px`);
+    const width = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const currentY = typeof window !== 'undefined' ? window.scrollY : 0;
+    const isScrolled = currentY > 24;
+
+    let h = 104;
+    if (width < 768) {
+      h = isScrolled ? 64 : 76;
+    } else if (width < 1024) {
+      h = isScrolled ? 72 : 88;
+    } else {
+      h = isScrolled ? 84 : 104;
+    }
+    if (lastHeaderHRef.current !== h) {
+      lastHeaderHRef.current = h;
+      document.documentElement.style.setProperty('--header-h', `${h}px`);
+    }
   }, []);
 
   // Update height on mount, resize, and scroll transitions via ResizeObserver and window resize
@@ -230,8 +241,6 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onMenuToggle }) => {
             <div className="site-header__logo-wrapper">
               <BrandLogo
                 variant="light"
-                height={scrolled ? 48 : 54}
-                width={190}
                 className="site-header__logo-img"
               />
             </div>

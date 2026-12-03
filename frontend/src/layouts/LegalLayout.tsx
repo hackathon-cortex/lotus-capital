@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { LotusLogo } from '../components/common/LotusLogo';
 import { useContactDrawer } from '../context/ContactDrawerContext';
 import contactData from '@content/data/contact.json';
 import registrationsData from '@content/data/registrations.json';
@@ -111,21 +110,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
           }}
         />
 
-        {/* Lotus Watermark */}
-        <div
-          style={{
-            position: 'absolute',
-            right: '-40px',
-            bottom: '-40px',
-            width: '320px',
-            height: '320px',
-            opacity: 0.04,
-            zIndex: 1,
-            pointerEvents: 'none',
-          }}
-        >
-          <LotusLogo variant="watermark" width="100%" height="100%" />
-        </div>
+        
 
         <div className="container" style={{ position: 'relative', zIndex: 3, maxWidth: '1120px' }}>
           {/* Breadcrumb INSIDE the hero band */}

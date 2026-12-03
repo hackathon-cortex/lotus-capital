@@ -32,6 +32,10 @@ export default defineConfig({
   build: {
     target: ['es2019', 'safari14'],
     cssTarget: 'safari14',
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter((d) => !d.includes('vendor-forms') && !d.includes('vendor-query')),
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -45,6 +49,14 @@ export default defineConfig({
             if (id.includes('react-hook-form') || id.includes('zod')) {
               return 'vendor-forms';
             }
+          }
+          if (
+            id.includes('SectorHeader') ||
+            id.includes('ServiceHero') ||
+            id.includes('ScrollProgressBar') ||
+            id.includes('useCountUp')
+          ) {
+            return 'hero-shared';
           }
         },
       },

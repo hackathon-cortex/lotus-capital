@@ -96,6 +96,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
         borderTopLeftRadius: '36px',
         borderTopRightRadius: '36px',
         boxShadow: '0 -10px 40px rgba(10,37,64,0.06)',
+        contentVisibility: 'auto',
+        containIntrinsicSize: 'auto 600px',
       }}
     >
       <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>

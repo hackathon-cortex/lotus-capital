@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
 
 interface EquityMarketBoardProps {
@@ -6,13 +6,6 @@ interface EquityMarketBoardProps {
 }
 
 export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionClick }) => {
-  const [isRendered, setIsRendered] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsRendered(true), 60);
-    return () => clearTimeout(timer);
-  }, []);
-
   const handleClick = (e: React.MouseEvent, targetId: string, chipId?: string) => {
     e.preventDefault();
     if (onActionClick) {
@@ -33,9 +26,7 @@ export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionCl
         width: '100%',
         maxWidth: '540px',
         margin: '0 auto',
-        backgroundColor: 'rgba(10, 37, 64, 0.75)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
+        backgroundColor: 'rgba(10, 37, 64, 0.84)',
         borderRadius: '32px',
         border: '1px solid rgba(143, 163, 200, 0.22)',
         boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(79, 95, 176, 0.18)',
@@ -166,14 +157,14 @@ export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionCl
           </div>
         </div>
 
-        {/* Abstract Candlestick & Line Illustration (Neutral Indigo/Steel Tones ONLY) */}
+        {/* Regulated Secondary Market Architecture (No Candlestick or Decorative Chart Backgrounds) */}
         <div
           style={{
             position: 'relative',
             backgroundColor: 'rgba(5, 19, 41, 0.65)',
             borderRadius: '20px',
             border: '1px solid rgba(79, 95, 176, 0.25)',
-            padding: '1.25rem 1rem 0.85rem',
+            padding: '1.25rem 1rem',
             marginBottom: '1.25rem',
           }}
         >
@@ -182,7 +173,7 @@ export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionCl
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: '0.5rem',
+              marginBottom: '0.85rem',
               fontSize: '0.7rem',
               color: '#8FA3C8',
             }}
@@ -192,112 +183,37 @@ export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionCl
             </span>
             <span
               style={{
-                fontStyle: 'italic',
                 color: '#D7D9DC',
                 fontSize: '0.65rem',
                 opacity: 0.8,
               }}
             >
-              Illustration only
+              Religare Broking Limited AP
             </span>
           </div>
 
-          {/* Abstract SVG Graphic */}
-          <div style={{ position: 'relative', height: '120px', width: '100%' }}>
-            <svg
-              viewBox="0 0 460 120"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{ width: '100%', height: '100%', overflow: 'visible' }}
-            >
-              <defs>
-                {/* Area gradient under trendline */}
-                <linearGradient id="eqLineArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#4F5FB0" stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="#4F5FB0" stopOpacity="0.0" />
-                </linearGradient>
-              </defs>
-
-              {/* Horizontal Reference Gridlines */}
-              <line x1="10" y1="25" x2="450" y2="25" stroke="rgba(143, 163, 200, 0.12)" strokeDasharray="3 3" />
-              <line x1="10" y1="65" x2="450" y2="65" stroke="rgba(143, 163, 200, 0.12)" strokeDasharray="3 3" />
-              <line x1="10" y1="105" x2="450" y2="105" stroke="rgba(143, 163, 200, 0.12)" strokeDasharray="3 3" />
-
-              {/* Abstract Candlesticks (Indigo / Steel / Navy - NO Green or Red) */}
-              {/* Candlestick 1 */}
-              <line x1="45" y1="50" x2="45" y2="95" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="39" y="60" width="12" height="25" rx="2" fill="#4F5FB0" opacity="0.85" />
-
-              {/* Candlestick 2 */}
-              <line x1="105" y1="40" x2="105" y2="85" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="99" y="48" width="12" height="22" rx="2" fill="#123D67" stroke="rgba(143, 163, 200, 0.5)" strokeWidth="1" />
-
-              {/* Candlestick 3 */}
-              <line x1="165" y1="30" x2="165" y2="78" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="159" y="38" width="12" height="28" rx="2" fill="#4F5FB0" opacity="0.9" />
-
-              {/* Candlestick 4 */}
-              <line x1="225" y1="20" x2="225" y2="65" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="219" y="30" width="12" height="20" rx="2" fill="#123D67" stroke="rgba(143, 163, 200, 0.5)" strokeWidth="1" />
-
-              {/* Candlestick 5 */}
-              <line x1="285" y1="15" x2="285" y2="60" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="279" y="22" width="12" height="26" rx="2" fill="#4F5FB0" opacity="0.95" />
-
-              {/* Candlestick 6 */}
-              <line x1="345" y1="12" x2="345" y2="52" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="339" y="18" width="12" height="22" rx="2" fill="#123D67" stroke="rgba(143, 163, 200, 0.5)" strokeWidth="1" />
-
-              {/* Candlestick 7 */}
-              <line x1="405" y1="8" x2="405" y2="45" stroke="#8FA3C8" strokeWidth="1.5" opacity="0.6" />
-              <rect x="399" y="14" width="12" height="18" rx="2" fill="#4F5FB0" />
-
-              {/* Stepped Smooth Trendline with Draw Animation */}
-              <path
-                d="M 10 90 Q 60 85 105 65 T 225 45 T 345 28 T 450 16 L 450 115 L 10 115 Z"
-                fill="url(#eqLineArea)"
-                opacity={isRendered ? 0.7 : 0}
-                style={{ transition: 'opacity 0.9s ease' }}
-              />
-              <path
-                className="equity-trend-line"
-                d="M 10 90 Q 60 85 105 65 T 225 45 T 345 28 T 450 16"
-                fill="none"
-                stroke="#8FA3C8"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                style={{
-                  strokeDasharray: 500,
-                  strokeDashoffset: isRendered ? 0 : 500,
-                  transition: 'stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1)',
-                }}
-              />
-
-              {/* Marker nodes on the trendline */}
-              <circle cx="105" cy="65" r="3.5" fill="#FFFFFF" stroke="#4F5FB0" strokeWidth="2" />
-              <circle cx="225" cy="45" r="3.5" fill="#FFFFFF" stroke="#4F5FB0" strokeWidth="2" />
-              <circle cx="345" cy="28" r="3.5" fill="#FFFFFF" stroke="#4F5FB0" strokeWidth="2" />
-              <circle cx="450" cy="16" r="4" fill="#D7D9DC" stroke="#123D67" strokeWidth="2" />
-            </svg>
-          </div>
-
-          {/* Outlined "Market risk" note chip inside illustration footer */}
           <div
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              marginTop: '0.35rem',
-              padding: '0.3rem 0.65rem',
-              backgroundColor: 'rgba(18, 61, 103, 0.45)',
-              borderRadius: '8px',
-              border: '1px solid rgba(143, 163, 200, 0.25)',
-              fontSize: '0.68rem',
-              color: '#D7D9DC',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+              gap: '0.75rem',
             }}
           >
-            <span style={{ color: '#8FA3C8', fontSize: '0.8rem', lineHeight: 1 }}>ⓘ</span>
-            <span>Investments in securities market are subject to market risks.</span>
+            <div style={{ padding: '0.75rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ fontSize: '0.7rem', color: '#8FA3C8', textTransform: 'uppercase' }}>Step 1</div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#FFFFFF', marginTop: '4px' }}>Order Placement</div>
+              <div style={{ fontSize: '0.75rem', color: '#D7D9DC', marginTop: '2px' }}>Direct terminal or app routing</div>
+            </div>
+            <div style={{ padding: '0.75rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ fontSize: '0.7rem', color: '#8FA3C8', textTransform: 'uppercase' }}>Step 2</div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#FFFFFF', marginTop: '4px' }}>Exchange Matching</div>
+              <div style={{ fontSize: '0.75rem', color: '#D7D9DC', marginTop: '2px' }}>NSE / BSE order matching</div>
+            </div>
+            <div style={{ padding: '0.75rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ fontSize: '0.7rem', color: '#8FA3C8', textTransform: 'uppercase' }}>Step 3</div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#FFFFFF', marginTop: '4px' }}>Depository Credit</div>
+              <div style={{ fontSize: '0.75rem', color: '#D7D9DC', marginTop: '2px' }}>CDSL / NSDL direct delivery</div>
+            </div>
           </div>
         </div>
 

@@ -14,21 +14,13 @@ export const Footer: React.FC = () => {
       role="contentinfo"
       data-testid="global-footer"
     >
-      {/* Background Watermark (bottom-right, white 5%) */}
-      <div
-        className="site-footer__watermark"
-        aria-hidden="true"
-      >
-        <LotusLogo variant="watermark" width="100%" height="100%" />
-      </div>
-
       <div className="container site-footer__container">
         {/* Four-column desktop grid */}
         <div className="site-footer__grid footer-columns-grid">
           {/* Column 1: Brand */}
           <div className="site-footer__col site-footer__col--brand" data-testid="footer-col-brand">
-            <div style={{ marginBottom: '20px', maxHeight: '56px' }}>
-              <LotusLogo variant="light" height={42} />
+            <div style={{ marginBottom: '20px', maxHeight: '80px' }}>
+              <LotusLogo variant="light" height={72} />
             </div>
             <p className="site-footer__tagline">
               Partnering Wealth Creation. Guiding individuals and families with insurance,

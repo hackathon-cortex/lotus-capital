@@ -698,6 +698,8 @@ input[type="range"]::-moz-range-thumb {
   border-top: 4px solid var(--red-600, #D9232D);
   position: relative;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }
 
 .site-footer__container {
@@ -1301,26 +1303,7 @@ input[type="range"]::-moz-range-thumb {
   opacity: 1;
 }
 
-/* A15: Watermark & Divider Draw */
-.watermark-lotus {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.06;
-  z-index: 1;
-}
-.watermark-lotus--footer {
-  right: -40px;
-  bottom: -40px;
-  width: 380px;
-  height: 380px;
-}
-.watermark-lotus--trust {
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 480px;
-  height: 480px;
-}
+
 
 /* A16: Success Checkmark Draw */
 @keyframes drawCheck {
@@ -1870,28 +1853,7 @@ div[id],
   }
 }
 
-/* Hero Lotus Artwork 40s Rotation */
-.hero-lotus-art {
-  position: absolute;
-  right: -50px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 520px;
-  height: 520px;
-  opacity: 0.12;
-  pointer-events: none;
-  z-index: 1;
-  animation: heroRotateDrift 40s linear infinite;
-}
 
-@keyframes heroRotateDrift {
-  from {
-    transform: translateY(-50%) rotate(0deg);
-  }
-  to {
-    transform: translateY(-50%) rotate(360deg);
-  }
-}
 
 /* Value Tiles (44px Circle) */
 .value-icon-circle {
@@ -2670,9 +2632,7 @@ div[id],
   .hero-scroll-cue {
     animation: none !important;
   }
-  .hero-lotus-art {
-    animation: none !important;
-  }
+
   .future-underline {
     transform: scaleX(1) !important;
     animation: none !important;
@@ -4200,20 +4160,7 @@ button.nav-link:hover {
     transform: none !important;
     animation: none !important;
   }
-  .hero-lotus-art {
-    display: block !important;
-    position: absolute !important;
-    right: -10% !important;
-    top: 45% !important;
-    transform: translateY(-50%) !important;
-    width: 260px !important;
-    height: 260px !important;
-    opacity: 0.18 !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-    max-width: 35vw !important;
-    overflow: hidden !important;
-  }
+
   .home-hero__content {
     position: relative !important;
     z-index: 2 !important;
