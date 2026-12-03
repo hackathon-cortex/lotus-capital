@@ -20,12 +20,48 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
+
+/**
+ * Resolve `sharp` from cwd (`frontend/` on Vercel), `frontend/package.json`,
+ * or repo root so `node ../scripts/process-header-images.mjs` works regardless
+ * of which directory ran `npm install`.
+ */
+async function tryLoadSharp() {
+  const anchors = [
+    path.join(process.cwd(), 'package.json'),
+    path.join(rootDir, 'frontend', 'package.json'),
+    import.meta.url,
+  ];
+  for (const anchor of anchors) {
+    try {
+      const req = createRequire(anchor);
+      const resolved = req.resolve('sharp');
+      const mod = await import(pathToFileURL(resolved).href);
+      const fn = mod?.default || mod;
+      if (typeof fn === 'function') return fn;
+    } catch {
+      // Try next installation root
+    }
+  }
+  return null;
+}
+
+function hasPrebuiltHeaderAssets(publicHeadersDir, metadataPath, activeEntries) {
+  if (!fs.existsSync(metadataPath)) return false;
+  return activeEntries.every((entry) => {
+    const dir = path.join(publicHeadersDir, entry.id);
+    return (
+      fs.existsSync(path.join(dir, 'hero-1600.webp')) &&
+      fs.existsSync(path.join(dir, 'hero-portrait-800.webp'))
+    );
+  });
+}
 
 export const TARGET_WIDTHS = [480, 768, 1200, 1600, 2400];
 
@@ -200,6 +236,19 @@ export async function processAllHeaderImages() {
 
   const activeEntries = Object.values(merged).filter((entry) => typeof entry?.file === 'string' && entry.file.trim() !== '');
   validateImageCredits(activeEntries, creditsPath);
+
+  const sharp = await tryLoadSharp();
+  if (!sharp) {
+    if (hasPrebuiltHeaderAssets(publicHeadersDir, metadataPath, activeEntries)) {
+      console.warn(
+        'WARNING: Could not load "sharp" in this environment; using existing pre-generated header derivatives in frontend/public/images/headers/.'
+      );
+      return;
+    }
+    throw new Error(
+      'Cannot find or initialize package "sharp" from root or frontend/node_modules, and pre-generated header assets are missing.'
+    );
+  }
 
   const missingFiles = [];
 
@@ -379,7 +428,16 @@ export async function processAllHeaderImages() {
   console.log('Header image processing completed successfully.');
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+const isEntrypoint = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  }
+})();
+
+if (isEntrypoint) {
   processAllHeaderImages().catch((err) => {
     console.error('Error during header image processing:', err);
     process.exit(1);
