@@ -513,17 +513,6 @@ export const AboutUs: React.FC = () => {
                   {abhilash.designation}
                 </span>
               </div>
-
-              {/* Floating Card */}
-              <div className="about-floating-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--red-500)' }} />
-                  <strong style={{ fontSize: '0.9rem', color: 'var(--white)' }}>{abhilash.name}</strong>
-                </div>
-                <p style={{ fontSize: '0.78rem', color: 'var(--silver-300)', margin: 0, lineHeight: 1.4 }}>
-                  {abhilash.designation} • Serving families across Gujarat since 2006. AMFI ARN-160174.
-                </p>
-              </div>
             </div>
           </div>
         </div>

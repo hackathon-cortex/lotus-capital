@@ -122,9 +122,12 @@ export const Home: React.FC = () => {
         )}
 
         <div className="container home-hero__content" style={{ position: 'relative', zIndex: 2 }}>
-          <div className={currentStyle === 'split' ? 'grid grid-cols-12' : ''} style={currentStyle === 'split' ? { gap: '2.5rem', alignItems: 'center' } : {}}>
+          <div
+            className={currentStyle === 'split' || !homeImageData ? 'grid grid-cols-12' : ''}
+            style={currentStyle === 'split' || !homeImageData ? { gap: '2.5rem', alignItems: 'center' } : {}}
+          >
             {/* Left Content */}
-            <div className={currentStyle === 'split' ? 'col-span-12 col-span-lg-7 home-hero__text' : 'home-hero__text'}>
+            <div className={currentStyle === 'split' || !homeImageData ? 'col-span-12 col-span-lg-7 home-hero__text' : 'home-hero__text'}>
               <span className="eyebrow-rule" />
               <span className="eyebrow home-hero__eyebrow anim-fade-up anim-fade-up-1">
                 FINANCIAL SOLUTIONS • GODHRA, GUJARAT
@@ -169,8 +172,8 @@ export const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Split Mode Right Image Panel via shared SectorHeaderBackground */}
-            {currentStyle === 'split' && homeImageData && (
+            {/* Right showcase: split photo panel OR complete Lotus Capital brand emblem when no background photo is set */}
+            {currentStyle === 'split' && homeImageData ? (
               <div className="col-span-12 col-span-lg-5 d-none d-lg-block">
                 <div
                   style={{
@@ -185,7 +188,20 @@ export const Home: React.FC = () => {
                   <SectorHeaderBackground sectorKey="home" mode="panel" isHero={true} />
                 </div>
               </div>
-            )}
+            ) : !homeImageData ? (
+              <div className="col-span-12 col-span-lg-5 home-hero__logo-stage anim-fade-up anim-fade-up-3">
+                <div className="home-hero__logo-frame">
+                  <img
+                    src="/images/logo/lotus-logo.webp"
+                    alt="Lotus Capital — Partnering Wealth Creation"
+                    width={490}
+                    height={276}
+                    className="home-hero__logo-img"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
