@@ -79,7 +79,7 @@
   pointer-events: auto;
   width: 100%;
   max-width: 1280px;
-  height: 72px;
+  height: 86px;
   border-radius: 32px;
   display: flex;
   align-items: center;
@@ -104,7 +104,7 @@
 
 /* Condensed state after 24px scroll (A2: 96% opacity navy-900 with blur 12px) */
 .site-header--condensed .site-header__bar {
-  height: 64px;
+  height: 76px;
   background: rgba(10, 37, 64, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -127,7 +127,7 @@
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
-  padding: 4px 6px;
+  padding: 2px 6px;
   border-radius: 12px;
 }
 .site-header__logo-link:focus-visible {
@@ -138,9 +138,9 @@
 .site-header__logo-wrapper {
   display: flex;
   align-items: center;
-  max-height: var(--logo-h, 72px);
-  overflow: hidden;
-  contain: layout paint;
+  max-height: none;
+  overflow: visible;
+  contain: layout;
   flex: 0 0 auto;
   min-width: 0;
 }
@@ -657,13 +657,13 @@
     padding: 0 12px;
   }
   .site-header__bar {
-    height: 64px;
+    height: 72px;
     padding: 0 16px;
     border-radius: 24px;
     min-width: 0;
   }
   .site-header__logo-wrapper {
-    max-height: var(--logo-h, 56px);
+    max-height: none;
   }
   .site-header__logo-img,
   .site-header__logo-svg {
@@ -681,11 +681,11 @@
 
 @media (max-width: 767px) {
   .site-header__bar {
-    height: 56px;
+    height: 62px;
     padding: 0 12px;
   }
   .site-header__logo-wrapper {
-    max-height: var(--logo-h, 48px);
+    max-height: none;
   }
   .site-header__logo-img,
   .site-header__logo-svg {

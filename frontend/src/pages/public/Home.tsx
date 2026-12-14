@@ -31,10 +31,9 @@ export const Home: React.FC = () => {
   const mfProgress = useScrollProgress(mfBoardRef);
   const equityProgress = useScrollProgress(equityBoardRef);
 
-  // Statistics from single source of truth (3-item reflow)
+  // Statistics from single source of truth
   const { stats: mainStats } = useStatistics([
     'clients_serviced',
-    'mf_folios',
     'insurance_policies_total',
   ]);
 
@@ -210,14 +209,16 @@ export const Home: React.FC = () => {
           }}
           data-reveal
         >
-          {/* Row of three chips: clients, folios, insurance policies (Horizontal 3-column row on tablet & desktop) */}
+          {/* Row of verified stat chips (symmetric layout) */}
           <div
-            className="grid grid-cols-1 grid-cols-md-3"
+            className="grid grid-cols-2"
             style={{
               gap: '1.75rem',
               textAlign: 'center',
               alignItems: 'center',
               justifyContent: 'center',
+              maxWidth: '720px',
+              margin: '0 auto',
             }}
           >
             {mainStats.map((stat) => (
@@ -328,7 +329,7 @@ export const Home: React.FC = () => {
               >
                 <img
                   src={ownerPhoto}
-                  alt="Abhilash Dineshchandra Chudasama — Proprietor"
+                  alt="Abhilash Dineshchandra Chudasama — Founder / Principal Consultant"
                   loading="eager"
                   decoding="async"
                   width={420}
@@ -341,7 +342,7 @@ export const Home: React.FC = () => {
                   Abhilash Dineshchandra Chudasama
                 </strong>
                 <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  Proprietor • AMFI ARN-160174
+                  Founder / Principal Consultant • AMFI ARN-160174
                 </span>
               </div>
             </div>
@@ -378,23 +379,6 @@ export const Home: React.FC = () => {
                 >
                   <strong style={{ color: 'var(--navy-900)' }}>2,500+</strong>
                   <span style={{ color: 'var(--muted)' }}>Clients Serviced</span>
-                </div>
-
-                <div
-                  style={{
-                    backgroundColor: 'var(--silver-100)',
-                    border: '1px solid var(--silver-300)',
-                    padding: '0.45rem 1rem',
-                    borderRadius: 'var(--radius-pill)',
-                    fontSize: '0.84rem',
-                    boxShadow: 'var(--shadow-soft)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                  }}
-                >
-                  <strong style={{ color: 'var(--navy-900)' }}>1,200+</strong>
-                  <span style={{ color: 'var(--muted)' }}>Mutual Fund Folios</span>
                 </div>
 
                 <div
@@ -560,19 +544,6 @@ export const Home: React.FC = () => {
                       Featured Solution
                     </span>
                   </div>
-                  <span
-                    style={{
-                      fontSize: '0.8rem',
-                      color: 'var(--navy-800)',
-                      fontWeight: 700,
-                      backgroundColor: 'var(--white)',
-                      padding: '0.3rem 0.8rem',
-                      borderRadius: 'var(--radius-pill)',
-                      border: '1px solid var(--silver-300)',
-                    }}
-                  >
-                    1,200+ Folios
-                  </span>
                 </div>
 
                 <h3 style={{ fontSize: '1.4rem', color: 'var(--navy-900)', margin: '0 0 0.5rem', fontFamily: 'var(--font-heading)' }}>
@@ -1339,21 +1310,6 @@ export const Home: React.FC = () => {
               margin: '2.5rem 0 3.5rem',
             }}
           >
-            <div
-              className="orbiting-pill-1"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(215, 217, 220, 0.2)',
-                borderRadius: 'var(--radius-pill)',
-                padding: '0.55rem 1.4rem',
-                fontSize: '0.9rem',
-                color: 'var(--white)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
-              }}
-            >
-              <strong>1,200+</strong> Mutual Fund Folios
-            </div>
-
             <div
               className="orbiting-pill-2"
               style={{

@@ -47,7 +47,7 @@ export const SERVICES_LINEUP: ServiceLineupItem[] = [
     shortLabel: 'Mutual Funds',
     path: '/investments/mutual-funds',
     descriptor: 'Learn about fund categories, time horizons, costs and market risk.',
-    statText: '1,200+ mutual fund folios',
+    statText: 'Goal-based SIP & lumpsum plans',
   },
   {
     id: 'equity',
@@ -84,7 +84,6 @@ export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
   onActionClick,
   verifiedStats = [
     { id: 'clients', value: '2,500+', label: 'Clients serviced' },
-    { id: 'mf_folios', value: '1,200+', label: 'MF folios' },
     { id: 'insurance_total', value: '570+', label: 'Insurance policies' },
   ],
 }) => {

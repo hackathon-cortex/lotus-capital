@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router-dom';
 import seoData from '@content/data/seo.json';
 import disclaimersData from '@content/data/disclaimers.json';
 import registrationsData from '@content/data/registrations.json';
-import { useStatistics } from '../../hooks/useStatistics';
 import { ServiceHero } from '../../components/insurance/ServiceHero';
 import { MfHeroSchemeCard } from '../../components/investments/MfHeroSchemeCard';
 import { SipIllustrationBoard } from '../../components/investments/SipIllustrationBoard';
@@ -28,7 +27,6 @@ const MF_ENQUIRY_OPTIONS: ServiceDetailOption[] = [
 
 export const MutualFunds: React.FC = () => {
   const seo = seoData['/investments/mutual-funds'];
-  const { stats } = useStatistics(['mf_folios']);
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
 
@@ -140,10 +138,7 @@ export const MutualFunds: React.FC = () => {
                   }}
                 />
                 <span>
-                  <strong>{stats[0]?.displayText || '1,200+'}</strong> mutual fund folios serviced
-                </span>
-                <span style={{ fontSize: '0.75rem', color: '#5B8DB8' }}>
-                  &bull; Figures as of October 2026
+                  AMFI Registered Distributor (<strong>{amfiReg?.number || 'ARN-160174'}</strong>)
                 </span>
               </div>
             }

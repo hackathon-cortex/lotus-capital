@@ -31,8 +31,19 @@ const MIME = {
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg']);
 
 const server = http.createServer((req, res) => {
-  const cleanUrl = (req.url || '/').split('?')[0].split('#')[0];
-  let filePath = path.join(DIST_DIR, cleanUrl === '/' ? 'index.html' : cleanUrl);
+  const rawPath = (req.url || '/').split('?')[0].split('#')[0];
+  let cleanUrl = rawPath;
+  try {
+    cleanUrl = decodeURIComponent(rawPath);
+  } catch {
+    cleanUrl = rawPath;
+  }
+  let filePath = path.resolve(DIST_DIR, cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, ''));
+  if (!filePath.startsWith(DIST_DIR)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     if (cleanUrl.startsWith('/images/') || cleanUrl.startsWith('/assets/')) {

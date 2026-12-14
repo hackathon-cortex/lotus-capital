@@ -14,7 +14,7 @@
     {
       "id": "stat-block",
       "type": "statBlock",
-      "statIds": ["mf_folios"]
+      "statIds": []
     },
     {
       "id": "distributor-registration",

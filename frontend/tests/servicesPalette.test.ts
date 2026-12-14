@@ -127,7 +127,8 @@ describe('Services Hub (v2) Brand Palette & Content Compliance', () => {
     expect(deckContent).toContain('140+ motor policies');
     expect(deckContent).toContain('180+ life policies');
     expect(deckContent).toContain('250+ health policies');
-    expect(deckContent).toContain('1,200+ mutual fund folios');
+    expect(deckContent).toContain('Goal-based SIP & lumpsum plans');
+    expect(deckContent).not.toContain('mutual fund folios');
     expect(deckContent).toContain('Authorised Person partner');
     expect(deckContent).toContain('₹50 lakh+ in corporate FDs');
   });

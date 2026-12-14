@@ -13,19 +13,6 @@
     "pages": ["home", "about-us", "services"]
   },
   {
-    "id": "mf_folios",
-    "label": "Mutual fund folios",
-    "value": "1200+",
-    "displayText": "1,200+ mutual fund folios",
-    "unit": "folios",
-    "tier": "A",
-    "asOfDate": "2026-10",
-    "definitionNote": "Total mutual fund folios serviced under distributor ARN-160174.",
-    "sourceDocument": "Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["home", "services", "mutual-funds"]
-  },
-  {
     "id": "demat_accounts",
     "label": "Equity demat accounts",
     "value": "800+",

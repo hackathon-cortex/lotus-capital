@@ -93,6 +93,182 @@ const EXTENDED_TEAM_MEMBERS: ExtendedTeamMember[] = [
   },
 ];
 
+const TeamPlaceCard: React.FC<{ member: ExtendedTeamMember }> = ({ member }) => {
+  const isCofounder = member.category === 'co-founder';
+  const initials =
+    member.name
+      .replace(/^(Mr\.?|Ms\.?|Mrs\.?|Late\.?\s*(Mrs\.?)?)\s+/i, '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((n) => n[0])
+      .join('')
+      .toUpperCase() || 'LC';
+
+  return (
+    <div
+      className={`card-warm team-member-card ${
+        isCofounder ? 'team-member-card--cofounder' : 'team-member-card--associate'
+      }`}
+      style={{
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        textAlign: 'center',
+        padding: isCofounder ? '1.35rem 1.35rem 1.75rem' : '1.05rem 1rem 1.4rem',
+        background: isCofounder ? 'linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%)' : '#ffffff',
+        borderRadius: isCofounder ? '20px' : '18px',
+        border: isCofounder ? '1.5px solid rgba(18, 61, 103, 0.28)' : '1px solid var(--silver-300)',
+        boxShadow: isCofounder ? '0 12px 32px rgba(7, 27, 48, 0.08)' : '0 4px 16px rgba(15, 23, 42, 0.04)',
+        transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      }}
+    >
+      {isCofounder && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '4px',
+            background: 'var(--gold-500, #c8a24d)',
+          }}
+        />
+      )}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: isCofounder ? '350px' : '270px',
+          borderRadius: isCofounder ? '14px' : '12px',
+          overflow: 'hidden',
+          marginBottom: isCofounder ? '1.25rem' : '1rem',
+          background: isCofounder
+            ? 'linear-gradient(180deg, #EEF2F7 0%, #DCE4EF 100%)'
+            : 'linear-gradient(180deg, #F6F8FB 0%, #EAEFF5 100%)',
+          border: isCofounder ? '1px solid rgba(18, 61, 103, 0.16)' : '1px solid var(--silver-200, #e5e7eb)',
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'center',
+          padding: isCofounder ? '1.25rem 1.25rem 0' : '0.9rem 1rem 0',
+          flexShrink: 0,
+        }}
+      >
+        <img
+          src={member.image}
+          alt={member.name}
+          width={isCofounder ? 340 : 260}
+          height={isCofounder ? 350 : 270}
+          loading="eager"
+          decoding="async"
+          style={{
+            maxWidth: '100%',
+            maxHeight: '100%',
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            objectPosition: 'bottom center',
+            display: 'block',
+          }}
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+            const fallback = e.currentTarget.parentElement?.querySelector(
+              '.team-monogram-fallback'
+            ) as HTMLElement | null;
+            if (fallback) fallback.style.display = 'flex';
+          }}
+        />
+        <div
+          className="team-monogram-fallback"
+          style={{
+            display: 'none',
+            width: '100%',
+            height: '100%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'linear-gradient(135deg, var(--navy-900), var(--navy-800))',
+            color: isCofounder ? '#F5E7C4' : '#D7D9DC',
+            fontFamily: 'var(--font-display)',
+            fontSize: isCofounder ? '2rem' : '1.5rem',
+            fontWeight: 700,
+            letterSpacing: '0.05em',
+          }}
+        >
+          {initials}
+        </div>
+        <span
+          style={{
+            position: 'absolute',
+            top: isCofounder ? '0.75rem' : '0.65rem',
+            left: isCofounder ? '0.75rem' : '0.65rem',
+            padding: isCofounder ? '0.28rem 0.75rem' : '0.22rem 0.6rem',
+            borderRadius: '9999px',
+            background: isCofounder ? 'var(--navy-900, #0A2540)' : 'rgba(255, 255, 255, 0.92)',
+            color: isCofounder ? '#F5E7C4' : 'var(--navy-800)',
+            border: isCofounder ? '1px solid rgba(200, 162, 77, 0.55)' : '1px solid var(--silver-300)',
+            fontSize: isCofounder ? '0.7rem' : '0.66rem',
+            fontWeight: 700,
+            letterSpacing: isCofounder ? '0.1em' : '0.08em',
+            textTransform: 'uppercase',
+          }}
+        >
+          {isCofounder ? 'Co-Founder' : 'Associate'}
+        </span>
+      </div>
+
+      <strong
+        style={{
+          display: 'block',
+          fontSize: isCofounder ? '1.15rem' : '1.02rem',
+          color: 'var(--navy-900)',
+          marginBottom: isCofounder ? '0.4rem' : '0.3rem',
+          fontFamily: isCofounder ? 'var(--font-display)' : 'var(--font-sans)',
+          fontWeight: isCofounder ? 700 : 600,
+          lineHeight: 1.35,
+        }}
+      >
+        {member.name}
+      </strong>
+
+      <p
+        style={{
+          fontSize: isCofounder ? '0.9rem' : '0.84rem',
+          color: 'var(--muted)',
+          lineHeight: isCofounder ? 1.5 : 1.45,
+          marginBottom: member.experience ? (isCofounder ? '0.85rem' : '0.75rem') : 0,
+          flexGrow: 1,
+        }}
+      >
+        {member.role}
+      </p>
+
+      {member.experience && (
+        <div
+          style={{
+            marginTop: isCofounder ? '0.4rem' : '0.35rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.35rem',
+            padding: isCofounder ? '0.3rem 0.85rem' : '0.25rem 0.75rem',
+            background: isCofounder ? '#F4F6FA' : 'var(--silver-100)',
+            borderRadius: '9999px',
+            border: isCofounder ? '1px solid rgba(18, 61, 103, 0.2)' : '1px solid var(--silver-300)',
+            fontSize: isCofounder ? '0.78rem' : '0.74rem',
+            fontWeight: 600,
+            color: 'var(--navy-900)',
+          }}
+        >
+          <span>Experience:</span>
+          <span style={{ color: 'var(--gold-600)' }}>{member.experience}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const AboutUs: React.FC = () => {
   const { currentStyle } = useHeaderStyle(undefined, 'about');
   const aboutImage = getHeaderImageEntry('about');
@@ -102,7 +278,6 @@ export const AboutUs: React.FC = () => {
   const sectionQuery = searchParams.get('section');
   const { stats, statsAsOf } = useStatistics([
     'clients_serviced',
-    'mf_folios',
     'insurance_policies_total',
   ]);
 
@@ -155,7 +330,7 @@ export const AboutUs: React.FC = () => {
             "founder": {
               "@type": "Person",
               "name": "Abhilash Dineshchandra Chudasama",
-              "jobTitle": "Proprietor",
+              "jobTitle": "Founder / Principal Consultant",
               "sameAs": "https://lotuscapital.co.in"
             },
             "employee": teamData.map((p) => ({
@@ -296,26 +471,6 @@ export const AboutUs: React.FC = () => {
                       <AnimatedNum value="2500+" isDark />
                     </strong>
                     <span style={{ color: 'var(--silver-400)' }}>Clients</span>
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '0.5rem 1rem',
-                    borderRadius: 'var(--radius-pill)',
-                    border: '1px solid rgba(215, 217, 220, 0.18)',
-                  }}
-                >
-                  <div style={{ fontSize: '0.85rem' }}>
-                    <strong style={{ color: 'var(--white)', marginRight: '0.35rem' }}>
-                      <AnimatedNum value="1200+" isDark />
-                    </strong>
-                    <span style={{ color: 'var(--silver-400)' }}>MF Folios</span>
                   </div>
                 </div>
 
@@ -530,7 +685,18 @@ export const AboutUs: React.FC = () => {
               </p>
             </div>
 
-            <div className="numbers-banner__grid grid-cols-1 sm:grid-cols-3">
+            <div
+              className="numbers-banner__grid grid-cols-1 sm:grid-cols-3"
+              style={
+                stats.length === 2
+                  ? {
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                      maxWidth: '720px',
+                      margin: '0 auto',
+                    }
+                  : undefined
+              }
+            >
               {stats.map((s) => (
                 <div key={s.id} className="numbers-tile">
                   <div className="numbers-tile__val">
@@ -581,117 +747,6 @@ export const AboutUs: React.FC = () => {
             <p style={{ fontSize: '1.05rem', color: 'var(--muted)', lineHeight: 1.6 }}>
               Local accountability backed by recognized certifications and two decades of client service.
             </p>
-          </div>
-
-          {/* Meet the team grid */}
-          <div
-            className="team-cards-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '2rem',
-              marginBottom: '3.5rem',
-            }}
-          >
-            {teamData.map((member) => {
-              const initials = member.name
-                .split(' ')
-                .filter(Boolean)
-                .map((n) => n[0])
-                .slice(0, 2)
-                .join('')
-                .toUpperCase();
-
-              return (
-                <div
-                  key={member.id}
-                  className="team-member-card"
-                  style={{
-                    backgroundColor: 'var(--white)',
-                    borderRadius: '20px',
-                    padding: '2rem 1.75rem',
-                    boxShadow: 'var(--shadow-soft)',
-                    border: '1px solid var(--silver-300)',
-                    textAlign: 'center',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '108px',
-                      height: '108px',
-                      borderRadius: '50%',
-                      overflow: 'hidden',
-                      marginBottom: '1.25rem',
-                      border: '3px solid var(--silver-200)',
-                      boxShadow: '0 4px 12px rgba(10,37,64,0.08)',
-                      backgroundColor: 'var(--navy-900)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {member.photoPath ? (
-                      <img
-                        src={member.photoPath}
-                        alt={member.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        onError={(e) => {
-                          (e.target as HTMLElement).style.display = 'none';
-                        }}
-                      />
-                    ) : null}
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '1.75rem',
-                        fontWeight: 700,
-                        color: 'var(--silver-200)',
-                      }}
-                    >
-                      {initials}
-                    </span>
-                  </div>
-
-                  <h3
-                    style={{
-                      fontSize: '1.25rem',
-                      color: 'var(--navy-900)',
-                      marginBottom: '0.35rem',
-                      fontFamily: 'var(--font-display)',
-                    }}
-                  >
-                    {member.name}
-                  </h3>
-
-                  <div
-                    style={{
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                      color: 'var(--red-600)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      marginBottom: '0.85rem',
-                    }}
-                  >
-                    {member.designation}
-                  </div>
-
-                  <p
-                    style={{
-                      fontSize: '0.88rem',
-                      color: 'var(--muted)',
-                      lineHeight: 1.5,
-                      margin: 0,
-                    }}
-                  >
-                    {member.role || member.bio}
-                  </p>
-                </div>
-              );
-            })}
           </div>
 
           {/* Profile 1: Abhilash Chudasama */}
@@ -939,138 +994,94 @@ export const AboutUs: React.FC = () => {
               </p>
             </div>
 
-            <div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-              style={{ gap: '1.75rem' }}
-            >
-              {EXTENDED_TEAM_MEMBERS.map((member) => (
-                <div
-                  key={member.id}
-                  className="card-warm team-member-card"
+            {/* Co-Founders — Larger prestige portrait place cards */}
+            <div style={{ marginBottom: '3.5rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.75rem',
+                  marginBottom: '1.75rem',
+                }}
+              >
+                <span
                   style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                    padding: '2rem 1.5rem',
-                    background: '#ffffff',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--silver-300)',
-                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
-                    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                    height: '1px',
+                    width: '36px',
+                    background: 'var(--gold-500, #c8a24d)',
+                  }}
+                />
+                <span
+                  style={{
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: 'var(--navy-900)',
                   }}
                 >
-                  <div
-                    style={{
-                      position: 'relative',
-                      width: '130px',
-                      height: '130px',
-                      borderRadius: '50%',
-                      overflow: 'hidden',
-                      marginBottom: '1.25rem',
-                      background: 'var(--silver-100)',
-                      border: '3px solid #ffffff',
-                      boxShadow: '0 4px 14px rgba(15, 23, 42, 0.1)',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      width={130}
-                      height={130}
-                      loading="lazy"
-                      decoding="async"
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: 'top center',
-                        display: 'block',
-                      }}
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                        const fallback = e.currentTarget.parentElement?.querySelector(
-                          '.team-monogram-fallback'
-                        ) as HTMLElement | null;
-                        if (fallback) fallback.style.display = 'flex';
-                      }}
-                    />
-                    <div
-                      className="team-monogram-fallback"
-                      style={{
-                        display: 'none',
-                        width: '100%',
-                        height: '100%',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        background: 'linear-gradient(135deg, var(--navy-900), var(--navy-800))',
-                        color: 'var(--gold-400)',
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '1.5rem',
-                        fontWeight: 700,
-                        letterSpacing: '0.05em',
-                      }}
-                    >
-                      {member.name
-                        .replace(/^(Mr\.?|Ms\.?|Mrs\.?|Late\.?\s*(Mrs\.?)?)\s+/i, '')
-                        .split(/\s+/)
-                        .filter(Boolean)
-                        .slice(0, 2)
-                        .map((n) => n[0])
-                        .join('')
-                        .toUpperCase() || 'LC'}
-                    </div>
-                  </div>
+                  Co-Founders
+                </span>
+                <span
+                  style={{
+                    height: '1px',
+                    width: '36px',
+                    background: 'var(--gold-500, #c8a24d)',
+                  }}
+                />
+              </div>
 
-                  <strong
-                    style={{
-                      display: 'block',
-                      fontSize: '1.05rem',
-                      color: 'var(--navy-900)',
-                      marginBottom: '0.35rem',
-                      fontFamily: 'var(--font-sans)',
-                      fontWeight: 600,
-                      lineHeight: 1.35,
-                    }}
-                  >
-                    {member.name}
-                  </strong>
+              <div className="team-cofounders-grid">
+                {EXTENDED_TEAM_MEMBERS.filter((m) => m.category === 'co-founder').map((member) => (
+                  <TeamPlaceCard key={member.id} member={member} />
+                ))}
+              </div>
+            </div>
 
-                  <p
-                    style={{
-                      fontSize: '0.85rem',
-                      color: 'var(--muted)',
-                      lineHeight: 1.45,
-                      marginBottom: member.experience ? '0.75rem' : 0,
-                      flexGrow: 1,
-                    }}
-                  >
-                    {member.role}
-                  </p>
+            {/* Key Associates / Other Team — Distinct clean portrait place cards */}
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.75rem',
+                  marginBottom: '1.75rem',
+                }}
+              >
+                <span
+                  style={{
+                    height: '1px',
+                    width: '32px',
+                    background: 'var(--silver-300)',
+                  }}
+                />
+                <span
+                  style={{
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: 'var(--muted)',
+                  }}
+                >
+                  Key Associates &amp; Regional Team
+                </span>
+                <span
+                  style={{
+                    height: '1px',
+                    width: '32px',
+                    background: 'var(--silver-300)',
+                  }}
+                />
+              </div>
 
-                  {member.experience && (
-                    <div
-                      style={{
-                        marginTop: '0.5rem',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        padding: '0.25rem 0.75rem',
-                        background: 'var(--silver-100)',
-                        borderRadius: '9999px',
-                        border: '1px solid var(--silver-300)',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        color: 'var(--navy-900)',
-                      }}
-                    >
-                      <span>Experience:</span>
-                      <span style={{ color: 'var(--gold-600)' }}>{member.experience}</span>
-                    </div>
-                  )}
-                </div>
-              ))}
+              <div className="team-associates-grid">
+                {EXTENDED_TEAM_MEMBERS.filter((m) => m.category === 'associate').map((member) => (
+                  <TeamPlaceCard key={member.id} member={member} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

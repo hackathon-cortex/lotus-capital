@@ -2463,6 +2463,40 @@ div[id],
   text-align: center;
 }
 
+/* Extended Team Place Card Grids (Co-Founders vs Associates Differentiation) */
+.team-cofounders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.team-associates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.team-member-card--cofounder:hover,
+.team-member-card--associate:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+@media (max-width: 1023px) {
+  .team-associates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .team-cofounders-grid,
+  .team-associates-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Awards Cards */
 .award-card {
   background: var(--white);

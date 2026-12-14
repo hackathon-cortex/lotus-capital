@@ -30,7 +30,6 @@ export const Services: React.FC = () => {
   const seo = seoData['/services'];
   const { stats } = useStatistics([
     'clients_serviced',
-    'mf_folios',
     'insurance_policies_total',
   ]);
   const [searchParams] = useSearchParams();
@@ -106,11 +105,6 @@ export const Services: React.FC = () => {
       id: 'clients',
       value: stats.find((s) => s.id === 'clients_serviced')?.displayText || '2,500+',
       label: stats.find((s) => s.id === 'clients_serviced')?.label || 'Clients serviced',
-    },
-    {
-      id: 'mf_folios',
-      value: stats.find((s) => s.id === 'mf_folios')?.displayText || '1,200+',
-      label: stats.find((s) => s.id === 'mf_folios')?.label || 'MF folios',
     },
     {
       id: 'insurance_total',

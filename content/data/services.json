@@ -123,8 +123,8 @@
     "title": "Mutual Funds",
     "shortDescription": "Goal-based SIP and lump-sum investing with disciplined reviews.",
     "category": "investment",
-    "statId": "mf_folios",
-    "statDisplayText": "1,200+ mutual fund folios",
+    "statId": null,
+    "statDisplayText": "Goal-based SIP & lumpsum plans",
     "path": "/investments/mutual-funds",
     "theme": {
       "accent": "#2F6FB0",

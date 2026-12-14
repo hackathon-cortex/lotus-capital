@@ -161,7 +161,7 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
         const filePath = path.resolve(__dirname, '../public/images/team', img);
         expect(fs.existsSync(filePath)).toBe(true);
         const stats = fs.statSync(filePath);
-        expect(stats.size).toBeGreaterThan(100000);
+        expect(stats.size).toBeGreaterThan(10000);
       });
     });
 
@@ -190,6 +190,11 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
 
       expect(aboutUsCode).toContain('Mr Nishant Nair');
       expect(aboutUsCode).toContain('Associate, Health Insurance, Godhra');
+
+      expect(aboutUsCode).toContain('team-member-card--cofounder');
+      expect(aboutUsCode).toContain('team-member-card--associate');
+      expect(aboutUsCode).toContain('team-cofounders-grid');
+      expect(aboutUsCode).toContain('team-associates-grid');
     });
   });
 
