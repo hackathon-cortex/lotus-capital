@@ -1,55 +1,33 @@
 services:
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: lotus_backend
+  lotus-postgres:
+    image: postgres:16-alpine
+    container_name: lotus_capital_postgres
     restart: unless-stopped
     environment:
-      - ENVIRONMENT=production
-      - PROJECT_NAME=Lotus Capital API
-      - API_V1_STR=/api/v1
-      - CORS_ORIGINS=http://localhost,http://localhost:8080,http://127.0.0.1:8080
-      - SECRET_KEY=replace_with_a_secure_random_hex_key_at_least_32_bytes
-      - SECURITY_PASSWORD_PEPPER=replace_with_a_high_entropy_pepper_value_in_prod
-      - ACCESS_TOKEN_EXPIRE_MINUTES=720
-      - UPLOAD_DIR=/app/uploads
-      - DATABASE_URL=sqlite:////app/data/lotus_capital.db
-    volumes:
-      - lotus_db:/app/data
-      - lotus_uploads:/app/uploads
-    expose:
-      - "8000"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    networks:
-      - lotus_network
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: lotus_frontend
-    restart: unless-stopped
+      POSTGRES_DB: ${POSTGRES_DB:-lotus_capital}
+      POSTGRES_USER: ${POSTGRES_USER:-lotus_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_password}
+      TZ: Asia/Kolkata
+      PGTZ: Asia/Kolkata
     ports:
-      - "8080:8080"
-    depends_on:
-      backend:
-        condition: service_healthy
-    networks:
-      - lotus_network
-
-networks:
-  lotus_network:
-    driver: bridge
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - lotus_pgdata:/var/lib/postgresql/data
+      - ./sql/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+      - ./sql/002_seed_reference_data.sql:/docker-entrypoint-initdb.d/002_seed_reference_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lotus_app} -d ${POSTGRES_DB:-lotus_capital}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command:
+      - "postgres"
+      - "-c"
+      - "timezone=Asia/Kolkata"
+      - "-c"
+      - "max_connections=100"
 
 volumes:
-  lotus_db:
-    driver: local
-  lotus_uploads:
-    driver: local
+  lotus_pgdata:
+    name: lotus_capital_pgdata
 
