@@ -156,7 +156,7 @@ export const HealthCareBoard: React.FC<HealthCareBoardProps> = ({ onActionClick 
       />
 
       {/* Top Header Row: Stat Count-Up + Total Policies Chip */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.65rem', position: 'relative', zIndex: 2 }}>
+      <div className="board-top-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.65rem', position: 'relative', zIndex: 2 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
             <span
@@ -303,7 +303,7 @@ export const HealthCareBoard: React.FC<HealthCareBoardProps> = ({ onActionClick 
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '1.25rem', alignItems: 'center' }}>
+        <div className="health-orbital-split" style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '1.25rem', alignItems: 'center' }}>
           {/* Orbital Ring SVG Graphic */}
           <div style={{ position: 'relative', width: '140px', height: '140px', margin: '0 auto' }}>
             <svg width="140" height="140" viewBox="0 0 140 140" style={{ overflow: 'visible' }}>
@@ -446,7 +446,7 @@ export const HealthCareBoard: React.FC<HealthCareBoardProps> = ({ onActionClick 
       </div>
 
       {/* 3 Interactive Quick Actions */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', position: 'relative', zIndex: 2 }}>
+      <div className="board-actions-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', position: 'relative', zIndex: 2 }}>
         <a
           href="#types"
           onClick={(e) => handleLinkClick('types', e)}

@@ -983,6 +983,7 @@
     bottom: 0;
     width: 280px !important;
     height: 100vh;
+    height: 100dvh;
     z-index: 1000;
     background: #071B30;
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);

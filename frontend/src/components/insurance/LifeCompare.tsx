@@ -177,6 +177,7 @@ export const LifeCompare: React.FC<LifeCompareProps> = ({
 
           {/* Segmented Switch */}
           <div
+            className="life-compare-switch"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -244,6 +245,7 @@ export const LifeCompare: React.FC<LifeCompareProps> = ({
         >
           {/* Header Bar */}
           <div
+            className="life-compare-header"
             style={{
               padding: '1.25rem 2rem',
               backgroundColor: 'var(--navy-950, #051329)',
@@ -278,6 +280,7 @@ export const LifeCompare: React.FC<LifeCompareProps> = ({
               return (
                 <div
                   key={row.aspect}
+                  className="life-compare-row"
                   style={{
                     display: 'grid',
                     gridTemplateColumns: 'minmax(180px, 1fr) minmax(280px, 2.5fr)',
@@ -339,6 +342,7 @@ export const LifeCompare: React.FC<LifeCompareProps> = ({
           </div>
 
           <div
+            className="life-compare-guidance"
             style={{
               display: 'grid',
               gridTemplateColumns: 'minmax(300px, 1.3fr) minmax(280px, 1fr)',

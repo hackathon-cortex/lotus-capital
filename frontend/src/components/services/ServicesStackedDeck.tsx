@@ -459,6 +459,7 @@ export const ServicesStackedDeck: React.FC<ServicesStackedDeckProps> = ({
                   <div>
                     {/* Header Row: Icon, Title, and Verified Data Chip */}
                     <div
+                      className="services-deck-card-header"
                       style={{
                         display: 'flex',
                         justifyContent: 'space-between',

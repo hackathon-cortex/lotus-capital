@@ -6,9 +6,7 @@ import seoData from '@content/data/seo.json';
 import awardsData from '@content/data/awards.json';
 import partnersData from '@content/data/partners.json';
 import contactData from '@content/data/contact.json';
-import siteData from '@content/data/site.json';
 import teamData from '@content/data/team.json';
-import { useStatistics } from '../../hooks/useStatistics';
 import { useCountUp } from '../../hooks/useCountUp';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { OurJourneyTimeline } from '../../components/about/OurJourneyTimeline';
@@ -276,10 +274,6 @@ export const AboutUs: React.FC = () => {
   const seo = seoData['/about-us'];
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
-  const { stats, statsAsOf } = useStatistics([
-    'clients_serviced',
-    'insurance_policies_total',
-  ]);
 
   // Confirmed institutional partners with dedicated SVG logo files only
   const confirmedPartners = (partnersData as any[]).filter(
@@ -637,82 +631,6 @@ export const AboutUs: React.FC = () => {
                 Verified registrations &rarr;
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. NUMBERS SECTION (Rounded panel, 4 count-up tiles, quiet caption) */}
-      <section id="numbers" data-tone="dark" className="section-padding stacked-section" data-reveal>
-        <div className="container">
-          <div className="numbers-banner">
-            <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2.5rem' }}>
-              <span
-                style={{
-                  color: 'var(--red-400)',
-                  fontSize: '0.8rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  display: 'block',
-                  marginBottom: '0.5rem',
-                }}
-              >
-                Track Record
-              </span>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(2rem, 3.2vw, 2.5rem)',
-                  color: 'var(--white)',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                Lotus Capital in Numbers
-              </h2>
-              <p style={{ color: 'var(--silver-300)', fontSize: '0.95rem', margin: 0 }}>
-                Two decades of measured, disciplined guidance across Panchmahals and Gujarat.
-              </p>
-            </div>
-
-            <div
-              className="numbers-banner__grid grid-cols-1 sm:grid-cols-3"
-              style={
-                stats.length === 2
-                  ? {
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                      maxWidth: '720px',
-                      margin: '0 auto',
-                    }
-                  : undefined
-              }
-            >
-              {stats.map((s) => (
-                <div key={s.id} className="numbers-tile">
-                  <div className="numbers-tile__val">
-                    <AnimatedNum value={s.value} isDark />
-                  </div>
-                  <div className="numbers-tile__line" />
-                  <div className="numbers-tile__label">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quiet caption (G1: Figures as of October 2026) */}
-            <p
-              style={{
-                textAlign: 'center',
-                fontSize: '0.85rem',
-                color: 'var(--silver-400)',
-                marginTop: '2.5rem',
-                marginBottom: 0,
-                borderTop: '1px solid rgba(215, 217, 220, 0.12)',
-                paddingTop: '1.25rem',
-              }}
-            >
-              Figures as of {statsAsOf || siteData.statsAsOf || 'October 2026'}
-            </p>
           </div>
         </div>
       </section>
@@ -1346,6 +1264,7 @@ export const AboutUs: React.FC = () => {
                       </strong>
                       <a
                         href={`mailto:${contactData.email}`}
+                        className="break-anywhere"
                         style={{ color: 'var(--navy-800)', fontSize: '0.9rem' }}
                       >
                         {contactData.email}

@@ -199,14 +199,14 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
   });
 
   describe('Change 8: Symmetric Numbers Placement (Lotus Capital in Numbers)', () => {
-    it('verifies AboutUs numbers banner uses 3-column symmetric grid layout without grid-cols-4', async () => {
+    it('verifies AboutUs numbers banner section was cleanly removed per request', async () => {
       const fs = await import('fs');
       const path = await import('path');
       const aboutUsCode = fs.readFileSync(path.resolve(__dirname, '../src/pages/public/AboutUs.tsx'), 'utf-8');
 
       expect(aboutUsCode).not.toContain('grid grid-cols-4');
-      expect(aboutUsCode).toContain('numbers-banner__grid');
-      expect(aboutUsCode).toContain('sm:grid-cols-3');
+      expect(aboutUsCode).not.toContain('numbers-banner');
+      expect(aboutUsCode).not.toContain('Lotus Capital in Numbers');
     });
 
     it('verifies CSS definitions for numbers-banner__grid and numbers-tile centering in main.css', async () => {

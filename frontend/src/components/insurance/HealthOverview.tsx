@@ -126,6 +126,7 @@ export const HealthOverview: React.FC<HealthOverviewProps> = ({ id = 'overview' 
 
           {/* Right Column: 4 Highlight Cards (2x2 Grid) */}
           <div
+            className="health-overview-tiles"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, 1fr)',

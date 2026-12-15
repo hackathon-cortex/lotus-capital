@@ -189,6 +189,7 @@ export const FundCategoryExplorer: React.FC<FundCategoryExplorerProps> = ({
           }}
         >
           <div
+            className="volatility-spectrum-labels"
             style={{
               display: 'flex',
               justifyContent: 'space-between',

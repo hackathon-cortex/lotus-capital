@@ -704,6 +704,67 @@
   }
 }
 
+@media (max-width: 399px) {
+  .site-header {
+    padding: 0 8px;
+  }
+  .site-header__bar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .site-header__logo-link {
+    padding: 2px 4px;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .site-header__logo-link .brand-logo-container {
+    flex: 0 1 auto !important;
+    max-width: 100%;
+  }
+  .site-header__logo-img,
+  .site-header__logo-svg {
+    max-height: 36px;
+    height: 36px;
+  }
+  .brand-logo-mobile-text {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    margin-left: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-header__mobile-controls {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .site-header__mobile-cta-btn {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header__bar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .site-header__logo-img,
+  .site-header__logo-svg {
+    max-height: 32px;
+    height: 32px;
+  }
+  .brand-logo-mobile-text {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    margin-left: 4px;
+  }
+  .site-header__mobile-cta-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
+
 /* 3. Mobile Navigation Drawer Sheet */
 .mobile-drawer-portal {
   position: relative;
@@ -739,10 +800,10 @@
 
 .mobile-drawer-watermark {
   position: absolute;
-  right: -40px;
-  bottom: -40px;
-  width: 280px;
-  height: 280px;
+  right: 0;
+  bottom: 0;
+  width: 220px;
+  height: 220px;
   opacity: 0.04;
   pointer-events: none;
   z-index: 1;

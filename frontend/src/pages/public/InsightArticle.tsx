@@ -435,6 +435,7 @@ export const InsightArticle: React.FC = () => {
 
               {/* Previous / Next Article Navigation Cards */}
               <div
+                className="article-prev-next-grid"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: prevArticle && nextArticle ? '1fr 1fr' : '1fr',

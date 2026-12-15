@@ -532,6 +532,7 @@ export const SipIllustrationBoard: React.FC<SipIllustrationBoardProps> = ({
 
               {/* Data Chips: Amount Invested & Illustrative Growth (Neutral Silver-Blue, NOT green) */}
               <div
+                className="sip-metrics-grid"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',

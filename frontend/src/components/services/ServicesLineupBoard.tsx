@@ -236,6 +236,7 @@ export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
         </div>
 
         <div
+          className="board-selector-grid-3"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
@@ -370,6 +371,7 @@ export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
         </div>
 
         <div
+          className="board-stats-grid-4"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
@@ -415,6 +417,7 @@ export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
 
       {/* Feature (d): 3 Interactive Quick Actions */}
       <div
+        className="board-actions-grid-3"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
