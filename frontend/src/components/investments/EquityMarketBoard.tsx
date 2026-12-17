@@ -219,6 +219,7 @@ export const EquityMarketBoard: React.FC<EquityMarketBoardProps> = ({ onActionCl
 
         {/* Three Compact Action Cards with Micro-Animations */}
         <div
+          className="board-actions-grid-3"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',

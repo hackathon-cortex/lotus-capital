@@ -209,6 +209,7 @@ export const OtherSolutions: React.FC = () => {
         <section
           id="fixed-income"
           data-tone="light"
+          className="other-solutions-section"
           style={{
             backgroundColor: '#ffffff',
             padding: '5rem 1.5rem',
@@ -245,6 +246,7 @@ export const OtherSolutions: React.FC = () => {
             </div>
 
             <div
+              className="other-solutions-cards-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -326,6 +328,7 @@ export const OtherSolutions: React.FC = () => {
         <section
           id="bonds"
           data-tone="silver"
+          className="other-solutions-section"
           style={{
             backgroundColor: 'var(--silver-100, #f8f9fa)',
             padding: '5rem 1.5rem',
@@ -362,6 +365,7 @@ export const OtherSolutions: React.FC = () => {
             </div>
 
             <div
+              className="other-solutions-cards-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -443,6 +447,7 @@ export const OtherSolutions: React.FC = () => {
         <section
           id="nps"
           data-tone="light"
+          className="other-solutions-section"
           style={{
             backgroundColor: '#ffffff',
             padding: '5rem 1.5rem',
@@ -530,6 +535,7 @@ export const OtherSolutions: React.FC = () => {
           <section
             id="real-estate"
             data-tone="silver"
+            className="other-solutions-section"
             style={{
               backgroundColor: 'var(--silver-100, #f8f9fa)',
               padding: '5rem 1.5rem',
@@ -611,6 +617,7 @@ export const OtherSolutions: React.FC = () => {
         <section
           id="loans"
           data-tone="light"
+          className="other-solutions-section"
           style={{
             backgroundColor: '#ffffff',
             padding: '5rem 1.5rem',

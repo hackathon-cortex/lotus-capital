@@ -344,6 +344,7 @@ export const OtherSolutionsOptionsBoard: React.FC<OtherSolutionsOptionsBoardProp
 
         {/* 3 Interactive Stop Buttons */}
         <div
+          className="board-selector-grid-3"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
@@ -442,6 +443,7 @@ export const OtherSolutionsOptionsBoard: React.FC<OtherSolutionsOptionsBoardProp
 
       {/* Feature (d): 3 Interactive Quick Actions */}
       <div
+        className="board-actions-grid-3"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',

@@ -333,6 +333,7 @@ export const HealthCompareInspector: React.FC<HealthCompareInspectorProps> = ({
 
           {/* Right Column: Active Parameter Inspector Panel */}
           <div
+            className="health-inspector-detail-panel"
             style={{
               backgroundColor: 'var(--silver-100, #f8f9fa)',
               borderRadius: '24px',

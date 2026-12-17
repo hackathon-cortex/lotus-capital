@@ -72,6 +72,7 @@ export const MfCompareSection: React.FC<MfCompareSectionProps> = ({
 
           {/* Group Switcher Tabs: Group A (How you invest) vs Group B (Which plan) */}
           <div
+            className="mf-compare-tabs"
             style={{
               display: 'inline-flex',
               backgroundColor: '#ffffff',
@@ -138,6 +139,7 @@ export const MfCompareSection: React.FC<MfCompareSectionProps> = ({
             <div>
               {/* Segmented Switch with VS Divider */}
               <div
+                className="mf-compare-vs-row"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -203,6 +205,7 @@ export const MfCompareSection: React.FC<MfCompareSectionProps> = ({
 
               {/* Visual Diagram: Staircase vs Tall Bar */}
               <div
+                className="mf-compare-diagram-row"
                 style={{
                   backgroundColor: 'var(--silver-100, #f8f9fa)',
                   borderRadius: '16px',
@@ -299,6 +302,7 @@ export const MfCompareSection: React.FC<MfCompareSectionProps> = ({
                 ].map((row, idx) => (
                   <div
                     key={idx}
+                    className="mf-compare-table-row"
                     style={{
                       display: 'grid',
                       gridTemplateColumns: 'minmax(160px, 1.2fr) minmax(280px, 3fr)',
@@ -324,6 +328,7 @@ export const MfCompareSection: React.FC<MfCompareSectionProps> = ({
             <div>
               {/* Plan Switch: Regular vs Direct */}
               <div
+                className="mf-compare-vs-row"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -486,6 +491,7 @@ export const MfCompareSection: React.FC<MfCompareSectionProps> = ({
                 ].map((row, idx) => (
                   <div
                     key={idx}
+                    className="mf-compare-table-row"
                     style={{
                       display: 'grid',
                       gridTemplateColumns: 'minmax(160px, 1.2fr) minmax(280px, 3fr)',

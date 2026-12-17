@@ -198,6 +198,7 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Breadcrumb INSIDE the hero under the header */}
         <nav
+          className="service-hero-breadcrumb"
           aria-label="Breadcrumb inside hero"
           style={{
             display: 'flex',

@@ -172,6 +172,7 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
             </div>
 
             <div
+              className="rohini-2col-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -499,6 +500,7 @@ export const RohiniCashlessEmpanelment: React.FC = () => {
         >
           <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div
+              className="rohini-2col-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',

@@ -883,6 +883,7 @@ export const Home: React.FC = () => {
           {/* Non-Numeric Card: Open a demat account with Religare Authorised Person note */}
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
             <div
+              className="home-demat-callout"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(215, 217, 220, 0.2)',
@@ -1363,6 +1364,7 @@ export const Home: React.FC = () => {
 
           {/* Clean 2-Column Split Directory */}
           <div
+            className="home-associates-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
@@ -2083,7 +2085,7 @@ export const Home: React.FC = () => {
                     <span style={{ fontSize: '1.1rem' }}>✉️</span>
                     <div>
                       <strong>Email:</strong>{' '}
-                      <a href={`mailto:${contactData.email}`} style={{ color: 'var(--silver-300)', textDecoration: 'none' }}>
+                      <a href={`mailto:${contactData.email}`} className="break-anywhere" style={{ color: 'var(--silver-300)', textDecoration: 'none' }}>
                         {contactData.email}
                       </a>
                     </div>

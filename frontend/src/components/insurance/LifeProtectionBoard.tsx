@@ -303,7 +303,7 @@ export const LifeProtectionBoard: React.FC<LifeProtectionBoardProps> = ({ onActi
         </div>
 
         {/* 4 Clickable Stage Buttons */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.25rem', textAlign: 'center' }}>
+        <div className="board-stages-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.25rem', textAlign: 'center' }}>
           {LIFE_STAGES.map((stage, idx) => {
             const isActive = stageIndex === idx;
             return (
@@ -337,7 +337,7 @@ export const LifeProtectionBoard: React.FC<LifeProtectionBoardProps> = ({ onActi
       </div>
 
       {/* Feature (d): 3 Clean Action Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', position: 'relative', zIndex: 2 }}>
+      <div className="board-actions-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', position: 'relative', zIndex: 2 }}>
         <a
           href="#enquiry"
           onClick={(e) => handleLinkClick('enquiry', e)}
