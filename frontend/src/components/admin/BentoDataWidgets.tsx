@@ -244,8 +244,8 @@ export interface ServiceConversionTileProps {
 }
 
 export const ServiceConversionTile: React.FC<ServiceConversionTileProps> = ({ services }) => {
-  const items = services && services.length > 0 ? services : [];
-  const hasData = items.some((item) => item.count > 0);
+  const items = Array.isArray(services) && services.length > 0 ? services : [];
+  const hasData = items.some((item) => (item?.count ?? 0) > 0);
 
   return (
     <div
@@ -507,7 +507,8 @@ export const TodayFollowupsTile: React.FC<TodayFollowupsTileProps> = ({
   followups = [],
   totalDueCount,
 }) => {
-  const displayCount = totalDueCount !== undefined ? totalDueCount : followups.length;
+  const safeFollowups = Array.isArray(followups) ? followups : [];
+  const displayCount = totalDueCount !== undefined ? totalDueCount : safeFollowups.length;
 
   return (
     <div
@@ -548,17 +549,20 @@ export const TodayFollowupsTile: React.FC<TodayFollowupsTileProps> = ({
         </Link>
       </div>
 
-      {followups.length === 0 ? (
+      {safeFollowups.length === 0 ? (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, minHeight: '120px', color: '#8A949D', fontSize: '12.5px', textAlign: 'center', padding: '16px' }}>
           No follow-ups due today. You are completely caught up!
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1 }}>
-          {followups.slice(0, 5).map((item) => {
+          {safeFollowups.slice(0, 5).map((item) => {
             const dateObj = new Date(item.due_at);
             const timeStr = !isNaN(dateObj.getTime())
               ? dateObj.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true })
               : 'Today';
+            const rawPhone = String(item.phone ?? '');
+            const cleanDigits = rawPhone.replace(/[^0-9]/g, '');
+            const clientLabel = item.client_name || 'Client';
 
             return (
               <div
@@ -598,29 +602,31 @@ export const TodayFollowupsTile: React.FC<TodayFollowupsTileProps> = ({
                 </div>
 
                 {/* Quick Call / WhatsApp Action Chips */}
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  <a
-                    href={`tel:${item.phone}`}
-                    className="admin-btn-secondary"
-                    style={{ padding: '6px 10px', fontSize: '11px' }}
-                    title={`Call ${item.client_name}`}
-                  >
-                    <AdminIcon name="phone" size={12} />
-                    <span>Call</span>
-                  </a>
+                {cleanDigits && (
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <a
+                      href={`tel:${rawPhone}`}
+                      className="admin-btn-secondary"
+                      style={{ padding: '6px 10px', fontSize: '11px' }}
+                      title={`Call ${clientLabel}`}
+                    >
+                      <AdminIcon name="phone" size={12} />
+                      <span>Call</span>
+                    </a>
 
-                  <a
-                    href={`https://wa.me/${item.phone.replace(/[^0-9]/g, '')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="admin-btn-secondary"
-                    style={{ padding: '6px 10px', fontSize: '11px' }}
-                    title={`WhatsApp ${item.client_name}`}
-                  >
-                    <AdminIcon name="whatsapp" size={12} />
-                    <span>Chat</span>
-                  </a>
-                </div>
+                    <a
+                      href={`https://wa.me/${cleanDigits}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="admin-btn-secondary"
+                      style={{ padding: '6px 10px', fontSize: '11px' }}
+                      title={`WhatsApp ${clientLabel}`}
+                    >
+                      <AdminIcon name="whatsapp" size={12} />
+                      <span>Chat</span>
+                    </a>
+                  </div>
+                )}
               </div>
             );
           })}

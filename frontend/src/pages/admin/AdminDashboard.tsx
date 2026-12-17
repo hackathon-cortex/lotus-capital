@@ -82,32 +82,37 @@ export const AdminDashboard: React.FC = () => {
   }, [metrics?.total_enquiries]);
 
   // Map latest enquiries to frontend table rows with optimistic override support
-  const rawLatest = metrics?.latest_enquiries ?? metrics?.recent_enquiries ?? [];
+  const rawLatest = Array.isArray(metrics?.latest_enquiries)
+    ? metrics.latest_enquiries
+    : Array.isArray(metrics?.recent_enquiries)
+    ? metrics.recent_enquiries
+    : [];
   const enquiries: EnquiryRow[] = rawLatest.map((item: any) => {
-    const id = item.reference_id || `ENQ-${item.id}`;
+    const id = String(item?.reference_id || `ENQ-${item?.id ?? '0'}`);
     const rowStatus: EnquiryRow['status'] = statusOverrides[id] || (
-      item.status === 'contacted' ? 'Contacted' :
-      item.status === 'in_progress' ? 'In Progress' :
-      item.status === 'resolved' ? 'Converted' :
-      item.status === 'closed' ? 'Closed' : 'New'
+      item?.status === 'contacted' ? 'Contacted' :
+      item?.status === 'in_progress' ? 'In Progress' :
+      item?.status === 'resolved' ? 'Converted' :
+      item?.status === 'closed' ? 'Closed' : 'New'
     );
 
-    const sName = item.services?.[0]?.service_slug
-      ? item.services[0].service_slug.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
+    const rawSlug = item?.services?.[0]?.service_slug;
+    const sName = typeof rawSlug === 'string' && rawSlug.length > 0
+      ? rawSlug.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
       : 'Advisory Consult';
 
-    const d = new Date(item.created_at);
+    const d = new Date(item?.created_at);
     const followUpDate = !isNaN(d.getTime())
       ? d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
       : 'Recent';
 
     return {
       id,
-      name: item.name,
-      phone: item.mobile,
+      name: item?.name || 'Client',
+      phone: item?.mobile || '',
       service: sName,
       status: rowStatus,
-      assignee: item.assigned_to ? `Staff #${item.assigned_to}` : 'Unassigned',
+      assignee: item?.assigned_to ? `Staff #${item.assigned_to}` : 'Unassigned',
       followUpDate,
     };
   });
@@ -140,12 +145,12 @@ export const AdminDashboard: React.FC = () => {
   const headlineCount = metrics?.summary?.current_period_count ?? metrics?.total_enquiries ?? 0;
   const changePct = metrics?.summary?.change_pct;
   const pctChangeStr =
-    changePct !== null && changePct !== undefined
+    typeof changePct === 'number' && Number.isFinite(changePct)
       ? `${changePct >= 0 ? '+' : ''}${changePct.toFixed(1)}% vs prev`
       : '— vs prev';
 
-  const monthlyTrend = metrics?.by_month && metrics.by_month.length > 0
-    ? metrics.by_month.map((m) => m.enquiries)
+  const monthlyTrend = Array.isArray(metrics?.by_month) && metrics.by_month.length > 0
+    ? metrics.by_month.map((m) => m?.enquiries ?? 0)
     : [0, headlineCount];
 
   const headlineMonthLabel = range === '30d' ? 'Last 30 Days' : range === '90d' ? 'Last 90 Days' : 'Last 12 Months';
@@ -164,8 +169,11 @@ export const AdminDashboard: React.FC = () => {
   const conversionRate = totalLeads > 0 ? Math.round((convertedCount / totalLeads) * 1000) / 10 : 0;
 
   // Chart data
-  const chartData = metrics?.by_month && metrics.by_month.length > 0
-    ? metrics.by_month.map((m) => ({ month: m.month_label.split(' ')[0], count: m.enquiries }))
+  const chartData = Array.isArray(metrics?.by_month) && metrics.by_month.length > 0
+    ? metrics.by_month.map((m) => ({
+        month: typeof m?.month_label === 'string' && m.month_label ? m.month_label.split(' ')[0] : 'Month',
+        count: m?.enquiries ?? 0,
+      }))
     : [{ month: 'Current', count: 0 }];
 
   const cleanName = user?.name?.trim() || 'Admin User';

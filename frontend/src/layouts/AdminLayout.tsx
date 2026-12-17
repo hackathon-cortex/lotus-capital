@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
 import { AdminShell } from '../components/admin/AdminShell';
+import { AppErrorBoundary } from '../components/common/AppErrorBoundary';
 import { api } from '../api/client';
 
 export const AdminLayout: React.FC = () => {
@@ -24,7 +25,9 @@ export const AdminLayout: React.FC = () => {
 
       {/* Modern Config-Driven Admin Shell with Glass Panel & Backdrop */}
       <AdminShell dueFollowupsCount={dueFollowupsCount}>
-        <Outlet />
+        <AppErrorBoundary scope="admin">
+          <Outlet />
+        </AppErrorBoundary>
       </AdminShell>
     </>
   );

@@ -164,17 +164,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           return;
         }
 
-        // Verify backend health
-        try {
-          const health = await api.public.checkHealth();
-          if (mounted && health && health.status === 'healthy') {
-            setBackendConnected(true);
-          }
-        } catch {
-          // Health check non-critical if offline
-        }
-
-        // Verify existing token with backend /api/v1/auth/me
+        // Verify existing token directly with backend /api/v1/auth/me (single round-trip)
         try {
           const profile = await api.auth.getMe();
           if (mounted && profile) {

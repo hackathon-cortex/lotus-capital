@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AdminDashboard } from '../src/pages/admin/AdminDashboard';
 import { AdminShell } from '../src/components/admin/AdminShell';
+import { AppErrorBoundary } from '../src/components/common/AppErrorBoundary';
 import { MockAuthProvider } from './helpers/TestAuthProvider';
 import { api } from '../src/api/client';
 import { DashboardMetrics, FollowupsCountResponse } from '../src/api/types';
@@ -209,5 +210,68 @@ describe('Admin Dashboard Dynamic Live Data Verification Suite', () => {
       expect(screen.getByText(/SIP Portfolio Allocation/i)).toBeInTheDocument();
       expect(screen.getByText('+100.0% vs prev')).toBeInTheDocument();
     });
+  });
+
+  it('safely renders follow-ups with missing phone numbers without throwing white-screen TypeError', async () => {
+    const partialMetrics = {
+      total_enquiries: 1,
+      new_enquiries: 1,
+      in_progress_enquiries: 0,
+      resolved_enquiries: 0,
+      service_breakdown: [],
+      monthly_trends: [],
+      recent_enquiries: [],
+      by_service: [],
+      by_month: [],
+      latest_enquiries: [],
+      follow_ups_due: [
+        {
+          id: 77,
+          enquiry_id: 201,
+          reference_id: 'LC-ENQ-201',
+          client_name: 'Nisha Patel',
+          phone: undefined as unknown as string,
+          service_slug: 'health-insurance',
+          service_name: 'Health Insurance',
+          due_at: new Date().toISOString(),
+          topic: 'Renewal Call',
+          is_overdue: false,
+        },
+      ],
+    } as unknown as DashboardMetrics;
+
+    vi.spyOn(api.admin, 'getDashboard').mockResolvedValue(partialMetrics);
+    vi.spyOn(api.admin, 'getFollowupsCount').mockResolvedValue({
+      count: 1,
+      due_today: 1,
+      overdue: 0,
+      upcoming: 0,
+    });
+
+    renderDashboard();
+
+    await waitFor(() => {
+      expect(screen.getByText('Nisha Patel')).toBeInTheDocument();
+      expect(screen.getByText(/Renewal Call/i)).toBeInTheDocument();
+    });
+  });
+
+  it('renders AppErrorBoundary fallback instead of a blank white screen when a child throws', () => {
+    const BrokenChild: React.FC = () => {
+      throw new Error('Synthetic dashboard crash');
+    };
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(
+      <AppErrorBoundary scope="admin">
+        <BrokenChild />
+      </AppErrorBoundary>
+    );
+
+    expect(screen.getByTestId('app-error-fallback')).toBeInTheDocument();
+    expect(screen.getByText('Unable to display this view')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reload Page' })).toBeInTheDocument();
+
+    consoleSpy.mockRestore();
   });
 });
