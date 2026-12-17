@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { prefetchRoute } from '../../routes/routePreloaders';
 
 export interface NavLinkButtonProps {
   to?: string;
@@ -48,6 +49,8 @@ export const NavLinkButton: React.FC<NavLinkButtonProps> = ({
     return (
       <Link
         to={to}
+        onPointerEnter={() => prefetchRoute(to)}
+        onFocus={() => prefetchRoute(to)}
         className={combinedClassName}
         style={style}
         aria-current={isActive ? 'page' : undefined}

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { SERVICES_MENU_ITEMS, ServiceMenuItem } from '../../config/navigation';
 import { ServiceNavIcon } from './ServiceNavIcon';
+import { prefetchRoute } from '../../routes/routePreloaders';
 
 export interface NavMegaMenuProps {
   isOpen: boolean;
@@ -181,6 +182,8 @@ export const NavMegaMenu: React.FC<NavMegaMenuProps> = ({
             ref={viewAllRef}
             to="/services"
             onClick={onClose}
+            onPointerEnter={() => prefetchRoute('/services')}
+            onFocus={() => prefetchRoute('/services')}
             className="nav-megamenu-all-link"
           >
             <span>Explore insurance options</span>
@@ -200,6 +203,8 @@ export const NavMegaMenu: React.FC<NavMegaMenuProps> = ({
                 ref={(el) => (itemsRef.current[idx] = el)}
                 to={service.path}
                 onClick={onClose}
+                onPointerEnter={() => prefetchRoute(service.path)}
+                onFocus={() => prefetchRoute(service.path)}
                 className={`nav-megamenu-item ${isServiceActive ? 'is-active' : ''}`}
                 aria-current={isServiceActive ? 'page' : undefined}
               >

@@ -146,7 +146,7 @@ const TeamPlaceCard: React.FC<{ member: ExtendedTeamMember }> = ({ member }) => 
           alt={member.name}
           width={isCofounder ? 340 : 260}
           height={isCofounder ? 350 : 270}
-          loading="eager"
+          loading="lazy"
           decoding="async"
           style={{
             maxWidth: '100%',
@@ -596,7 +596,7 @@ export const AboutUs: React.FC = () => {
             {/* Left Arch Frame */}
             <div>
               <div className="founder-arch-frame">
-                <img src={abhilash.photoPath} alt={abhilash.name} />
+                <img src={abhilash.photoPath} alt={abhilash.name} loading="lazy" decoding="async" />
               </div>
               <div style={{ marginTop: '0.75rem', textAlign: 'center' }}>
                 <strong style={{ display: 'block', fontSize: '0.95rem', color: 'var(--navy-900)' }}>
@@ -774,6 +774,8 @@ export const AboutUs: React.FC = () => {
                   <img
                     src={kajal.photoPath}
                     alt={kajal.name}
+                    loading="lazy"
+                    decoding="async"
                     onError={() => setKajalImgError(true)}
                   />
                 ) : (

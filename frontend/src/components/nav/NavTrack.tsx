@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_ITEMS, NavItemConfig, getActiveNavItem } from '../../config/navigation';
+import { prefetchRoute } from '../../routes/routePreloaders';
 
 export interface NavTrackProps {
   onServicesTriggerHover: (hovering: boolean) => void;
@@ -113,6 +114,9 @@ export const NavTrack: React.FC<NavTrackProps> = ({
 
   // Pointer enter / leave track handlers
   const handleItemPointerEnter = (item: NavItemConfig) => {
+    if (item.path) {
+      prefetchRoute(item.path);
+    }
     // Only apply hover pill on devices supporting hover & fine pointer
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       setHoveredKey(item.id);
@@ -259,6 +263,8 @@ export const NavTrack: React.FC<NavTrackProps> = ({
             >
               <Link
                 to={item.path}
+                onFocus={() => prefetchRoute(item.path)}
+                onTouchStart={() => prefetchRoute(item.path)}
                 className={`nav-link-item nav-link-item--header nav-track__link ${
                   isActive ? 'is-active' : ''
                 }`}

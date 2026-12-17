@@ -1,26 +1,33 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { RouteTable, RoutePageComponents } from './RouteTable';
+import { PUBLIC_ROUTE_IMPORTERS, scheduleCoreRoutePrefetch } from './routePreloaders';
 
 /**
  * Code-split route entry for production browser runtime (`App.tsx`).
  * Route definitions live once in `RouteTable.tsx`; each public page loads in its own chunk.
  */
 const LAZY_PAGES: RoutePageComponents = {
-  Home: React.lazy(() => import('../pages/public/Home').then((m) => ({ default: m.Home }))),
-  AboutUs: React.lazy(() => import('../pages/public/AboutUs').then((m) => ({ default: m.AboutUs }))),
-  Services: React.lazy(() => import('../pages/public/Services').then((m) => ({ default: m.Services }))),
-  GeneralInsurance: React.lazy(() => import('../pages/public/GeneralInsurance').then((m) => ({ default: m.GeneralInsurance }))),
-  LifeInsurance: React.lazy(() => import('../pages/public/LifeInsurance').then((m) => ({ default: m.LifeInsurance }))),
-  HealthInsurance: React.lazy(() => import('../pages/public/HealthInsurance').then((m) => ({ default: m.HealthInsurance }))),
-  RohiniCashlessEmpanelment: React.lazy(() => import('../pages/public/RohiniCashlessEmpanelment').then((m) => ({ default: m.RohiniCashlessEmpanelment }))),
-  MutualFunds: React.lazy(() => import('../pages/public/MutualFunds').then((m) => ({ default: m.MutualFunds }))),
-  Equity: React.lazy(() => import('../pages/public/Equity').then((m) => ({ default: m.Equity }))),
-  OtherSolutions: React.lazy(() => import('../pages/public/OtherSolutions').then((m) => ({ default: m.OtherSolutions }))),
-  Insights: React.lazy(() => import('../pages/public/Insights').then((m) => ({ default: m.Insights }))),
-  InsightArticle: React.lazy(() => import('../pages/public/InsightArticle').then((m) => ({ default: m.InsightArticle }))),
-  EnquiryThankYou: React.lazy(() => import('../pages/public/EnquiryThankYou').then((m) => ({ default: m.EnquiryThankYou }))),
-  LegalPage: React.lazy(() => import('../pages/public/LegalPage').then((m) => ({ default: m.LegalPage }))),
-  NotFound: React.lazy(() => import('../pages/public/NotFound').then((m) => ({ default: m.NotFound }))),
+  Home: React.lazy(PUBLIC_ROUTE_IMPORTERS.Home),
+  AboutUs: React.lazy(PUBLIC_ROUTE_IMPORTERS.AboutUs),
+  Services: React.lazy(PUBLIC_ROUTE_IMPORTERS.Services),
+  GeneralInsurance: React.lazy(PUBLIC_ROUTE_IMPORTERS.GeneralInsurance),
+  LifeInsurance: React.lazy(PUBLIC_ROUTE_IMPORTERS.LifeInsurance),
+  HealthInsurance: React.lazy(PUBLIC_ROUTE_IMPORTERS.HealthInsurance),
+  RohiniCashlessEmpanelment: React.lazy(PUBLIC_ROUTE_IMPORTERS.RohiniCashlessEmpanelment),
+  MutualFunds: React.lazy(PUBLIC_ROUTE_IMPORTERS.MutualFunds),
+  Equity: React.lazy(PUBLIC_ROUTE_IMPORTERS.Equity),
+  OtherSolutions: React.lazy(PUBLIC_ROUTE_IMPORTERS.OtherSolutions),
+  Insights: React.lazy(PUBLIC_ROUTE_IMPORTERS.Insights),
+  InsightArticle: React.lazy(PUBLIC_ROUTE_IMPORTERS.InsightArticle),
+  EnquiryThankYou: React.lazy(PUBLIC_ROUTE_IMPORTERS.EnquiryThankYou),
+  LegalPage: React.lazy(PUBLIC_ROUTE_IMPORTERS.LegalPage),
+  NotFound: React.lazy(PUBLIC_ROUTE_IMPORTERS.NotFound),
 };
 
-export const AppRoutesLazy: React.FC = () => <RouteTable pages={LAZY_PAGES} />;
+export const AppRoutesLazy: React.FC = () => {
+  useEffect(() => {
+    scheduleCoreRoutePrefetch();
+  }, []);
+
+  return <RouteTable pages={LAZY_PAGES} />;
+};

@@ -16,7 +16,7 @@ import { SipIllustrationBoard } from '../../components/investments/SipIllustrati
 import { HomeHowWeWork } from '../../components/home/HomeHowWeWork';
 import { useHeaderStyle } from '../../utils/headerStyle';
 import { SectorHeaderBackground, getHeaderImageEntry } from '../../components/common/SectorHeader';
-import ownerPhoto from '../../assets/Owner.png';
+import ownerPhoto from '../../assets/Owner.webp';
 
 export const Home: React.FC = () => {
   const { currentStyle } = useHeaderStyle(undefined, 'home');
@@ -215,7 +215,7 @@ export const Home: React.FC = () => {
                 <img
                   src={ownerPhoto}
                   alt="Abhilash Dineshchandra Chudasama — Founder / Principal Consultant"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   width={420}
                   height={480}

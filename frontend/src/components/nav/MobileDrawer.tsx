@@ -5,6 +5,7 @@ import { NAV_ITEMS, SERVICES_MENU_ITEMS, ServiceMenuItem, getActiveNavItem } fro
 import { LotusLogo } from '../common/LotusLogo';
 import { BrandLogo } from '../common/BrandLogo';
 import { ServiceNavIcon } from './ServiceNavIcon';
+import { prefetchRoute } from '../../routes/routePreloaders';
 
 export interface MobileDrawerProps {
   isOpen: boolean;
@@ -190,6 +191,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                       <Link
                         to="/services"
                         onClick={onClose}
+                        onTouchStart={() => prefetchRoute('/services')}
+                        onFocus={() => prefetchRoute('/services')}
                         className={`mobile-drawer-sublink ${location.pathname === '/services' ? 'is-active' : ''}`}
                       >
                         <div className="mobile-drawer-sublink-icon">
@@ -210,6 +213,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                             key={service.slug}
                             to={service.path}
                             onClick={onClose}
+                            onTouchStart={() => prefetchRoute(service.path)}
+                            onFocus={() => prefetchRoute(service.path)}
                             className={`mobile-drawer-sublink ${isServiceActive ? 'is-active' : ''}`}
                             aria-current={isServiceActive ? 'page' : undefined}
                           >
@@ -268,6 +273,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                 <Link
                   to={item.path}
                   onClick={onClose}
+                  onTouchStart={() => prefetchRoute(item.path)}
+                  onFocus={() => prefetchRoute(item.path)}
                   className={`mobile-drawer-link ${isActive ? 'is-active' : ''}`}
                   aria-current={location.pathname === item.path ? 'page' : undefined}
                 >

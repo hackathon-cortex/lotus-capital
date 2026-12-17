@@ -53,23 +53,33 @@ export function useScrollReveal(routeKey?: string) {
       });
     };
 
+    let rafId: number | null = null;
+    const scheduleObservePending = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        observePending();
+      });
+    };
+
     observePending();
 
     let mutObserver: MutationObserver | null = null;
     if (typeof MutationObserver !== 'undefined') {
-      mutObserver = new MutationObserver(() => {
-        observePending();
-      });
+      mutObserver = new MutationObserver(scheduleObservePending);
       mutObserver.observe(document.body, { childList: true, subtree: true });
     }
 
     // Re-check after scroll events in case rapid scrolling or tall sections skipped threshold
-    window.addEventListener('scroll', observePending, { passive: true });
+    window.addEventListener('scroll', scheduleObservePending, { passive: true });
 
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       observer.disconnect();
       mutObserver?.disconnect();
-      window.removeEventListener('scroll', observePending);
+      window.removeEventListener('scroll', scheduleObservePending);
     };
   }, [routeKey]);
 }
