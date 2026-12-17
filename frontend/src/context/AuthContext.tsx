@@ -12,16 +12,26 @@ export interface AuthUser {
   permissions: string[];
 }
 
-export type MockUser = AuthUser;
-
 export interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   backendConnected: boolean;
   token: string | null;
-  login: (email: string, passwordOrRole?: string, role?: UserRole) => Promise<{ success: boolean; error?: string; mfa_required?: boolean; mfa_token?: string }>;
-  validateMfa: (mfaToken: string, code: string) => Promise<{ success: boolean; error?: string }>;
+  login: (
+    email: string,
+    password: string
+  ) => Promise<{
+    success: boolean;
+    error?: string;
+    retryAfterSeconds?: number;
+    mfa_required?: boolean;
+    mfa_token?: string;
+  }>;
+  validateMfa: (
+    mfaToken: string,
+    code: string
+  ) => Promise<{ success: boolean; error?: string; retryAfterSeconds?: number }>;
   logout: () => void;
   hasRole: (requiredRole: UserRole) => boolean;
   changePassword: (oldPass: string, newPass: string) => Promise<{ success: boolean; error?: string }>;
@@ -106,6 +116,17 @@ export function cleanAuthErrorMessage(err: any, defaultFallback = 'Authenticatio
   }
 
   return rawMsg;
+}
+
+function extractRetryAfterSeconds(err: any): number | undefined {
+  const raw = err?.details?.retry_after_seconds;
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
+    return Math.ceil(raw);
+  }
+  if (err?.status === 429) {
+    return 900;
+  }
+  return undefined;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -204,15 +225,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const login = async (
     email: string,
-    passwordOrRole?: string,
-    _role?: UserRole
-  ): Promise<{ success: boolean; error?: string; mfa_required?: boolean; mfa_token?: string }> => {
-    if (!passwordOrRole || passwordOrRole.length < 6) {
+    password: string
+  ): Promise<{
+    success: boolean;
+    error?: string;
+    retryAfterSeconds?: number;
+    mfa_required?: boolean;
+    mfa_token?: string;
+  }> => {
+    if (!password || password.length < 6) {
       return { success: false, error: 'Password must be at least 6 characters.' };
     }
 
     try {
-      const tokenRes = await api.auth.login(email, passwordOrRole);
+      const tokenRes = await api.auth.login(email, password);
       if (tokenRes.mfa_required) {
         return {
           success: false,
@@ -231,11 +257,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       return {
         success: false,
         error: cleanAuthErrorMessage(err, 'Invalid email or password. Please verify credentials.'),
+        retryAfterSeconds: extractRetryAfterSeconds(err),
       };
     }
   };
 
-  const validateMfa = async (mfaToken: string, code: string): Promise<{ success: boolean; error?: string }> => {
+  const validateMfa = async (
+    mfaToken: string,
+    code: string
+  ): Promise<{ success: boolean; error?: string; retryAfterSeconds?: number }> => {
     if (!mfaToken || !mfaToken.trim()) {
       return { success: false, error: 'MFA verification required. Please log in again.' };
     }
@@ -255,6 +285,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       return {
         success: false,
         error: cleanAuthErrorMessage(err, 'Invalid MFA verification code.'),
+        retryAfterSeconds: extractRetryAfterSeconds(err),
       };
     }
   };

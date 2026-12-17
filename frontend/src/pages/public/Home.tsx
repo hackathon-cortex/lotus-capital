@@ -8,9 +8,8 @@ import partnersData from '@content/data/partners.json';
 import faqsData from '@content/data/faqs.json';
 import registrationsData from '@content/data/registrations.json';
 import contactData from '@content/data/contact.json';
-import { useStatistics } from '../../hooks/useStatistics';
 import { EnquiryForm } from '../../components/enquiry/EnquiryForm';
-import { useCountUp, useScrollProgress } from '../../motion';
+import { useScrollProgress } from '../../motion';
 import { LotusLogo } from '../../components/common/LotusLogo';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { SipIllustrationBoard } from '../../components/investments/SipIllustrationBoard';
@@ -31,12 +30,6 @@ export const Home: React.FC = () => {
   const mfProgress = useScrollProgress(mfBoardRef);
   const equityProgress = useScrollProgress(equityBoardRef);
 
-  // Statistics from single source of truth
-  const { stats: mainStats } = useStatistics([
-    'clients_serviced',
-    'insurance_policies_total',
-  ]);
-
   useEffect(() => {
     if (window.location.hash) {
       const id = window.location.hash.replace('#', '');
@@ -53,9 +46,6 @@ export const Home: React.FC = () => {
 
   // Insurance Highlights active tab
   const [activeInsuranceTab, setActiveInsuranceTab] = useState<'health' | 'life' | 'general'>('health');
-
-  // Trust band count-up
-  const trustCount = useCountUp(2500, 1600);
 
   // Religare AP registrations
   const nseReg = registrationsData.find((r) => r.id === 'religare_ap_nse');
@@ -207,127 +197,6 @@ export const Home: React.FC = () => {
       </section>
 
       {/* =========================================================
-          STAT CARD OVERLAPPING HERO BOTTOM EDGE (ONE ROW OF FOUR CHIPS)
-         ========================================================= */}
-      <div
-        className="container"
-        id="overview-strip"
-        style={{ position: 'relative', zIndex: 10, marginTop: '-54px', marginBottom: '3.5rem' }}
-      >
-        <div
-          className="card"
-          style={{
-            backgroundColor: 'var(--white)',
-            borderRadius: '28px',
-            padding: '2.25rem 2.5rem',
-            boxShadow: 'var(--shadow-soft)',
-            border: '1px solid var(--silver-300)',
-          }}
-          data-reveal
-        >
-          {/* Row of verified stat chips (symmetric layout) */}
-          <div
-            className="grid grid-cols-2"
-            style={{
-              gap: '1.75rem',
-              textAlign: 'center',
-              alignItems: 'center',
-              justifyContent: 'center',
-              maxWidth: '720px',
-              margin: '0 auto',
-            }}
-          >
-            {mainStats.map((stat) => (
-              <div
-                key={stat.id}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '0.5rem 1rem',
-                }}
-              >
-                <div
-                  data-numeral="true"
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontWeight: 700,
-                    fontSize: 'clamp(2rem, 3vw, 2.5rem)',
-                    color: 'var(--navy-900)',
-                    lineHeight: 1.15,
-                    whiteSpace: 'nowrap',
-                    writingMode: 'horizontal-tb',
-                    fontVariantNumeric: 'tabular-nums',
-                    flexShrink: 0,
-                    minWidth: 'max-content',
-                  }}
-                >
-                  {stat.value}
-                </div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--ink)', marginTop: '0.4rem' }}>
-                  {stat.label}
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
-                  {stat.asOfText}
-                </div>
-                {stat.isUnverified && (
-                  <span
-                    data-testid="badge-unverified"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      fontSize: '0.72rem',
-                      color: 'var(--warning)',
-                      marginTop: '0.35rem',
-                      cursor: 'help',
-                    }}
-                    title="Figure pending formal client re-verification"
-                  >
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--warning)' }} />
-                    as of [date to be confirmed]
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Scroll Cue Visible Below the Card */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            marginTop: '2rem',
-            cursor: 'pointer',
-          }}
-          onClick={() => {
-            document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label="Scroll to About section"
-        >
-          <span style={{ fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 600 }}>
-            Explore Lotus Capital
-          </span>
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--navy-700)"
-            strokeWidth="2"
-            style={{ marginTop: '0.25rem', animation: 'heroScrollCue 2s infinite' }}
-          >
-            <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
-          </svg>
-        </div>
-      </div>
-
-      {/* =========================================================
           2. ABOUT / FOUNDER SPLIT (Screenshot 2: FINRE Template)
          ========================================================= */}
       <section className="section-padding stacked-section" id="about" data-tone="light" data-reveal style={{ backgroundColor: 'var(--white)' }}>
@@ -371,49 +240,12 @@ export const Home: React.FC = () => {
                 Financial Decisions Deserve Clear Conversations
               </h2>
 
-              <p style={{ fontSize: '1.05rem', color: 'var(--ink)', lineHeight: '1.7', marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '1.05rem', color: 'var(--ink)', lineHeight: '1.7', marginBottom: '2rem' }}>
                 Lotus Capital is a financial services business based in Godhra, Gujarat, led by{' '}
                 <strong>Abhilash Dineshchandra Chudasama</strong> alongside <strong>Kajal Abhilash Chudasama</strong>. We help
                 individuals and families understand and access insurance, mutual funds, equity and related services, and we stay in
                 touch after the first conversation. Our approach is to explain options, costs and risks clearly before proceeding.
               </p>
-
-              {/* 3 Pill Stat Chips with soft shadow */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '2rem' }}>
-                <div
-                  style={{
-                    backgroundColor: 'var(--silver-100)',
-                    border: '1px solid var(--silver-300)',
-                    padding: '0.45rem 1rem',
-                    borderRadius: 'var(--radius-pill)',
-                    fontSize: '0.84rem',
-                    boxShadow: 'var(--shadow-soft)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                  }}
-                >
-                  <strong style={{ color: 'var(--navy-900)' }}>2,500+</strong>
-                  <span style={{ color: 'var(--muted)' }}>Clients Serviced</span>
-                </div>
-
-                <div
-                  style={{
-                    backgroundColor: 'var(--silver-100)',
-                    border: '1px solid var(--silver-300)',
-                    padding: '0.45rem 1rem',
-                    borderRadius: 'var(--radius-pill)',
-                    fontSize: '0.84rem',
-                    boxShadow: 'var(--shadow-soft)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                  }}
-                >
-                  <strong style={{ color: 'var(--navy-900)' }}>570+</strong>
-                  <span style={{ color: 'var(--muted)' }}>Insurance Policies</span>
-                </div>
-              </div>
 
               {/* Four Value Tiles: radius 20px, soft shadow, icon in 44px tinted circle that fills navy on hover */}
               <div className="grid grid-cols-1 grid-cols-md-2" style={{ gap: '1.25rem', marginBottom: '2rem' }}>
@@ -648,9 +480,6 @@ export const Home: React.FC = () => {
                   >
                     🚗
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--navy-800)', fontWeight: 600, backgroundColor: 'var(--white)', padding: '0.25rem 0.65rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--silver-300)' }}>
-                    140+ Motor Policies
-                  </span>
                 </div>
                 <h3 style={{ fontSize: '1.15rem', color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
                   Motor & Property Cover
@@ -693,9 +522,6 @@ export const Home: React.FC = () => {
                   >
                     🛡️
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--navy-800)', fontWeight: 600, backgroundColor: 'var(--white)', padding: '0.25rem 0.65rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--silver-300)' }}>
-                    180+ Policies
-                  </span>
                 </div>
                 <h3 style={{ fontSize: '1.15rem', color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
                   Term & Savings Protection
@@ -738,9 +564,6 @@ export const Home: React.FC = () => {
                   >
                     🏥
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--navy-800)', fontWeight: 600, backgroundColor: 'var(--white)', padding: '0.25rem 0.65rem', borderRadius: 'var(--radius-pill)', border: '1px solid var(--silver-300)' }}>
-                    250+ Policies
-                  </span>
                 </div>
                 <h3 style={{ fontSize: '1.15rem', color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
                   Family & Senior Health Cover
@@ -1295,8 +1118,8 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="container" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
-          {/* Animated Arc & Headline */}
-          <div style={{ position: 'relative', display: 'inline-block', padding: '1rem 2rem' }}>
+          {/* Headline */}
+          <div style={{ position: 'relative', display: 'inline-block', padding: '1rem 2rem', marginBottom: '2.5rem' }}>
             <span className="eyebrow" style={{ color: 'var(--silver-300)', display: 'block', marginBottom: '0.5rem' }}>
               STABILITY & TRUST
             </span>
@@ -1309,52 +1132,11 @@ export const Home: React.FC = () => {
                 margin: 0,
               }}
             >
-              Trusted by <span style={{ color: 'var(--white)' }}>{trustCount.toLocaleString('en-IN')}+</span> clients
+              Personalised Wealth &amp; Protection Guidance
             </h2>
             <p style={{ color: 'var(--silver-300)', fontSize: '1.05rem', marginTop: '0.75rem' }}>
-              Across Godhra and Gujarat since our founding
+              Serving families across Godhra and Gujarat since 2006
             </p>
-          </div>
-
-          {/* Orbiting / Floating Stat Pills */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-              gap: '1.25rem',
-              margin: '2.5rem 0 3.5rem',
-            }}
-          >
-            <div
-              className="orbiting-pill-2"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(215, 217, 220, 0.2)',
-                borderRadius: 'var(--radius-pill)',
-                padding: '0.55rem 1.4rem',
-                fontSize: '0.9rem',
-                color: 'var(--white)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
-              }}
-            >
-              <strong>2,500+</strong> Clients Serviced
-            </div>
-
-            <div
-              className="orbiting-pill-3"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(215, 217, 220, 0.2)',
-                borderRadius: 'var(--radius-pill)',
-                padding: '0.55rem 1.4rem',
-                fontSize: '0.9rem',
-                color: 'var(--white)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
-              }}
-            >
-              <strong>570+</strong> Insurance Policies Serviced
-            </div>
           </div>
 
           {/* Dev-Only Floating Testimonial Placeholders (Strictly consent-gated & labeled) */}

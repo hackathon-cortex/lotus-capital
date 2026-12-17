@@ -3,6 +3,16 @@ from sqlalchemy import select, and_
 from sqlalchemy.orm import Session
 from app.models.statistic import Statistic
 
+REMOVED_STATISTIC_KEYS = (
+    "clients_serviced",
+    "health_policies",
+    "life_policies",
+    "motor_policies",
+    "insurance_policies_total",
+    "mf_folios",
+    "demat_accounts",
+)
+
 
 class StatisticsRepository:
     def __init__(self, db: Session):
@@ -12,13 +22,14 @@ class StatisticsRepository:
         """
         Public compliant statistics retrieval:
         Tier A ONLY, approval_status == 'approved', and as_of_date is not null.
-        Tier B and Tier C are strictly prohibited from this query.
+        Tier B, Tier C, and retired/removed statistics are strictly prohibited.
         """
         query = select(Statistic).where(
             and_(
                 Statistic.tier == "Tier A",
                 Statistic.approval_status == "approved",
                 Statistic.as_of_date.is_not(None),
+                Statistic.statistic_key.not_in(REMOVED_STATISTIC_KEYS),
             )
         ).order_by(Statistic.id.asc())
         return list(self.db.execute(query).scalars().all())

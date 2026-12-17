@@ -146,7 +146,7 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
   });
 
   describe('Change 7: Team & Co-Founders Section on About Us', () => {
-    it('verifies all 6 team webp images exist in public/images/team with non-zero size', async () => {
+    it('verifies all 7 team webp images exist in public/images/team with non-zero size', async () => {
       const fs = await import('fs');
       const path = await import('path');
       const teamImages = [
@@ -156,6 +156,7 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
         'Bharat Kapadia.webp',
         'Monan.webp',
         'Nishant Nair.webp',
+        'Hemangini Shah.webp',
       ];
       teamImages.forEach((img) => {
         const filePath = path.resolve(__dirname, '../public/images/team', img);
@@ -165,7 +166,7 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
       });
     });
 
-    it('verifies EXTENDED_TEAM_MEMBERS in AboutUs contains all 6 members with exact credentials', async () => {
+    it('verifies EXTENDED_TEAM_MEMBERS in AboutUs contains all 7 members with exact credentials', async () => {
       const fs = await import('fs');
       const path = await import('path');
       const aboutUsCode = fs.readFileSync(path.resolve(__dirname, '../src/pages/public/AboutUs.tsx'), 'utf-8');
@@ -190,6 +191,9 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
 
       expect(aboutUsCode).toContain('Mr Nishant Nair');
       expect(aboutUsCode).toContain('Associate, Health Insurance, Godhra');
+
+      expect(aboutUsCode).toContain('Hemangini Shah');
+      expect(aboutUsCode).toContain('Associate, Halol, Panchmahal');
 
       expect(aboutUsCode).toContain('team-member-card--cofounder');
       expect(aboutUsCode).toContain('team-member-card--associate');
@@ -233,6 +237,42 @@ describe('Round 6 Architectural, Content, and Regulatory Compliance Verification
       expect(authCode).not.toContain("useState('LotusAdmin@2026')");
       expect(authCode).not.toContain("Don't have an admin account?");
       expect(authCode).not.toContain('Create one now');
+    });
+  });
+
+  describe('Change 10: Complete Removal of Policy Counts & Clients Served Metrics', () => {
+    it('ensures statistics.json drops clients_serviced and all policy count entries', () => {
+      const ids = (statsData as any[]).map((s) => s.id);
+      expect(ids).not.toContain('clients_serviced');
+      expect(ids).not.toContain('health_policies');
+      expect(ids).not.toContain('life_policies');
+      expect(ids).not.toContain('motor_policies');
+      expect(ids).not.toContain('insurance_policies_total');
+    });
+
+    it('ensures public pages and insurance/service boards contain no policy count or client count figures', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const files = [
+        '../src/pages/public/Home.tsx',
+        '../src/pages/public/AboutUs.tsx',
+        '../src/pages/public/Services.tsx',
+        '../src/components/insurance/HealthCareBoard.tsx',
+        '../src/components/insurance/LifeProtectionBoard.tsx',
+        '../src/components/insurance/ServiceHero.tsx',
+        '../src/components/services/ServicesLineupBoard.tsx',
+        '../src/components/services/ServicesStackedDeck.tsx',
+      ];
+      files.forEach((rel) => {
+        const content = fs.readFileSync(path.resolve(__dirname, rel), 'utf-8');
+        expect(content, `${rel} must not contain 2,500+ / 2500+`).not.toMatch(/2,?500\+/);
+        expect(content, `${rel} must not contain 570+`).not.toContain('570+');
+        expect(content, `${rel} must not contain 250+`).not.toContain('250+');
+        expect(content, `${rel} must not contain 180+`).not.toContain('180+');
+        expect(content, `${rel} must not contain 140+`).not.toContain('140+');
+        expect(content, `${rel} must not reference clients_serviced`).not.toContain('clients_serviced');
+        expect(content, `${rel} must not reference insurance_policies_total`).not.toContain('insurance_policies_total');
+      });
     });
   });
 });

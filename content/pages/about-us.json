@@ -14,7 +14,7 @@
       "id": "stats",
       "type": "statStrip",
       "title": "Lotus Capital in Numbers",
-      "statIds": ["clients_serviced", "insurance_policies_total"]
+      "statIds": []
     },
     {
       "id": "leadership",

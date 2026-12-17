@@ -18,8 +18,8 @@
       "id": "trust-strip",
       "type": "statStrip",
       "title": "Verified Figures",
-      "statIds": ["clients_serviced", "insurance_policies_total"],
-      "secondaryStatIds": ["insurance_policies_total"],
+      "statIds": [],
+      "secondaryStatIds": [],
       "footnote": "Figures as of date confirmed by Lotus Capital records."
     },
     {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '../../context/MockAuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader';
 import { AdminIcon } from '../../components/admin/AdminIcons';
 import { AdminToast } from '../../components/admin/AdminToast';
@@ -13,7 +13,7 @@ export const AdminAccount: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  const cleanName = user?.name ? user.name.replace(/\s*\(mock\s*admin\)/i, '').trim() : 'Abhilash Chudasama';
+  const cleanName = user?.name?.trim() || 'Admin User';
   const roleDisplay = user?.role ? user.role.toUpperCase() : 'ADMIN';
   const initials = cleanName
     .split(' ')

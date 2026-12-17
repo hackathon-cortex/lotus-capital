@@ -24,6 +24,7 @@ from app.core.security import (
     create_password_reset_token,
     verify_password_reset_token,
     is_login_rate_limited,
+    get_login_lockout_remaining_seconds,
     record_failed_login,
     clear_failed_logins,
     simulate_password_hash_timing,
@@ -80,21 +81,60 @@ class AuthService:
         )
         return created
 
+    def _as_utc(self, dt: Optional[datetime]) -> Optional[datetime]:
+        if dt is None:
+            return None
+        return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+
+    def _record_failed_attempt_and_maybe_lock(
+        self,
+        user: User,
+        norm_email: str,
+        ip_address: Optional[str],
+        now: datetime,
+        audit_action: str,
+        reason: str,
+    ) -> None:
+        user.failed_login_attempts = getattr(user, "failed_login_attempts", 0) + 1
+        is_locked = user.failed_login_attempts >= 5
+        if is_locked:
+            user.locked_until = now + timedelta(minutes=15)
+        self.user_repo.update(user)
+        record_failed_login(ip_address, norm_email)
+        AuditService.log_action(
+            db=self.db,
+            action="LOGIN_LOCKED" if is_locked and audit_action == "LOGIN_FAILED" else audit_action,
+            entity_type="user",
+            entity_id=norm_email if audit_action == "LOGIN_FAILED" else str(user.id),
+            user_id=user.id,
+            metadata={"reason": reason, "failed_count": user.failed_login_attempts},
+            ip_address=ip_address,
+        )
+        if is_locked:
+            raise RateLimitException(
+                "Too many failed login attempts. Account locked for 15 minutes.",
+                retry_after_seconds=900,
+            )
+
     def authenticate_user(self, credentials: LoginRequest, ip_address: Optional[str] = None) -> TokenResponse:
         now = datetime.now(timezone.utc)
         norm_email = credentials.email.strip().lower()
 
         # 1. Rate limiting check (per-IP and per-account)
         if is_login_rate_limited(ip_address, norm_email):
+            remaining = get_login_lockout_remaining_seconds(ip_address, norm_email) or 900
             AuditService.log_action(
                 db=self.db,
                 action="LOGIN_RATE_LIMITED",
                 entity_type="user",
                 entity_id=norm_email,
-                metadata={"reason": "Maximum failed login attempts exceeded"},
+                metadata={"reason": "Maximum failed login attempts exceeded", "retry_after_seconds": remaining},
                 ip_address=ip_address,
             )
-            raise RateLimitException("Too many failed login attempts. Please wait 15 minutes before trying again.")
+            raise RateLimitException(
+                "Too many failed login attempts. Please wait before trying again.",
+                retry_after_seconds=remaining,
+            )
 
         user = self.user_repo.get_by_email(norm_email)
 
@@ -110,27 +150,36 @@ class AuthService:
                 metadata={"reason": "Invalid credentials (user not found)"},
                 ip_address=ip_address,
             )
+            if is_login_rate_limited(ip_address, norm_email):
+                remaining = get_login_lockout_remaining_seconds(ip_address, norm_email) or 900
+                raise RateLimitException(
+                    "Too many failed login attempts. Please wait before trying again.",
+                    retry_after_seconds=remaining,
+                )
             raise UnauthorizedException("Invalid email or password.")
 
-        # 3. Check temporary account lockout
-        if user.locked_until and user.locked_until > now:
-            raise RateLimitException("Account is temporarily locked due to excessive failed attempts. Try again later.")
+        # 3. Check temporary account lockout (or clear if expired)
+        locked_until = self._as_utc(user.locked_until)
+        if locked_until and locked_until > now:
+            remaining = max(1, int((locked_until - now).total_seconds() + 0.999))
+            raise RateLimitException(
+                "Account is temporarily locked due to excessive failed attempts. Try again later.",
+                retry_after_seconds=remaining,
+            )
+        if locked_until and locked_until <= now:
+            user.failed_login_attempts = 0
+            user.locked_until = None
+            self.user_repo.update(user)
 
         # 4. Verify password
         if not verify_password(credentials.password, user.password_hash):
-            user.failed_login_attempts = getattr(user, "failed_login_attempts", 0) + 1
-            if user.failed_login_attempts >= 5:
-                user.locked_until = now + timedelta(minutes=15)
-            self.user_repo.update(user)
-            record_failed_login(ip_address, norm_email)
-            AuditService.log_action(
-                db=self.db,
-                action="LOGIN_FAILED",
-                entity_type="user",
-                entity_id=norm_email,
-                user_id=user.id,
-                metadata={"reason": "Invalid password", "failed_count": user.failed_login_attempts},
+            self._record_failed_attempt_and_maybe_lock(
+                user=user,
+                norm_email=norm_email,
                 ip_address=ip_address,
+                now=now,
+                audit_action="LOGIN_FAILED",
+                reason="Invalid password",
             )
             raise UnauthorizedException("Invalid email or password.")
 
@@ -160,14 +209,13 @@ class AuthService:
                         self.user_repo.update(user)
 
                 if not totp_valid and not rec_valid:
-                    record_failed_login(ip_address, norm_email)
-                    AuditService.log_action(
-                        db=self.db,
-                        action="MFA_FAILED",
-                        entity_type="user",
-                        entity_id=str(user.id),
-                        user_id=user.id,
+                    self._record_failed_attempt_and_maybe_lock(
+                        user=user,
+                        norm_email=norm_email,
                         ip_address=ip_address,
+                        now=now,
+                        audit_action="MFA_FAILED",
+                        reason="Invalid two-factor authentication code",
                     )
                     raise UnauthorizedException("Invalid two-factor authentication code.")
             else:
@@ -232,6 +280,22 @@ class AuthService:
         if not user or not user.is_active:
             raise UnauthorizedException("Account not found or inactive.")
 
+        now = datetime.now(timezone.utc)
+        locked_until = self._as_utc(user.locked_until)
+        if locked_until and locked_until > now:
+            remaining = max(1, int((locked_until - now).total_seconds() + 0.999))
+            raise RateLimitException(
+                "Account is temporarily locked due to excessive failed attempts. Try again later.",
+                retry_after_seconds=remaining,
+            )
+
+        if is_login_rate_limited(ip_address, user.email):
+            remaining = get_login_lockout_remaining_seconds(ip_address, user.email) or 900
+            raise RateLimitException(
+                "Too many failed authentication attempts. Please wait before trying again.",
+                retry_after_seconds=remaining,
+            )
+
         clean_code = code.strip()
         totp_valid = verify_totp(user.mfa_secret, clean_code)
         rec_valid = False
@@ -242,17 +306,25 @@ class AuthService:
                 self.user_repo.update(user)
 
         if not totp_valid and not rec_valid:
-            AuditService.log_action(
-                db=self.db,
-                action="MFA_FAILED",
-                entity_type="user",
-                entity_id=str(user.id),
-                user_id=user.id,
-                ip_address=ip_address,
-            )
+            try:
+                self._record_failed_attempt_and_maybe_lock(
+                    user=user,
+                    norm_email=user.email,
+                    ip_address=ip_address,
+                    now=now,
+                    audit_action="MFA_FAILED",
+                    reason="Invalid two-factor authentication code",
+                )
+            except RateLimitException:
+                revoke_token(clean_token)
+                raise
             raise UnauthorizedException("Invalid two-factor authentication code.")
 
-        # Invalidate the MFA challenge token
+        # Invalidate the MFA challenge token and clear lockout state
+        revoke_token(clean_token)
+        user.failed_login_attempts = 0
+        user.locked_until = None
+        clear_failed_logins(ip_address, user.email)
         revoke_token(clean_token)
 
         # Success - issue tokens

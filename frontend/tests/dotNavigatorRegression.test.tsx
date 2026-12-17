@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { AppRoutes } from '../src/routes/AppRoutes';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 import { ContactDrawerProvider } from '../src/context/ContactDrawerContext';
 
 function renderAt(route: string) {
@@ -78,7 +78,6 @@ describe('DotNavigator Site-Wide Removal & Regression Protection', () => {
     const { container } = renderAt('/');
     const expectedIds = [
       'hero',
-      'overview-strip',
       'about',
       'services',
       'mutual-funds',
@@ -94,6 +93,7 @@ describe('DotNavigator Site-Wide Removal & Regression Protection', () => {
     expectedIds.forEach((id) => {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
     });
+    expect(container.querySelector('#overview-strip')).toBeNull();
   });
 
   it('preserves section IDs and anchors on Mutual Funds', () => {

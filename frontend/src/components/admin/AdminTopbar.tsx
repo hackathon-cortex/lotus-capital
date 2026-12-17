@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminIcon } from './AdminIcons';
 import { AdminCommandPalette } from './AdminCommandPalette';
-import { useAuth } from '../../context/MockAuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { api } from '../../api/client';
 
 export interface AdminTopbarProps {
@@ -63,7 +63,7 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const cleanName = user?.name ? user.name.replace(/\s*\(mock\s*admin\)/i, '').trim() : 'Abhilash Chudasama';
+  const cleanName = user?.name?.trim() || 'Admin User';
   const initials = cleanName
     .split(' ')
     .filter(Boolean)

@@ -1,7 +1,6 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useCountUp } from '../../hooks/useCountUp';
 import { LotusLogo } from '../common/LotusLogo';
 
 interface HouseholdStop {
@@ -76,7 +75,6 @@ export interface HealthCareBoardProps {
 }
 
 export const HealthCareBoard: React.FC<HealthCareBoardProps> = ({ onActionClick }) => {
-  const animatedPolicies = useCountUp(250, 1600);
   const [selectedType, setSelectedType] = useState(() => {
     if (typeof window !== 'undefined') {
       const p = new URLSearchParams(window.location.search).get('policyType');
@@ -155,31 +153,28 @@ export const HealthCareBoard: React.FC<HealthCareBoardProps> = ({ onActionClick 
         }}
       />
 
-      {/* Top Header Row: Stat Count-Up + Total Policies Chip */}
+      {/* Top Header Row: Planner Header + Services Link Chip */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.65rem', position: 'relative', zIndex: 2 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
             <span
               style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 'clamp(2.5rem, 4vw, 3.25rem)',
+                fontSize: 'clamp(1.65rem, 2.8vw, 2.15rem)',
                 fontWeight: 700,
                 color: '#ffffff',
-                lineHeight: 1,
+                lineHeight: 1.15,
               }}
             >
-              {animatedPolicies}+
-            </span>
-            <span style={{ fontSize: '0.88rem', color: 'var(--silver-300, #d7d9dc)', fontWeight: 600 }}>
-              Health Policies
+              Health Coverage
             </span>
           </div>
           <div style={{ fontSize: '0.8rem', color: 'rgba(235, 240, 245, 0.9)', marginTop: '0.35rem' }}>
-            health insurance policies serviced &bull; Figures as of October 2026
+            Compare individual, family &amp; senior care plans
           </div>
         </div>
 
-        {/* Small Chip: 570+ total policies */}
+        {/* Small Chip: Explore all services */}
         <Link
           to="/services"
           style={{
@@ -201,7 +196,7 @@ export const HealthCareBoard: React.FC<HealthCareBoardProps> = ({ onActionClick 
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)')}
         >
           <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--red-500, #d9232d)' }} />
-          <span>570+ total policies &rarr;</span>
+          <span>All services &rarr;</span>
         </Link>
       </div>
 

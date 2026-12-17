@@ -229,6 +229,26 @@ def clear_failed_logins(ip_or_key: Optional[str] = None, email: Optional[str] = 
             del _account_login_attempts[norm_email]
 
 
+def get_login_lockout_remaining_seconds(ip_or_key: Optional[str] = None, email: Optional[str] = None) -> int:
+    """Returns remaining lockout duration in integer seconds when rate-limited, else 0."""
+    now = time.time()
+    remaining = 0
+    if ip_or_key:
+        valid_ip = [t for t in _ip_login_attempts.get(ip_or_key, []) if now - t < LOGIN_WINDOW_SECONDS]
+        _ip_login_attempts[ip_or_key] = valid_ip
+        if len(valid_ip) >= MAX_IP_LOGIN_ATTEMPTS:
+            rem_ip = int((LOGIN_WINDOW_SECONDS - (now - valid_ip[-1])) + 0.999)
+            remaining = max(remaining, max(1, rem_ip))
+    if email:
+        norm_email = email.strip().lower()
+        valid_acc = [t for t in _account_login_attempts.get(norm_email, []) if now - t < LOGIN_WINDOW_SECONDS]
+        _account_login_attempts[norm_email] = valid_acc
+        if len(valid_acc) >= MAX_ACCOUNT_LOGIN_ATTEMPTS:
+            rem_acc = int((LOGIN_WINDOW_SECONDS - (now - valid_acc[-1])) + 0.999)
+            remaining = max(remaining, max(1, rem_acc))
+    return remaining
+
+
 # TOTP MFA helpers
 def generate_totp_secret() -> str:
     if pyotp:

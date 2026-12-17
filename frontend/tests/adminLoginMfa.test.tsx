@@ -3,7 +3,7 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { TokenResponseSchema } from '../src/api/types';
+import { TokenResponseSchema, ApiClientError } from '../src/api/types';
 import { cleanAuthErrorMessage, AuthProvider } from '../src/context/AuthContext';
 import { AdminLogin } from '../src/pages/admin/AdminAuthPages';
 import { api, setAccessToken } from '../src/api/client';
@@ -333,6 +333,45 @@ describe('Admin Authentication & MFA Validation Flow Suite', () => {
       expect(screen.queryByRole('button', { name: /^sign up$/i })).not.toBeInTheDocument();
       expect(screen.queryByText(/don't have an admin account/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/create one now/i)).not.toBeInTheDocument();
+    });
+
+    it('removes Offline / Mock Mode toggle completely from production admin login', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      renderAdminLogin();
+
+      expect(screen.queryByText(/offline \/ mock mode/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/mock role/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/sign in \(mock\)/i)).not.toBeInTheDocument();
+      expect(fs.existsSync(path.resolve(__dirname, '../src/context/MockAuthContext.tsx'))).toBe(false);
+    });
+
+    it('activates and persists countdown lockout timer after 5 failed login attempts (429)', async () => {
+      vi.spyOn(api.auth, 'login').mockRejectedValue(
+        new ApiClientError('Too many failed login attempts.', {
+          status: 429,
+          code: 'RATE_LIMIT_EXCEEDED',
+          details: { retry_after_seconds: 900 },
+        })
+      );
+
+      const { container } = renderAdminLogin();
+
+      fireEvent.change(screen.getByPlaceholderText('Enter admin email'), { target: { value: 'intruder@lotuscapital.in' } });
+      fireEvent.change(screen.getByPlaceholderText('Enter password'), { target: { value: 'BadPassword@123' } });
+
+      const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
+      fireEvent.click(submitBtn);
+
+      await waitFor(() => {
+        expect(screen.getByTestId('login-lockout-timer')).toBeInTheDocument();
+      });
+
+      expect(screen.getByTestId('login-lockout-timer').textContent).toMatch(/Try again in 1[45]:[0-5]\d/);
+      expect(submitBtn.disabled).toBe(true);
+      expect((screen.getByPlaceholderText('Enter admin email') as HTMLInputElement).disabled).toBe(true);
+      expect((screen.getByPlaceholderText('Enter password') as HTMLInputElement).disabled).toBe(true);
+      expect(localStorage.getItem('lotus_admin_login_locked_until')).toBeTruthy();
     });
   });
 });

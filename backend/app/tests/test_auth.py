@@ -133,14 +133,23 @@ def test_auth_forgot_and_reset_password(client, admin_user):
     assert login_res.status_code == 200
 
 
-def test_auth_register_and_login(client):
+def test_auth_register_and_login(client, superadmin_token):
     reg_payload = {
         "full_name": "New Admin Member",
         "email": "newmember@lotuscapital.in",
         "password": "SecurePassword123#",
         "role": "admin",
     }
-    reg_res = client.post("/api/v1/auth/register", json=reg_payload)
+    # Anonymous registration must be rejected
+    anon_res = client.post("/api/v1/auth/register", json=reg_payload)
+    assert anon_res.status_code == 401
+
+    # Super admin registration succeeds
+    reg_res = client.post(
+        "/api/v1/auth/register",
+        json=reg_payload,
+        headers={"Authorization": f"Bearer {superadmin_token}"},
+    )
     assert reg_res.status_code == 201
     assert reg_res.json()["data"]["email"] == "newmember@lotuscapital.in"
 

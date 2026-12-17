@@ -6,22 +6,34 @@ from app.core.config import Settings
 client = TestClient(app)
 
 VERCEL_ORIGIN = "https://lotus-capital-orcin.vercel.app"
+CUSTOM_DOMAIN_ORIGIN = "https://www.lotus-capital.in"
 
 
-def test_cors_preflight_options_auth_login():
+@pytest.mark.parametrize("origin", [VERCEL_ORIGIN, CUSTOM_DOMAIN_ORIGIN])
+def test_cors_preflight_options_auth_login(origin: str):
     """Verify CORS preflight OPTIONS to /api/v1/auth/login returns 200 with credentials and allowed origin."""
     response = client.options(
         "/api/v1/auth/login",
         headers={
-            "Origin": VERCEL_ORIGIN,
+            "Origin": origin,
             "Access-Control-Request-Method": "POST",
             "Access-Control-Request-Headers": "Content-Type, X-Request-ID",
         },
     )
     assert response.status_code == 200
-    assert response.headers.get("access-control-allow-origin") == VERCEL_ORIGIN
+    assert response.headers.get("access-control-allow-origin") == origin
     assert response.headers.get("access-control-allow-credentials") == "true"
     assert "POST" in response.headers.get("access-control-allow-methods", "")
+
+
+def test_default_settings_include_production_cors_origins():
+    """Verify default backend settings include both production frontend origins."""
+    default_settings = Settings(_env_file=None)
+    assert VERCEL_ORIGIN in default_settings.ALL_CORS_ORIGINS
+    assert CUSTOM_DOMAIN_ORIGIN in default_settings.ALL_CORS_ORIGINS
+
+    cors_only_settings = Settings(_env_file=None, CORS_ORIGINS=f"{VERCEL_ORIGIN},{CUSTOM_DOMAIN_ORIGIN}")
+    assert cors_only_settings.ALL_CORS_ORIGINS == [VERCEL_ORIGIN, CUSTOM_DOMAIN_ORIGIN]
 
 
 def test_cors_preflight_options_double_slash_normalized():

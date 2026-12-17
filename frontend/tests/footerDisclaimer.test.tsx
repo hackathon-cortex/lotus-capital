@@ -5,7 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { describe, it, expect } from 'vitest';
 import { Footer } from '../src/components/nav/Footer';
 import { AppRoutes } from '../src/routes/AppRoutes';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 import disclaimersData from '@content/data/disclaimers.json';
 
 describe('Global Footer Disclaimer', () => {

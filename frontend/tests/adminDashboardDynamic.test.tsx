@@ -6,7 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AdminDashboard } from '../src/pages/admin/AdminDashboard';
 import { AdminShell } from '../src/components/admin/AdminShell';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 import { api } from '../src/api/client';
 import { DashboardMetrics, FollowupsCountResponse } from '../src/api/types';
 

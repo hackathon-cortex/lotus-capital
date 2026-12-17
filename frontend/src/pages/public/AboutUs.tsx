@@ -8,7 +8,6 @@ import partnersData from '@content/data/partners.json';
 import contactData from '@content/data/contact.json';
 import siteData from '@content/data/site.json';
 import teamData from '@content/data/team.json';
-import { useStatistics } from '../../hooks/useStatistics';
 import { useCountUp } from '../../hooks/useCountUp';
 import { ScrollProgressBar } from '../../components/common/ScrollProgressBar';
 import { OurJourneyTimeline } from '../../components/about/OurJourneyTimeline';
@@ -89,6 +88,13 @@ const EXTENDED_TEAM_MEMBERS: ExtendedTeamMember[] = [
     name: 'Mr Nishant Nair',
     role: 'Associate, Health Insurance, Godhra',
     image: '/images/team/Nishant%20Nair.webp',
+    category: 'associate',
+  },
+  {
+    id: 'hemangini-shah',
+    name: 'Hemangini Shah',
+    role: 'Associate, Halol, Panchmahal',
+    image: '/images/team/Hemangini%20Shah.webp',
     category: 'associate',
   },
 ];
@@ -276,10 +282,11 @@ export const AboutUs: React.FC = () => {
   const seo = seoData['/about-us'];
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
-  const { stats, statsAsOf } = useStatistics([
-    'clients_serviced',
-    'insurance_policies_total',
-  ]);
+  const aboutNumbers = [
+    { id: 'since_2006', value: '2006', label: 'Serving Families Since' },
+    { id: 'practice_areas', value: '6', label: 'Core Advisory Areas' },
+    { id: 'registrations', value: '3', label: 'Regulated Authorisations' },
+  ];
 
   // Confirmed institutional partners with dedicated SVG logo files only
   const confirmedPartners = (partnersData as any[]).filter(
@@ -442,57 +449,6 @@ export const AboutUs: React.FC = () => {
                 >
                   Explore Our Services
                 </Link>
-              </div>
-
-              {/* 3 Count-up Stat Chips */}
-              <div
-                style={{
-                  display: 'flex',
-                  gap: '1rem',
-                  flexWrap: 'wrap',
-                  paddingTop: '1.5rem',
-                  borderTop: '1px solid rgba(215, 217, 220, 0.15)',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '0.5rem 1rem',
-                    borderRadius: 'var(--radius-pill)',
-                    border: '1px solid rgba(215, 217, 220, 0.18)',
-                  }}
-                >
-                  <div style={{ fontSize: '0.85rem' }}>
-                    <strong style={{ color: 'var(--white)', marginRight: '0.35rem' }}>
-                      <AnimatedNum value="2500+" isDark />
-                    </strong>
-                    <span style={{ color: 'var(--silver-400)' }}>Clients</span>
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '0.5rem 1rem',
-                    borderRadius: 'var(--radius-pill)',
-                    border: '1px solid rgba(215, 217, 220, 0.18)',
-                  }}
-                >
-                  <div style={{ fontSize: '0.85rem' }}>
-                    <strong style={{ color: 'var(--white)', marginRight: '0.35rem' }}>
-                      <AnimatedNum value="570+" isDark />
-                    </strong>
-                    <span style={{ color: 'var(--silver-400)' }}>Policies</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -674,19 +630,8 @@ export const AboutUs: React.FC = () => {
               </p>
             </div>
 
-            <div
-              className="numbers-banner__grid grid-cols-1 sm:grid-cols-3"
-              style={
-                stats.length === 2
-                  ? {
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                      maxWidth: '720px',
-                      margin: '0 auto',
-                    }
-                  : undefined
-              }
-            >
-              {stats.map((s) => (
+            <div className="numbers-banner__grid grid-cols-1 sm:grid-cols-3">
+              {aboutNumbers.map((s) => (
                 <div key={s.id} className="numbers-tile">
                   <div className="numbers-tile__val">
                     <AnimatedNum value={s.value} isDark />
@@ -699,7 +644,7 @@ export const AboutUs: React.FC = () => {
               ))}
             </div>
 
-            {/* Quiet caption (G1: Figures as of October 2026) */}
+            {/* Quiet caption */}
             <p
               style={{
                 textAlign: 'center',
@@ -711,7 +656,7 @@ export const AboutUs: React.FC = () => {
                 paddingTop: '1.25rem',
               }}
             >
-              Figures as of {statsAsOf || siteData.statsAsOf || 'October 2026'}
+              Figures as of {siteData.statsAsOf || 'October 2026'}
             </p>
           </div>
         </div>

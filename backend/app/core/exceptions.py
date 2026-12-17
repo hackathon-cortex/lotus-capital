@@ -9,9 +9,11 @@ class LotusException(HTTPException):
         detail: Any = None,
         headers: Optional[Dict[str, str]] = None,
         error_code: Optional[str] = None,
+        extra: Optional[Dict[str, Any]] = None,
     ):
         super().__init__(status_code=status_code, detail=detail, headers=headers)
         self.error_code = error_code or "ERROR"
+        self.extra = extra or {}
 
 
 class NotFoundException(LotusException):
@@ -61,10 +63,18 @@ class ConflictException(LotusException):
 
 
 class RateLimitException(LotusException):
-    def __init__(self, detail: str = "Rate limit exceeded. Please try again later."):
+    def __init__(
+        self,
+        detail: str = "Rate limit exceeded. Please try again later.",
+        retry_after_seconds: int = 900,
+    ):
+        retry_after = max(1, int(retry_after_seconds))
         super().__init__(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail=detail,
+            headers={"Retry-After": str(retry_after)},
             error_code="RATE_LIMIT_EXCEEDED",
+            extra={"retry_after_seconds": retry_after},
         )
+        self.retry_after_seconds = retry_after
 

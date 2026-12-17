@@ -6,7 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '../src/api/queryClient';
 import { AppRoutes } from '../src/routes/AppRoutes';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 
 const ADMIN_ROUTES = [
   '/admin/dashboard',

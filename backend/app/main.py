@@ -60,10 +60,11 @@ class PathNormalizationMiddleware:
 # CORS Middleware (strict allowlist from env, credentials only for allowed origins)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.FRONTEND_ORIGINS,
+    allow_origins=settings.ALL_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["Retry-After", "X-Request-ID"],
 )
 # Added after CORSMiddleware so it normalizes paths BEFORE CORS and router matching
 app.add_middleware(PathNormalizationMiddleware)
@@ -84,7 +85,7 @@ async def security_and_request_id_middleware(request: Request, call_next):
         if has_auth_cookie:
             origin = request.headers.get("origin")
             referer = request.headers.get("referer")
-            allowed_origins = [o.rstrip("/") for o in settings.FRONTEND_ORIGINS]
+            allowed_origins = [o.rstrip("/") for o in settings.ALL_CORS_ORIGINS]
 
             origin_valid = False
             if origin and any(origin.rstrip("/") == o for o in allowed_origins):
@@ -147,14 +148,17 @@ async def security_and_request_id_middleware(request: Request, call_next):
 @app.exception_handler(LotusException)
 async def lotus_exception_handler(request: Request, exc: LotusException):
     req_id = getattr(request.state, "request_id", None)
+    body = {
+        "success": False,
+        "error_code": exc.error_code,
+        "message": exc.detail,
+        "request_id": req_id,
+    }
+    if getattr(exc, "extra", None):
+        body.update(exc.extra)
     return JSONResponse(
         status_code=exc.status_code,
-        content={
-            "success": False,
-            "error_code": exc.error_code,
-            "message": exc.detail,
-            "request_id": req_id,
-        },
+        content=body,
         headers=exc.headers,
     )
 

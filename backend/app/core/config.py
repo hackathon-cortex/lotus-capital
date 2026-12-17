@@ -45,6 +45,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
         "http://127.0.0.1:3000",
         "https://lotus-capital-orcin.vercel.app",
+        "https://www.lotus-capital.in",
     ]
     CORS_ORIGINS: Union[List[str], str] = [
         "http://localhost:5173",
@@ -52,7 +53,18 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
         "http://127.0.0.1:3000",
         "https://lotus-capital-orcin.vercel.app",
+        "https://www.lotus-capital.in",
     ]
+
+    @property
+    def ALL_CORS_ORIGINS(self) -> List[str]:
+        """Resolve effective CORS origins from FRONTEND_ORIGINS / CORS_ORIGINS."""
+        fields_set = self.model_fields_set
+        if "FRONTEND_ORIGINS" in fields_set and "CORS_ORIGINS" not in fields_set:
+            return list(dict.fromkeys(self.FRONTEND_ORIGINS))
+        if "CORS_ORIGINS" in fields_set and "FRONTEND_ORIGINS" not in fields_set:
+            return list(dict.fromkeys(self.CORS_ORIGINS))
+        return list(dict.fromkeys([*self.FRONTEND_ORIGINS, *self.CORS_ORIGINS]))
 
     @field_validator("FRONTEND_ORIGINS", "CORS_ORIGINS", mode="before")
     @classmethod

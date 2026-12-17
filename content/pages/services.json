@@ -13,7 +13,7 @@
     {
       "id": "stat-strip",
       "type": "statStrip",
-      "statIds": ["clients_serviced", "insurance_policies_total"]
+      "statIds": []
     },
     {
       "id": "services-grid",

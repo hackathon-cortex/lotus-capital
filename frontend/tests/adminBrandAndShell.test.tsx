@@ -8,7 +8,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { AdminShell } from '../src/components/admin/AdminShell';
 import { AdminDashboard } from '../src/pages/admin/AdminDashboard';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 import { api } from '../src/api/client';
 
 const createTestQueryClient = () =>

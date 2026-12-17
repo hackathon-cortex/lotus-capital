@@ -1,18 +1,5 @@
 [
   {
-    "id": "clients_serviced",
-    "label": "Total clients serviced",
-    "value": "2500+",
-    "displayText": "2,500+ clients serviced",
-    "unit": "clients",
-    "tier": "A",
-    "asOfDate": "2026-10",
-    "definitionNote": "Total clients serviced across all products. Client confirms active status upon review.",
-    "sourceDocument": "Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["home", "about-us", "services"]
-  },
-  {
     "id": "demat_accounts",
     "label": "Equity demat accounts",
     "value": "800+",
@@ -25,58 +12,6 @@
     "approvalStatus": "withheld",
     "retired": true,
     "pages": []
-  },
-  {
-    "id": "health_policies",
-    "label": "Health insurance policies",
-    "value": "250+",
-    "displayText": "250+ health insurance policies",
-    "unit": "policies",
-    "tier": "A",
-    "asOfDate": "2026-10",
-    "definitionNote": "Health insurance policies serviced across partner insurers.",
-    "sourceDocument": "Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["services", "health-insurance"]
-  },
-  {
-    "id": "life_policies",
-    "label": "Life insurance policies",
-    "value": "180+",
-    "displayText": "180+ life insurance policies",
-    "unit": "policies",
-    "tier": "A",
-    "asOfDate": "2026-10",
-    "definitionNote": "Life insurance policies serviced across partner life insurers.",
-    "sourceDocument": "Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["services", "life-insurance"]
-  },
-  {
-    "id": "motor_policies",
-    "label": "Motor insurance policies",
-    "value": "140+",
-    "displayText": "140+ motor insurance policies",
-    "unit": "policies",
-    "tier": "A",
-    "asOfDate": "2026-10",
-    "definitionNote": "Motor insurance policies serviced across partner general insurers.",
-    "sourceDocument": "Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["services", "general-insurance"]
-  },
-  {
-    "id": "insurance_policies_total",
-    "label": "Insurance policies",
-    "value": "570+",
-    "displayText": "570+ insurance policies (health, life and motor)",
-    "unit": "policies",
-    "tier": "A",
-    "asOfDate": "2026-10",
-    "definitionNote": "Derived by summing client-supplied figures (250 health + 180 life + 140 motor). Excludes any other insurance lines; label as health, life and motor.",
-    "sourceDocument": "Derived from Required_Data.docx",
-    "approvalStatus": "approved",
-    "pages": ["home", "services"]
   },
   {
     "id": "aum_total",

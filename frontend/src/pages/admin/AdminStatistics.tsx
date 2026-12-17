@@ -35,14 +35,15 @@ const DEFAULT_STATS: AdminStatItem[] = [
   },
   {
     id: 2,
-    key: 'families_served',
-    statistic_key: 'families_served',
-    label: 'Families Served',
-    tier: 'tier_a',
-    value: '2500',
-    suffix: '+',
-    as_of_date: '2026-03-31',
-    source_note: 'Internal client register',
+    key: 'aum_total',
+    statistic_key: 'aum_total',
+    label: 'Assets Under Management (All Segments)',
+    tier: 'tier_b',
+    value: '50',
+    prefix: '₹',
+    suffix: ' Cr+',
+    as_of_date: '2026-10-01',
+    source_note: 'Internal aggregation summary',
     approval_status: 'approved',
   },
   {
@@ -389,7 +390,7 @@ export const AdminStatistics: React.FC = () => {
                     setEditValue(e.target.value);
                     setFieldErrors((prev) => ({ ...prev, value: '' }));
                   }}
-                  placeholder="e.g. 2,500+ or ₹50 Cr+ or 50"
+                  placeholder="e.g. ₹50 Cr+ or 30+"
                   className="admin-input"
                   style={fieldErrors.value ? { borderColor: '#E92332' } : {}}
                 />

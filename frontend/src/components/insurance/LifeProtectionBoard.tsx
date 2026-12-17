@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useCountUp } from '../../hooks/useCountUp';
 
 interface LifeStage {
   id: string;
@@ -64,7 +63,6 @@ export interface LifeProtectionBoardProps {
 }
 
 export const LifeProtectionBoard: React.FC<LifeProtectionBoardProps> = ({ onActionClick }) => {
-  const animatedPolicies = useCountUp(180, 1600);
   const [selectedType, setSelectedType] = useState(POLICY_TYPES_PILLS[0].id);
   const [stageIndex, setStageIndex] = useState(1); // Default to 'Building a family'
   const [lineDrawn, setLineDrawn] = useState(false);
@@ -118,31 +116,28 @@ export const LifeProtectionBoard: React.FC<LifeProtectionBoardProps> = ({ onActi
         }}
       />
 
-      {/* Top Header Row: Stat Count-Up + Total Policies Chip */}
+      {/* Top Header Row: Planner Header + Services Link Chip */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.75rem', position: 'relative', zIndex: 2 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
             <span
               style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 'clamp(2.5rem, 4vw, 3.25rem)',
+                fontSize: 'clamp(1.65rem, 2.8vw, 2.15rem)',
                 fontWeight: 700,
                 color: '#ffffff',
-                lineHeight: 1,
+                lineHeight: 1.15,
               }}
             >
-              {animatedPolicies}+
-            </span>
-            <span style={{ fontSize: '0.88rem', color: 'var(--silver-300, #d7d9dc)', fontWeight: 600 }}>
-              Life Policies
+              Life Protection
             </span>
           </div>
           <div style={{ fontSize: '0.78rem', color: 'rgba(215, 217, 220, 0.75)', marginTop: '0.35rem' }}>
-            life insurance policies serviced &bull; Figures as of October 2026
+            Align cover and savings across every life stage
           </div>
         </div>
 
-        {/* Small Chip: 570+ policies in total */}
+        {/* Small Chip: Explore all services */}
         <Link
           to="/services"
           style={{
@@ -164,7 +159,7 @@ export const LifeProtectionBoard: React.FC<LifeProtectionBoardProps> = ({ onActi
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)')}
         >
           <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--red-500, #d9232d)' }} />
-          <span>570+ total policies &rarr;</span>
+          <span>All services &rarr;</span>
         </Link>
       </div>
 

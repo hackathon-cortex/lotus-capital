@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useAuth } from '../../context/MockAuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { api } from '../../api/client';
 import { DashboardMetrics, FollowupsCountResponse } from '../../api/types';
 import {
@@ -168,7 +168,7 @@ export const AdminDashboard: React.FC = () => {
     ? metrics.by_month.map((m) => ({ month: m.month_label.split(' ')[0], count: m.enquiries }))
     : [{ month: 'Current', count: 0 }];
 
-  const cleanName = user?.name ? user.name.replace(/\s*\(mock\s*admin\)/i, '').trim() : 'Abhilash Chudasama';
+  const cleanName = user?.name?.trim() || 'Admin User';
 
   return (
     <>

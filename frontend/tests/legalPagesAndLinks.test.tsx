@@ -7,7 +7,7 @@ import { AppRoutes } from '../src/routes/AppRoutes';
 import { Header } from '../src/components/nav/Header';
 import { Footer } from '../src/components/nav/Footer';
 import { DevDataRegisterPill } from '../src/components/common/DevDataRegisterPill';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 import { ContactDrawerProvider } from '../src/context/ContactDrawerContext';
 
 const renderWithContext = (ui: React.ReactElement, initialRoute = '/') => {

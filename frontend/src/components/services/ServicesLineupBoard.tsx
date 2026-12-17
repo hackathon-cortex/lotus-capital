@@ -20,7 +20,7 @@ export const SERVICES_LINEUP: ServiceLineupItem[] = [
     shortLabel: 'General',
     path: '/services/general-insurance',
     descriptor: 'Understand cover for your vehicle, property and business.',
-    statText: '140+ motor policies',
+    statText: 'Motor, property & liability',
   },
   {
     id: 'life-insurance',
@@ -29,7 +29,7 @@ export const SERVICES_LINEUP: ServiceLineupItem[] = [
     shortLabel: 'Life',
     path: '/services/life-insurance',
     descriptor: 'Understand life cover options and policy features.',
-    statText: '180+ life policies',
+    statText: 'Term & savings protection',
   },
   {
     id: 'health-insurance',
@@ -38,7 +38,7 @@ export const SERVICES_LINEUP: ServiceLineupItem[] = [
     shortLabel: 'Health',
     path: '/services/health-insurance',
     descriptor: 'Compare features, exclusions, waiting periods and claims process.',
-    statText: '250+ health policies',
+    statText: 'Family & senior cover',
   },
   {
     id: 'mutual-funds',
@@ -83,8 +83,8 @@ export interface ServicesLineupBoardProps {
 export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
   onActionClick,
   verifiedStats = [
-    { id: 'clients', value: '2,500+', label: 'Clients serviced' },
-    { id: 'insurance_total', value: '570+', label: 'Insurance policies' },
+    { id: 'insurance_lines', value: '3 Lines', label: 'General, Life & Health' },
+    { id: 'advisory_scope', value: '6 Areas', label: 'Full Practice Suite' },
   ],
 }) => {
   const animatedCount = useCountUp(SERVICES_LINEUP.length, 1600);
@@ -356,7 +356,7 @@ export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
               fontWeight: 700,
             }}
           >
-            Verified Client Servicing Reach
+            Advisory Practice Coverage
           </span>
           <span
             style={{
@@ -365,15 +365,15 @@ export const ServicesLineupBoard: React.FC<ServicesLineupBoardProps> = ({
               fontWeight: 600,
             }}
           >
-            Figures as of October 2026
+            Godhra &amp; Gujarat
           </span>
         </div>
 
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: '0.4rem',
+            gridTemplateColumns: `repeat(${Math.max(1, Math.min(4, verifiedStats.length))}, 1fr)`,
+            gap: '0.5rem',
             textAlign: 'center',
           }}
         >

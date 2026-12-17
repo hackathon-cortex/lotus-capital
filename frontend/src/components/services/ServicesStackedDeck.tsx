@@ -20,7 +20,7 @@ export const SERVICES_DECK_CARDS: StackDeckCard[] = [
     numeral: '01',
     title: 'General Insurance',
     descriptor: 'Understand cover for your vehicle, property and business.',
-    dataChip: '140+ motor policies',
+    dataChip: 'Motor, property & transit',
     path: '/services/general-insurance',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -37,7 +37,7 @@ export const SERVICES_DECK_CARDS: StackDeckCard[] = [
     numeral: '02',
     title: 'Life Insurance',
     descriptor: 'Understand life cover options and policy features.',
-    dataChip: '180+ life policies',
+    dataChip: 'Term & savings plans',
     path: '/services/life-insurance',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -51,7 +51,7 @@ export const SERVICES_DECK_CARDS: StackDeckCard[] = [
     numeral: '03',
     title: 'Health Insurance',
     descriptor: 'Compare features, exclusions, waiting periods and claims process.',
-    dataChip: '250+ health policies',
+    dataChip: 'Family & senior cover',
     path: '/services/health-insurance',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

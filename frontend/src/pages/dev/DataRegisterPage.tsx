@@ -126,14 +126,14 @@ export const DataRegisterPage: React.FC = () => {
               <tr>
                 <td><strong>Clients Serviced</strong></td>
                 <td>2,000+</td>
-                <td>2,500+</td>
-                <td>Use <strong>2,500+</strong> once as-of date is verified by client.</td>
+                <td>Removed at client request</td>
+                <td>Dropped from `statistics.json` and removed from all public views.</td>
               </tr>
               <tr>
                 <td><strong>Insurance Total</strong></td>
                 <td>Not stated</td>
-                <td>250 health + 180 life + 140 motor</td>
-                <td>Derived as <strong>570+</strong>; explicitly labelled &quot;health, life and motor&quot;.</td>
+                <td>Removed at client request</td>
+                <td>All policy count figures removed across `statistics.json`, `services.json`, and UI boards.</td>
               </tr>
               <tr>
                 <td><strong>Advisory Returns</strong></td>

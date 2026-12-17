@@ -2,7 +2,8 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Request, Response, status
 from sqlalchemy.orm import Session
 from app.dependencies.database import get_db
-from app.dependencies.auth import get_current_user, oauth2_scheme
+from app.dependencies.auth import get_current_user, oauth2_scheme, require_role
+from app.core.permissions import Role
 from app.models.user import User
 from app.schemas.auth import (
     LoginRequest,
@@ -32,18 +33,38 @@ def _get_cookie_name() -> str:
     return "lotus_refresh_token"
 
 
+def _get_cookie_samesite() -> str:
+    # Cross-origin Vercel -> Railway HTTPS requires SameSite=None + Secure=True
+    if settings.ENVIRONMENT == "production":
+        return "none"
+    return "lax"
+
+
+def _get_client_ip(request: Request) -> Optional[str]:
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        first_ip = forwarded.split(",")[0].strip()
+        if first_ip:
+            return first_ip
+    real_ip = request.headers.get("x-real-ip")
+    if real_ip:
+        return real_ip.strip()
+    return request.client.host if request.client else None
+
+
 @router.post(
     "/auth/register",
     response_model=APIResponse[UserRead],
     status_code=status.HTTP_201_CREATED,
-    summary="Admin User Sign Up / Registration",
+    summary="Admin User Registration (Super Admin Only)",
 )
 def register(
     payload: UserCreate,
     request: Request,
+    current_user: User = Depends(require_role(Role.SUPER_ADMIN)),
     db: Session = Depends(get_db),
 ):
-    ip_address = request.client.host if request.client else None
+    ip_address = _get_client_ip(request)
     service = AuthService(db)
     user = service.register_user(payload, ip_address=ip_address)
     return APIResponse(
@@ -65,7 +86,7 @@ def login(
     response: Response,
     db: Session = Depends(get_db),
 ):
-    ip_address = request.client.host if request.client else None
+    ip_address = _get_client_ip(request)
     service = AuthService(db)
     token_response = service.authenticate_user(payload, ip_address=ip_address)
 
@@ -74,7 +95,7 @@ def login(
             key=_get_cookie_name(),
             value=token_response.refresh_token,
             httponly=True,
-            samesite="strict" if settings.ENVIRONMENT == "production" else "lax",
+            samesite=_get_cookie_samesite(),
             secure=(settings.ENVIRONMENT == "production"),
             max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
             path="/",
@@ -94,7 +115,7 @@ def validate_mfa_login(
     response: Response,
     db: Session = Depends(get_db),
 ):
-    ip_address = request.client.host if request.client else None
+    ip_address = _get_client_ip(request)
     service = AuthService(db)
     token_response = service.validate_mfa_login(
         mfa_token=payload.mfa_token,
@@ -107,7 +128,7 @@ def validate_mfa_login(
             key=_get_cookie_name(),
             value=token_response.refresh_token,
             httponly=True,
-            samesite="strict" if settings.ENVIRONMENT == "production" else "lax",
+            samesite=_get_cookie_samesite(),
             secure=(settings.ENVIRONMENT == "production"),
             max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
             path="/",
@@ -182,7 +203,7 @@ def refresh_token(
             key=cookie_name,
             value=token_response.refresh_token,
             httponly=True,
-            samesite="strict" if settings.ENVIRONMENT == "production" else "lax",
+            samesite=_get_cookie_samesite(),
             secure=(settings.ENVIRONMENT == "production"),
             max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
             path="/",

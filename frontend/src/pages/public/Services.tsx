@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useSearchParams } from 'react-router-dom';
 import seoData from '@content/data/seo.json';
-import { useStatistics } from '../../hooks/useStatistics';
 import { ServiceHero } from '../../components/insurance/ServiceHero';
 import { ServicesLineupBoard } from '../../components/services/ServicesLineupBoard';
 import { ServicesStackedDeck } from '../../components/services/ServicesStackedDeck';
@@ -28,10 +27,6 @@ type ServiceCategorySlug =
 
 export const Services: React.FC = () => {
   const seo = seoData['/services'];
-  const { stats } = useStatistics([
-    'clients_serviced',
-    'insurance_policies_total',
-  ]);
   const [searchParams] = useSearchParams();
   const sectionQuery = searchParams.get('section');
   const serviceQuery = searchParams.get('service');
@@ -99,20 +94,6 @@ export const Services: React.FC = () => {
     }
   };
 
-  // Compile verified stat chips from data layer
-  const verifiedStats = [
-    {
-      id: 'clients',
-      value: stats.find((s) => s.id === 'clients_serviced')?.displayText || '2,500+',
-      label: stats.find((s) => s.id === 'clients_serviced')?.label || 'Clients serviced',
-    },
-    {
-      id: 'insurance_total',
-      value: stats.find((s) => s.id === 'insurance_policies_total')?.displayText || '570+',
-      label: stats.find((s) => s.id === 'insurance_policies_total')?.label || 'Insurance policies',
-    },
-  ];
-
   return (
     <>
       <Helmet>
@@ -145,7 +126,6 @@ export const Services: React.FC = () => {
             customRightBoard={
               <ServicesLineupBoard
                 onActionClick={handleActionScroll}
-                verifiedStats={verifiedStats}
               />
             }
             onEnquiryClick={() => handleActionScroll('enquiry')}

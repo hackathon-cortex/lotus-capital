@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LotusLogo } from '../common/LotusLogo';
 import { AdminIcon } from './AdminIcons';
-import { useAuth } from '../../context/MockAuthContext';
+import { useAuth } from '../../context/AuthContext';
 
 export interface AdminNavSection {
   title?: string;
@@ -97,8 +97,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMobile, isMobileDrawerOpen, onCloseMobileDrawer]);
 
-  // Get clean user name without "(Mock Admin)"
-  const cleanName = user?.name ? user.name.replace(/\s*\(mock\s*admin\)/i, '').trim() : 'Abhilash Chudasama';
+  const cleanName = user?.name?.trim() || 'Admin User';
   const roleDisplay = user?.role ? user.role.toUpperCase() : 'ADMIN';
   const initials = cleanName
     .split(' ')

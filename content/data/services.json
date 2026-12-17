@@ -4,8 +4,6 @@
     "title": "General Insurance",
     "shortDescription": "Understand cover for your travel, property, marine and business.",
     "category": "insurance",
-    "statId": "travel_policies",
-    "statDisplayText": "570+ policies serviced",
     "path": "/services/general-insurance",
     "categories": [
       {
@@ -73,8 +71,6 @@
     "title": "Life Insurance",
     "shortDescription": "Term, savings and retirement protection.",
     "category": "insurance",
-    "statId": "life_policies",
-    "statDisplayText": "180+ life policies",
     "path": "/services/life-insurance",
     "theme": {
       "accent": "#1F6F8B",
@@ -91,8 +87,6 @@
     "title": "Health Insurance",
     "shortDescription": "Compare individual, family and senior healthcare plans.",
     "category": "insurance",
-    "statId": "health_policies",
-    "statDisplayText": "250+ health policies",
     "path": "/services/health-insurance",
     "theme": {
       "accent": "#0A2540",

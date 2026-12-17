@@ -14,7 +14,7 @@
     {
       "id": "stat-block",
       "type": "statBlock",
-      "statIds": ["health_policies"]
+      "statIds": []
     },
     {
       "id": "overview",

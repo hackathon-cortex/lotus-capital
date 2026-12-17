@@ -70,45 +70,45 @@ export const DEFAULT_GI_HERO_CONFIG = {
   secondaryButtonText: 'See what to compare',
   secondaryButtonHref: '#compare',
   coverageBoard: {
-    headlineValue: 570,
-    headlineSuffix: '+',
-    headlineLabel: 'Insurance Policies Serviced',
-    headlineCaption: 'Servicing policyholders across Godhra and Gujarat.',
+    headlineValue: 3,
+    headlineSuffix: '',
+    headlineLabel: 'Core Insurance Verticals',
+    headlineCaption: 'Guidance across health, life and general insurers.',
     ringSegments: [
       {
         id: 'health',
         label: 'Health Insurance',
-        value: 250,
-        displayText: '250+',
+        value: 1,
+        displayText: 'Care',
         color: 'var(--teal-accent, #1F6F8B)',
         link: '/services/health-insurance',
       },
       {
         id: 'life',
         label: 'Life Insurance',
-        value: 180,
-        displayText: '180+',
+        value: 1,
+        displayText: 'Term & Savings',
         color: 'var(--steel-accent, #5B8DB8)',
         link: '/services/life-insurance',
       },
       {
         id: 'motor',
-        label: 'Motor Insurance',
-        value: 140,
-        displayText: '140+',
+        label: 'General Insurance',
+        value: 1,
+        displayText: 'Asset & Transit',
         color: 'var(--lotus-red, #E92332)',
         link: '/services/general-insurance',
       },
     ],
     coverageChips: [
-      { id: 'vehicle', label: 'Vehicle Protection', stat: '140+ Serviced' },
+      { id: 'vehicle', label: 'Vehicle Protection' },
       { id: 'property', label: 'Property & Fire' },
       { id: 'marine', label: 'Marine & Cargo Transit' },
       { id: 'liability', label: 'Public & Corporate Liability' },
       { id: 'business', label: 'Commercial & SME' },
       { id: 'travel', label: 'Domestic & Overseas Travel' },
     ],
-  },
+  } as CoverageBoardConfig,
 };
 
 export const ServiceHero: React.FC<ServiceHeroProps> = ({
@@ -485,7 +485,7 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
                   }}
                 >
                   {animatedMainNumber.toLocaleString('en-IN')}
-                  {coverageBoard.headlineSuffix || '+'}
+                  {coverageBoard.headlineSuffix ?? '+'}
                 </div>
                 <div
                   style={{
@@ -509,7 +509,7 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
                 </div>
               </div>
 
-              {/* MIDDLE: Animated Segmented Ring (proportional to real data: 250, 180, 140) */}
+              {/* MIDDLE: Animated Segmented Ring */}
               <div
                 style={{
                   display: 'flex',
@@ -626,7 +626,7 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
                 </div>
               </div>
 
-              {/* BOTTOM: Floating row of 6 coverage chips (only Vehicle shows 140+ stat) */}
+              {/* BOTTOM: Floating row of 6 coverage chips */}
               <div
                 style={{
                   borderTop: '1px solid rgba(215, 217, 220, 0.12)',

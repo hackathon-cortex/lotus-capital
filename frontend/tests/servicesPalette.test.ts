@@ -123,10 +123,13 @@ describe('Services Hub (v2) Brand Palette & Content Compliance', () => {
     expect(deckContent).toContain('Understand demat, trading and IPO access, and equity market risk.');
     expect(deckContent).toContain('Ask about fixed deposits, bonds, NPS and related services.');
 
-    // Check verified stat chips
-    expect(deckContent).toContain('140+ motor policies');
-    expect(deckContent).toContain('180+ life policies');
-    expect(deckContent).toContain('250+ health policies');
+    // Check qualitative chips (no policy counts)
+    expect(deckContent).toContain('Motor, property & transit');
+    expect(deckContent).toContain('Term & savings plans');
+    expect(deckContent).toContain('Family & senior cover');
+    expect(deckContent).not.toContain('140+');
+    expect(deckContent).not.toContain('180+');
+    expect(deckContent).not.toContain('250+');
     expect(deckContent).toContain('Goal-based SIP & lumpsum plans');
     expect(deckContent).not.toContain('mutual fund folios');
     expect(deckContent).toContain('Authorised Person partner');

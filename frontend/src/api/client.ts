@@ -154,13 +154,14 @@ export async function request<T>(
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    // Diagnostic logging immediately before fetch
-    console.warn('[API Client Request Diagnostic]', {
-      endpoint,
-      API_BASE_URL: import.meta.env.VITE_API_BASE_URL,
-      finalUrl: url,
-      mode: import.meta.env.MODE,
-    });
+    if (import.meta.env.DEV) {
+      console.warn('[API Client Request Diagnostic]', {
+        endpoint,
+        API_BASE_URL: import.meta.env.VITE_API_BASE_URL,
+        finalUrl: url,
+        mode: import.meta.env.MODE,
+      });
+    }
 
     try {
       const response = await fetch(url, {
@@ -270,6 +271,16 @@ export async function request<T>(
 
         if (response.status === 422 && Array.isArray(data?.details) && data.details.length > 0) {
           message = `${data.message || 'Validation error'}: ${data.details.join('; ')}`;
+        }
+
+        if (response.status === 429) {
+          const retryHeader = response.headers.get('Retry-After');
+          const parsedHeader = retryHeader ? Number.parseInt(retryHeader, 10) : NaN;
+          if (data && typeof data === 'object' && !data.retry_after_seconds && Number.isFinite(parsedHeader) && parsedHeader > 0) {
+            data.retry_after_seconds = parsedHeader;
+          } else if ((!data || typeof data !== 'object') && Number.isFinite(parsedHeader) && parsedHeader > 0) {
+            data = { detail: data, retry_after_seconds: parsedHeader };
+          }
         }
 
         throw new ApiClientError(message, {

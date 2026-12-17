@@ -11,7 +11,7 @@ import { AdminLeads } from '../src/pages/admin/AdminLeads';
 import { AdminAddEnquiryDrawer } from '../src/pages/admin/AdminAddEnquiryDrawer';
 import { AdminDashboard } from '../src/pages/admin/AdminDashboard';
 import { AdminShell } from '../src/components/admin/AdminShell';
-import { MockAuthProvider } from '../src/context/MockAuthContext';
+import { MockAuthProvider } from './helpers/TestAuthProvider';
 import { BackendEnquiry } from '../src/api/types';
 
 describe('Admin Zero-Record State & Leads CRUD Suite', () => {

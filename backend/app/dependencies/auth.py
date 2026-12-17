@@ -35,6 +35,10 @@ def get_current_user(
     if not user.is_active:
         raise ForbiddenException("User account is inactive.")
 
+    token_version = payload.get("v")
+    if token_version is not None and token_version != getattr(user, "session_version", 1):
+        raise UnauthorizedException("Session has been revoked. Please sign in again.")
+
     return user
 
 
