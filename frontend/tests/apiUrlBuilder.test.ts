@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { getApiUrl } from '../src/api/client';
 
 describe('Centralized API URL Builder (getApiUrl) Suite', () => {
-  const PROD_BASE = 'https://lotus-capital-backend-production-159912da.up.railway.app';
+  const PROD_BASE = 'https://lotus-capital-backend-production-182543ba.up.railway.app';
   const originalEnv = import.meta.env.VITE_API_BASE_URL;
 
   afterEach(() => {
